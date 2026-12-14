@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091016">
+<title>Capture and anatomy · Astra Court</title>
+<link rel="icon" href="../../mark.svg">
+<link rel="stylesheet" href="style.css">
+<main>
+<header>
+<a class="brand" href="../"><img src="../../mark.svg" alt="">ASTRA <span>COURT</span></a>
+<a id="return" class="return" href="../?t=6.8&amp;view=court">← Replay at 6.80s</a>
+</header>
+<section class="lead">
+<div><div class="kicker">White #9 &nbsp; / &nbsp; Held-out camera 01</div><h1>Capture <b>&amp;</b> anatomy</h1></div>
+<p>Which reconstruction comes closer to the original recording? Compare the same moment from the same lens, with camera 01 kept out of the player fitting.</p>
+</section>
+<section class="view" aria-label="Camera comparison">
+<div class="deck">
+<div class="transport">
+<button id="prev" aria-label="Previous frame sample">‹</button>
+<select id="time" aria-label="Sample time"></select>
+<button id="next" aria-label="Next frame sample">›</button>
+</div>
+<div class="select" aria-label="Capture method">
+<button id="without" aria-pressed="false">Baseline</button>
+<button id="fused" aria-pressed="true"><span class="optional">Temporal </span>Fusion</button>
+</div>
+</div>
+<div class="gallery">
+<figure><figcaption><span>01</span>Sensor<button id="mask" aria-pressed="true">Raw</button></figcaption><button class="photo" aria-label="Enlarge reference"><img id="sensor" alt="White 9 from the held-out camera" src="../validation/cut-170.png"></button></figure>
+<figure><figcaption id="method">Fusion</figcaption><button class="photo" aria-label="Enlarge captured mesh"><img id="capture" alt="Captured surface with temporal fusion" src="fused-170.png"></button></figure>
+<figure><figcaption><span>03</span>Rigged</figcaption><button class="photo" aria-label="Enlarge fitted anatomy"><img id="rigged" alt="Fitted anatomical model of the tracked player" src="rigged-170.png"></button></figure>
+</div>
+<p id="comparison" aria-live="polite">Loading measurements…</p>
+</section>
+<section class="compare">
+<div><h2 id="sample">Selected moment</h2><table id="moment"></table><p class="note">Select any picture to enlarge it. Use Raw to see occlusions.</p></div>
+<div><h2>Average of nine moments</h2><table id="mean"></table><p class="note">Each time carries equal weight. The same player and camera appear throughout.</p></div>
+</section>
+<section class="reading">
+<h2>What the numbers show</h2>
+<p id="temporal"></p>
+<p>The captured mesh follows the photographed outline. The rig gives the player articulated hands and separate clothing. Its body shape, grip, face and materials are estimates. A more detailed mesh can still give a less accurate image.</p>
+<p>Higher <b>overlap</b> means the silhouette better matches the visible player mask. Lower <b>RGB error</b> means closer colours, on a 0–255 scale. <b>Shared</b> uses only the pixels inside the mask and all three renderings, so every method is compared on identical pixels.</p>
+<p><a href="../validation/">Original camera test and error maps</a> &nbsp;·&nbsp; <a href="../fusion/">Texture samples</a></p>
+</section>
+<details class="how">
+<summary>Method and limitations</summary>
+<ol>
+<li>We reused the nine original crops and masks from the earlier baseline test. Camera 01 was excluded from model fitting. The team had already seen the baseline results, so this is a follow-up on the same test set. The test uses one view between nearby cameras. It cannot establish performance overhead or in a player’s line of sight.</li>
+<li>The lab replay supplies the actual player geometry, textures, bone transforms and lights at each sampled time. We project the isolated player through the supplied camera calibration and lens distortion. We remove the court, ball and other players. We apply no image alignment or colour matching against the reference.</li>
+<li>The baseline uses the paused capture with the temporal texture disabled. We checked every pixel against the <a href="../validation/">earlier evaluation</a>. Fusion uses the same mesh with additional samples from other times. Rigged uses the separate articulated mesh and its own lighting.</li>
+<li>The sensor silhouette is a prompted SAM 2 segmentation with limited manual corrections. An occluder can hide part of the player. Each model’s silhouette overlap is the intersection divided by the union. The RGB error is the mean absolute channel difference over pixels shared by that prediction and the mask. None of these measurements tests finger positions or eye direction directly.</li>
+</ol>
+<a href="metrics.json">Full measurements and crop coordinates</a>
+</details>
+<footer>Sensor crops and reconstructed motion adapted from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball">AVS-VRU Basketball Long360</a> by Jiahao Wu et al., via BestWJH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Camera projections and material comparisons by Astra Court. See the <a href="../">replay</a> for model credits.</footer>
+</main>
+<dialog><div class="row"><b></b><button aria-label="Close enlarged view">Close ×</button></div><img alt=""></dialog>
+<script src="report.js"></script>
+</html>

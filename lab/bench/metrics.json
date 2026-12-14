@@ -1,0 +1,442 @@
+{
+  "player": "White #9",
+  "camera": 1,
+  "sourceCameras": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33
+  ],
+  "source": "AVS-VRU Basketball Long360 • Jiahao Wu et al. via BestWJH • CC BY 4.0",
+  "footage": "https://huggingface.co/datasets/BestWJH/VRU_Basketball",
+  "cameraFile": "long360/view_001.mp4",
+  "crc32": "876ca731",
+  "reference": "SAM 2 with human prompts on sensor crops, first mask, majority filter, small-component removal and local court paint and shoe exclusions on frames 170 and 650. Imperfect masks include occlusion uncertainty.",
+  "protocol": "Nine fixed times from a single held-out camera. Shared calibration. Same crop, frame and reference mask as the earlier evaluation. Camera 01 frames and masks are withheld from fitting. These are follow-up measurements on a previously inspected holdout, not a fresh blind test.",
+  "methods": {
+    "without": "Lab capture with temporal correction disabled, verified pixel-identical to the original paused replay.",
+    "fused": "Lab capture with paused detail and the temporal material atlas enabled.",
+    "rigged": "Lab fitted anatomy with the real replay pose, skinned mesh, kit, estimated grip and rig lighting."
+  },
+  "metrics": "Each method uses the same reference with alpha threshold 128 for the prediction. Silhouette IoU uses the crop. MAE and PSNR use the intersection of each prediction with the reference. Shared MAE uses only pixels common to the reference and every prediction. Units are 8-bit display RGB. Each frame has equal weight.",
+  "appSha256": "625ab752b95f4b436e044a53bd25db5dff9e49e9e1f48d97122a169b7a7efc65",
+  "maxProjectionDiscrepancyPx": 0.0006826005611823439,
+  "mean": {
+    "without": {
+      "iou": 0.7535720558832475,
+      "mae": 10.842614057625715,
+      "psnr": 23.549998133019162,
+      "sharedMae": 10.65204628350434
+    },
+    "fused": {
+      "iou": 0.7535720558832475,
+      "mae": 10.871265681357016,
+      "psnr": 23.531083973641685,
+      "sharedMae": 10.675737939734061
+    },
+    "rigged": {
+      "iou": 0.6545814351999475,
+      "mae": 34.99879075847995,
+      "psnr": 14.784982886760401,
+      "sharedMae": 34.81489613839669
+    }
+  },
+  "framesWithLowerErrorAfterFusion": 2,
+  "samples": [
+    {
+      "frame": 50,
+      "seconds": 2,
+      "crop": [
+        1106,
+        972,
+        232,
+        348
+      ],
+      "without": {
+        "intersection": 12320,
+        "union": 15127,
+        "predictionOnly": 2619,
+        "referenceOnly": 188,
+        "iou": 0.8144377602961592,
+        "mae": 10.113122294372294,
+        "psnr": 23.919487092745978,
+        "sharedPixels": 11872,
+        "sharedMae": 9.985259433962264
+      },
+      "fused": {
+        "intersection": 12320,
+        "union": 15127,
+        "predictionOnly": 2619,
+        "referenceOnly": 188,
+        "iou": 0.8144377602961592,
+        "mae": 10.158441558441558,
+        "psnr": 23.90961858161818,
+        "sharedPixels": 11872,
+        "sharedMae": 10.037258535489668
+      },
+      "rigged": {
+        "intersection": 11965,
+        "union": 14471,
+        "predictionOnly": 1963,
+        "referenceOnly": 543,
+        "iou": 0.8268260659249533,
+        "mae": 31.753670427636163,
+        "psnr": 15.35129883879109,
+        "sharedPixels": 11872,
+        "sharedMae": 31.544446316262356
+      }
+    },
+    {
+      "frame": 150,
+      "seconds": 6,
+      "crop": [
+        896,
+        722,
+        188,
+        282
+      ],
+      "without": {
+        "intersection": 6225,
+        "union": 10030,
+        "predictionOnly": 3626,
+        "referenceOnly": 179,
+        "iou": 0.6206380857427717,
+        "mae": 10.023989290495315,
+        "psnr": 24.291281747847137,
+        "sharedPixels": 5814,
+        "sharedMae": 9.883728930168559
+      },
+      "fused": {
+        "intersection": 6225,
+        "union": 10030,
+        "predictionOnly": 3626,
+        "referenceOnly": 179,
+        "iou": 0.6206380857427717,
+        "mae": 10.121874163319946,
+        "psnr": 24.180278314124592,
+        "sharedPixels": 5814,
+        "sharedMae": 9.990368077055384
+      },
+      "rigged": {
+        "intersection": 5846,
+        "union": 9934,
+        "predictionOnly": 3530,
+        "referenceOnly": 558,
+        "iou": 0.5884839943627944,
+        "mae": 40.654179495951645,
+        "psnr": 13.617558575432076,
+        "sharedPixels": 5814,
+        "sharedMae": 40.567308794862974
+      }
+    },
+    {
+      "frame": 170,
+      "seconds": 6.8,
+      "crop": [
+        894,
+        630,
+        176,
+        264
+      ],
+      "without": {
+        "intersection": 6652,
+        "union": 7633,
+        "predictionOnly": 460,
+        "referenceOnly": 521,
+        "iou": 0.8714791038909996,
+        "mae": 7.98752254960914,
+        "psnr": 26.011586620235043,
+        "sharedPixels": 6096,
+        "sharedMae": 7.4045275590551185
+      },
+      "fused": {
+        "intersection": 6652,
+        "union": 7633,
+        "predictionOnly": 460,
+        "referenceOnly": 521,
+        "iou": 0.8714791038909996,
+        "mae": 7.985067147724995,
+        "psnr": 26.028885465606407,
+        "sharedPixels": 6096,
+        "sharedMae": 7.388178040244969
+      },
+      "rigged": {
+        "intersection": 6314,
+        "union": 9282,
+        "predictionOnly": 2109,
+        "referenceOnly": 859,
+        "iou": 0.6802413273001509,
+        "mae": 32.64903389293633,
+        "psnr": 15.714657864494114,
+        "sharedPixels": 6096,
+        "sharedMae": 32.31654636920385
+      }
+    },
+    {
+      "frame": 250,
+      "seconds": 10,
+      "crop": [
+        356,
+        584,
+        164,
+        246
+      ],
+      "without": {
+        "intersection": 5012,
+        "union": 7049,
+        "predictionOnly": 1391,
+        "referenceOnly": 646,
+        "iou": 0.7110228401191658,
+        "mae": 15.01709231178505,
+        "psnr": 20.612740408105807,
+        "sharedPixels": 4509,
+        "sharedMae": 14.557034079988172
+      },
+      "fused": {
+        "intersection": 5012,
+        "union": 7049,
+        "predictionOnly": 1391,
+        "referenceOnly": 646,
+        "iou": 0.7110228401191658,
+        "mae": 15.05706304868316,
+        "psnr": 20.587800316139745,
+        "sharedPixels": 4509,
+        "sharedMae": 14.593110076144008
+      },
+      "rigged": {
+        "intersection": 4578,
+        "union": 7324,
+        "predictionOnly": 1666,
+        "referenceOnly": 1080,
+        "iou": 0.6250682687056254,
+        "mae": 33.66484636668123,
+        "psnr": 14.976001861731309,
+        "sharedPixels": 4509,
+        "sharedMae": 33.714792636948324
+      }
+    },
+    {
+      "frame": 350,
+      "seconds": 14,
+      "crop": [
+        2012,
+        1060,
+        224,
+        336
+      ],
+      "without": {
+        "intersection": 9809,
+        "union": 14043,
+        "predictionOnly": 3114,
+        "referenceOnly": 1120,
+        "iou": 0.6984974720501317,
+        "mae": 8.49104563835933,
+        "psnr": 25.539351959820408,
+        "sharedPixels": 8690,
+        "sharedMae": 8.487303413885693
+      },
+      "fused": {
+        "intersection": 9809,
+        "union": 14043,
+        "predictionOnly": 3114,
+        "referenceOnly": 1120,
+        "iou": 0.6984974720501317,
+        "mae": 8.519998640704115,
+        "psnr": 25.523246267882552,
+        "sharedPixels": 8690,
+        "sharedMae": 8.521058688147296
+      },
+      "rigged": {
+        "intersection": 8712,
+        "union": 14950,
+        "predictionOnly": 4021,
+        "referenceOnly": 2217,
+        "iou": 0.582742474916388,
+        "mae": 34.81045301499847,
+        "psnr": 14.832951851285198,
+        "sharedPixels": 8690,
+        "sharedMae": 34.76601457614116
+      }
+    },
+    {
+      "frame": 450,
+      "seconds": 18,
+      "crop": [
+        2422,
+        1266,
+        256,
+        384
+      ],
+      "without": {
+        "intersection": 13409,
+        "union": 18484,
+        "predictionOnly": 3999,
+        "referenceOnly": 1076,
+        "iou": 0.7254382168361826,
+        "mae": 13.971884555149526,
+        "psnr": 21.407886529437107,
+        "sharedPixels": 11677,
+        "sharedMae": 14.295595329850704
+      },
+      "fused": {
+        "intersection": 13409,
+        "union": 18484,
+        "predictionOnly": 3999,
+        "referenceOnly": 1076,
+        "iou": 0.7254382168361826,
+        "mae": 13.987819126457355,
+        "psnr": 21.416327305595146,
+        "sharedPixels": 11677,
+        "sharedMae": 14.307784533698724
+      },
+      "rigged": {
+        "intersection": 11714,
+        "union": 17850,
+        "predictionOnly": 3365,
+        "referenceOnly": 2771,
+        "iou": 0.6562464985994397,
+        "mae": 36.83057310340902,
+        "psnr": 14.273061794276964,
+        "sharedPixels": 11677,
+        "sharedMae": 36.86417744283634
+      }
+    },
+    {
+      "frame": 475,
+      "seconds": 19,
+      "crop": [
+        2108,
+        1238,
+        260,
+        390
+      ],
+      "without": {
+        "intersection": 13434,
+        "union": 15068,
+        "predictionOnly": 764,
+        "referenceOnly": 870,
+        "iou": 0.8915582691797186,
+        "mae": 10.843779465038956,
+        "psnr": 23.31334403139239,
+        "sharedPixels": 11061,
+        "sharedMae": 10.464394418828919
+      },
+      "fused": {
+        "intersection": 13434,
+        "union": 15068,
+        "predictionOnly": 764,
+        "referenceOnly": 870,
+        "iou": 0.8915582691797186,
+        "mae": 10.837576298942981,
+        "psnr": 23.299026743471302,
+        "sharedPixels": 11061,
+        "sharedMae": 10.408763523490943
+      },
+      "rigged": {
+        "intersection": 11282,
+        "union": 18210,
+        "predictionOnly": 3906,
+        "referenceOnly": 3022,
+        "iou": 0.6195496979681494,
+        "mae": 31.89821544643385,
+        "psnr": 15.5843559067428,
+        "sharedPixels": 11061,
+        "sharedMae": 31.908055329536207
+      }
+    },
+    {
+      "frame": 550,
+      "seconds": 22,
+      "crop": [
+        1506,
+        890,
+        216,
+        324
+      ],
+      "without": {
+        "intersection": 9743,
+        "union": 12134,
+        "predictionOnly": 1735,
+        "referenceOnly": 656,
+        "iou": 0.8029503873413548,
+        "mae": 11.362687741626466,
+        "psnr": 22.604568885669273,
+        "sharedPixels": 9318,
+        "sharedMae": 11.371896687415038
+      },
+      "fused": {
+        "intersection": 9743,
+        "union": 12134,
+        "predictionOnly": 1735,
+        "referenceOnly": 656,
+        "iou": 0.8029503873413548,
+        "mae": 11.364808922645318,
+        "psnr": 22.605578808461104,
+        "sharedPixels": 9318,
+        "sharedMae": 11.374472347427917
+      },
+      "rigged": {
+        "intersection": 9572,
+        "union": 12131,
+        "predictionOnly": 1732,
+        "referenceOnly": 827,
+        "iou": 0.7890528398318358,
+        "mae": 33.63480289733946,
+        "psnr": 15.070083425542112,
+        "sharedPixels": 9318,
+        "sharedMae": 32.548865994133216
+      }
+    },
+    {
+      "frame": 650,
+      "seconds": 26,
+      "crop": [
+        1240,
+        556,
+        168,
+        252
+      ],
+      "without": {
+        "intersection": 5788,
+        "union": 8958,
+        "predictionOnly": 2314,
+        "referenceOnly": 856,
+        "iou": 0.6461263674927439,
+        "mae": 9.772402672195346,
+        "psnr": 24.249735921919296,
+        "sharedPixels": 4519,
+        "sharedMae": 9.418676698384598
+      },
+      "fused": {
+        "intersection": 5788,
+        "union": 8958,
+        "predictionOnly": 2314,
+        "referenceOnly": 856,
+        "iou": 0.6461263674927439,
+        "mae": 9.808742225293711,
+        "psnr": 24.22899395987612,
+        "sharedPixels": 4519,
+        "sharedMae": 9.46064763590765
+      },
+      "rigged": {
+        "intersection": 4521,
+        "union": 8644,
+        "predictionOnly": 2000,
+        "referenceOnly": 2123,
+        "iou": 0.5230217491901897,
+        "mae": 39.09334218093342,
+        "psnr": 13.644875862547952,
+        "sharedPixels": 4519,
+        "sharedMae": 39.10385778564579
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f15">
+<title>Astra Replay Lab · Inside the play</title>
+<meta name="description" content="Pause a basketball game at any instant, orbit the play in 3D or see the court from a player’s eye level.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Astra Replay Lab · Inside the play">
+<meta property="og:description" content="Ten players, 28 seconds, any angle. Freeze a real basketball play and move the camera in 3D.">
+<meta property="og:image" content="https://elcronos.github.io/astra-court/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D view of the ball handler facing a defender on the hardwood">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="design.css?v=2">
+<link rel="stylesheet" href="lab/design.css?v=1">
+<script src="lab/app.js?v=1" defer></script>
+</head>
+<body>
+<header>
+<h1><img alt="" src="mark.svg">ASTRA <span id="wideTitle">REPLAY LAB</span></h1>
+<button id="tour" aria-label="Play tour"><svg viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></svg><span>Play tour</span></button>
+<button id="share" aria-label="Share this view" title="Share this view"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg><span>Share</span></button>
+<button id="about" aria-label="About and model downloads" title="About and model downloads"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.4"/></svg></button>
+</header>
+<main>
+<video id="film" playsinline muted preload="none" poster="media/poster.jpg" src="media/replay.mp4" aria-label="Original basketball recording"></video>
+<canvas id="view" tabindex="0" aria-label="Basketball replay. Drag to orbit, pinch or scroll to zoom. Press space to play or pause, and use arrow keys to look around."></canvas>
+<div class="badge" id="badge">Courtside</div>
+<div class="tools">
+<button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.1 5M4 5v6h6"/></svg></button>
+<button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="expand" aria-label="Expand replay" title="Expand replay"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div>
+<div id="evidence"></div>
+<div id="hint">Drag to orbit · Pinch to zoom</div>
+<div id="busy" hidden role="status">Loading play…</div>
+<div id="status" role="status"><div class="loader"></div><span id="message">Building the court…</span><button hidden id="retry">Reload</button><a id="fallback" hidden href="media/replay.mp4">Watch the video</a></div>
+</main>
+<section id="layers" aria-label="Reconstruction">
+<button id="capture" aria-pressed="true" title="Recorded colours and paused camera detail">Capture</button>
+<button id="fusion" aria-pressed="false" title="Blend detail from the same player at other times">Fusion</button>
+<button id="rigged" aria-pressed="false" title="Anatomical models with inferred hands">Rigged</button>
+<button id="coverage" aria-pressed="false" title="Estimated camera support for each part of the surface">Coverage</button>
+<button id="hands" aria-pressed="false" title="Inspect the selected player’s hands">Hands</button>
+<a class="right" href="lab/fusion/"><span class="large">Texture atlas ↗</span><span class="small">Atlas</span></a>
+<a href="lab/bench/"><span class="large">Camera test ↗</span><span class="small">Test ↗</span></a>
+</section>
+<section id="transport" aria-label="Replay controls">
+<button id="play" aria-label="Play"><svg class="triangle" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></svg><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg></button>
+<button id="prev" aria-label="Previous frame" title="Previous frame"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14L8 12l10 7z"/></svg></button>
+<button id="next" aria-label="Next frame" title="Next frame"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l10 7-10 7z"/></svg></button>
+<output id="clock" for="time" aria-live="off">06.80</output>
+<div class="timeline"><input type="range" min="0" max="699" value="170" step="1" id="time" aria-label="Replay time"><div id="ticks"></div></div>
+<span class="total">28.00</span>
+<select id="speed" aria-label="Replay speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option selected value="1">1×</option><option value="1.5">1.5×</option></select>
+<button id="jump" aria-label="Highlights" title="Highlights"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h9M3 19h9m4-10 6 5-6 5z"/></svg><span>Highlights</span></button>
+</section>
+<footer>
+<div id="lens"><button id="original">Video</button><input type="range" min="0" max="100" value="100" id="mix" aria-label="Video to 3D"><button id="model" aria-pressed="true">3D</button></div>
+<nav id="modes" aria-label="Camera">
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 8.8 5v10L12 22l-8.8-5V7zM3.2 7l8.8 5 8.8-5M12 12v10M7.6 4.5l8.8 5"/></svg>Court</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="1.6" y="5" width="20.8" height="14" rx="1.3"/><path d="M12 5v14M2 9h4v6H2M22 9h-4v6h4"/><circle cx="12" cy="12" r="2.5"/></svg>Overhead</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.1" r="4.1"/><path d="M4 21v-2.1c0-3.3 3.3-5.1 8-5.1s8 1.8 8 5.1V21Z"/></svg>Player</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Follow</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7S19 19 12 19 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>POV</button>
+</nav>
+<div id="roster">
+<div id="white" role="group" aria-label="White team"><span>White</span></div>
+<div id="navy" role="group" aria-label="Navy team"><span>Navy</span></div>
+</div>
+</footer>
+<dialog id="highlights">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Highlights</h2>
+<div id="choices"></div>
+</dialog>
+<dialog id="sharing">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Share this view</h2>
+<p id="summary"></p>
+<input type="text" readonly id="link" aria-label="Shareable link">
+<div class="downloads"><button id="copy">Copy link</button><button id="native">Share…</button></div>
+<p id="feedback" role="status"></p>
+<p><a href="lab/preview.mp4" download="Astra-Replay-Lab.mp4">Download the 23-second preview</a> · 17 MB</p>
+</dialog>
+<dialog id="info">
+<form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Inside the play</h2>
+<p><strong>Capture</strong> combines recorded colour and camera textures. <strong>Fusion</strong> adds detail from the same player at other times. Switch between the two without moving the camera to compare. The <a href="lab/bench/">camera test</a> compares all three rendering methods. <strong>Rigged</strong> fits an articulated athlete and tailored uniform to each of the ten motion tracks. The anatomy is illustrative. Faces, garment details, shoes and finger articulation are estimates.</p>
+<p><strong>Hands</strong> follows the wrist nearest the ball. Finger bends are fitted around a sphere. When a tracked wrist intersects the ball, its position is adjusted. The adjustment can exceed 15 cm in poorly observed frames. Choose any jersey to inspect that player. <strong>POV</strong> uses head landmarks with a stabilised fallback. Drag to change the direction.</p>
+<p><strong>Coverage</strong> pauses the play. Mint surfaces have support from aligned cameras. Amber means partial support, red means sparse or oblique observations. Grey means detail has yet to load. The colours do not measure gaze or give a probability of accuracy.</p>
+<p><a href="lab/validation/">Inspect the reference masks</a> · <a href="lab/fusion/">Explore the atlas</a> · <a href="white-9/">Inspect the jersey</a></p>
+<p>Pause the 28-second replay and move the slider from Video to 3D. Drag to orbit, pinch or scroll to zoom, and pan with two fingers or a right drag. Tap a jersey to inspect a player, then choose Follow or POV.</p>
+<p><a href="lab/preview.mp4">Watch the 23-second preview</a> · <a href="./">Original replay</a></p>
+<p>Space plays or pauses. Comma and period step one frame at a time. In 3D, the arrow keys turn the camera and Home resets it.</p>
+<h3>What you’re seeing</h3>
+<p>The recording comes from camera 30. The reconstruction combines 12 synchronised views. Ten meshes change at 25 frames per second. Pause for extra texture detail. Two moments, 6.80 and 19.00 seconds, include refined silhouettes and multi-frame super-resolution.</p>
+<p>Camera counts describe support for tracking a person. Eye direction is approximate. Hands, faces, occluded limbs and the arena can look distorted. The 3D crowd is static. Video and 3D stream on demand, so full 3D playback uses more mobile data.</p>
+<h3>Download the models</h3>
+<p><a href="lab/white-9.glb" download>Rigged White #9 at 6.80 s · GLB ↓</a></p>
+<p>Each capture below contains ten individual players with fixed vertex colours. The viewer adds the court and camera-dependent textures.</p>
+<div class="downloads"><a href="data/170.glb" download="Astra-Court-06.80.glb">06.80 s · GLB ↓</a><a href="data/475.glb" download="Astra-Court-19.00.glb">19.00 s · GLB ↓</a></div>
+<h3>Source &amp; credits</h3><p>Rig and exposed skin geometry adapted from <a href="https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md">MakeHuman</a> with <a href="https://static.makehumancommunity.org/assets/assetpacks/skins02.html">Aksel by Mindfront</a> (CC0). Sportswear is a new interpretation. No endorsement is implied.</p>
+<p>Adapted from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball" target="_blank" rel="noopener">AVS-VRU Basketball · Long360</a>, via BestWJH, Jiahao Wu et al. (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Changes include rectification, cropping, segmentation, enhancement, mesh reconstruction and court texturing. Rendered with <a href="three-license.txt" target="_blank" rel="noopener">Three.js</a>.</p>
+</dialog>
+</body></html>

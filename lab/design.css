@@ -1,0 +1,51 @@
+#layers{display:flex;align-items:center;gap:5px;padding:6px 0 4px;border-bottom:1px solid var(--line)}
+#layers button,#layers a{font-size:13px;min-height:36px;font-weight:600}
+#layers button{padding:0 13px}
+#layers .right{margin-left:auto}
+#layers a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--dim);padding:0 6px}
+#layers a:hover{color:var(--mint)}
+#layers .small{display:none}
+#layers .glyph{width:15px;height:15px}
+#evidence{position:absolute;left:14px;bottom:12px;max-width:calc(100% - 28px);color:#e6eef6;font-size:12px;line-height:1.35;pointer-events:none;display:flex;align-items:center;gap:9px;padding:8px 12px;border-radius:10px;backdrop-filter:blur(12px);background:#08121de0}
+#evidence:empty{display:none}
+#evidence i{height:7px;width:70px;border-radius:3px;background:linear-gradient(90deg,#ff5832,#ffc33e,#42efba)}
+#evidence strong{font:600 11px var(--mono);color:var(--mint)}
+#evidence:not(:empty)~#hint,main.video #evidence{display:none}
+#hands{border-left:1px solid var(--line);border-radius:0 8px 8px 0}
+#layers [aria-pressed=true]{box-shadow:inset 0 0 0 1px #365959}
+#layers button:hover{color:#efffff}
+#layers button:focus-visible{outline-offset:0}
+#wideTitle{color:#86f5d6}
+#modelsLink{display:flex;gap:12px;margin-top:20px}
+#info strong{color:#e6f1f5}
+body.big #layers{display:none}
+@media(max-width:660px){
+#layers{gap:1px;padding:4px 0;justify-content:space-between}
+#layers .small{display:inline}
+#layers .large{display:none}
+#layers a,#layers button{padding:0 8px;font-size:12px}
+#layers a{gap:4px}
+#evidence{font-size:11px;left:9px;bottom:9px;padding:7px 9px;gap:6px;max-width:calc(100% - 18px)}
+#layers .right{margin-left:0}
+#evidence strong{font-size:10px}
+.badge{max-width:calc(100% - 182px)}#hint{font-size:11px}
+}
+@media(max-width:370px){
+#layers a,#layers button{padding:0 5px;font-size:11px}.badge{max-width:calc(100% - 153px)}#layers .glyph{display:none}
+}
+@media(max-height:535px) and (orientation:landscape){
+body:not(.big){grid-template-rows:42px minmax(0,1fr) 37px 43px}
+#layers{grid-row:3;grid-column:1/-1;padding:0}
+#layers button,#layers a{min-height:32px}
+#transport{grid-row:4}
+#evidence{bottom:7px;font-size:11px}
+}
+@media(max-height:690px) and (orientation:portrait){
+#layers a,#layers button{min-height:31px}nav button{min-height:31px}#roster button{height:32px}#transport{padding:3px 0}footer{gap:1px}
+}
+@media(max-width:670px){
+ #layers .right{display:none}
+ #layers button,#layers a{padding-inline:6px}
+}
+@media(max-width:369px){#layers button,#layers a{padding-inline:3px}}
+@media(max-width:337px){#layers button,#layers a{padding-inline:2px;font-size:10.5px}}

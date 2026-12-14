@@ -1,0 +1,219 @@
+{
+  "camera": 1,
+  "sourceCameras": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15,
+    18,
+    21,
+    24,
+    27,
+    30,
+    33
+  ],
+  "player": "White #9",
+  "source": "AVS-VRU Basketball Long360 • Jiahao Wu et al. via BestWJH • CC BY 4.0",
+  "footage": "https://huggingface.co/datasets/BestWJH/VRU_Basketball",
+  "cameraFile": "long360/view_001.mp4",
+  "crc32": "876ca731",
+  "pipeline": "Astra Court captured player mesh only. Native 4K sensor crop [x, y, width, height]. Calibration from the supplied camera rig. The held-out video does not enter player tracking, geometry, appearance or model alignment.",
+  "reference": "SAM 2 with human prompts on sensor crops, first mask, majority filter, small-component removal and local court paint and shoe exclusions on frames 170 and 650. Imperfect masks include occlusion uncertainty.",
+  "scoring": "IoU on whole player silhouette vs visible camera mask. MAE and PSNR computed in 8-bit display RGB over their pixel intersection. Base uses vertex colour only. Detail uses the paused photographic texture path. Means give each of the nine frames equal weight.",
+  "mean": {
+    "iou": 0.7535720558832475,
+    "mae": 10.842614057625715,
+    "psnr": 23.549998133019162,
+    "baseMae": 16.520785478995705,
+    "basePsnr": 20.404702923114282
+  },
+  "specialMean": {
+    "iou": 0.881518686535359,
+    "mae": 9.415651007324048,
+    "psnr": 24.662465325813717,
+    "baseMae": 14.100934766774234,
+    "basePsnr": 21.359875191933938
+  },
+  "regularMean": {
+    "iou": 0.7170158756969299,
+    "mae": 11.25031778628333,
+    "psnr": 23.232150363649286,
+    "baseMae": 17.212171396773268,
+    "basePsnr": 20.13179656059438
+  },
+  "samples": [
+    {
+      "frame": 50,
+      "seconds": 2,
+      "crop": [
+        1106,
+        972,
+        232,
+        348
+      ],
+      "intersection": 12320,
+      "union": 15127,
+      "referenceOnly": 188,
+      "predictionOnly": 2619,
+      "iou": 0.8144377602961592,
+      "mae": 10.113122294372294,
+      "psnr": 23.919487092745978,
+      "baseMae": 15.972294372294373,
+      "basePsnr": 20.372778910767636
+    },
+    {
+      "frame": 150,
+      "seconds": 6,
+      "crop": [
+        896,
+        722,
+        188,
+        282
+      ],
+      "intersection": 6225,
+      "union": 10030,
+      "referenceOnly": 179,
+      "predictionOnly": 3626,
+      "iou": 0.6206380857427717,
+      "mae": 10.023989290495315,
+      "psnr": 24.291281747847137,
+      "baseMae": 15.788540829986614,
+      "basePsnr": 20.570082055617092
+    },
+    {
+      "frame": 170,
+      "seconds": 6.8,
+      "crop": [
+        894,
+        630,
+        176,
+        264
+      ],
+      "intersection": 6652,
+      "union": 7633,
+      "referenceOnly": 521,
+      "predictionOnly": 460,
+      "iou": 0.8714791038909996,
+      "mae": 7.98752254960914,
+      "psnr": 26.011586620235043,
+      "baseMae": 11.999348566847063,
+      "basePsnr": 22.61830979720079
+    },
+    {
+      "frame": 250,
+      "seconds": 10,
+      "crop": [
+        356,
+        584,
+        164,
+        246
+      ],
+      "intersection": 5012,
+      "union": 7049,
+      "referenceOnly": 646,
+      "predictionOnly": 1391,
+      "iou": 0.7110228401191658,
+      "mae": 15.01709231178505,
+      "psnr": 20.612740408105807,
+      "baseMae": 21.38953179036978,
+      "basePsnr": 18.227218668272997
+    },
+    {
+      "frame": 350,
+      "seconds": 14,
+      "crop": [
+        2012,
+        1060,
+        224,
+        336
+      ],
+      "intersection": 9809,
+      "union": 14043,
+      "referenceOnly": 1120,
+      "predictionOnly": 3114,
+      "iou": 0.6984974720501317,
+      "mae": 8.49104563835933,
+      "psnr": 25.539351959820408,
+      "baseMae": 14.69844020797227,
+      "basePsnr": 21.745408944388306
+    },
+    {
+      "frame": 450,
+      "seconds": 18,
+      "crop": [
+        2422,
+        1266,
+        256,
+        384
+      ],
+      "intersection": 13409,
+      "union": 18484,
+      "referenceOnly": 1076,
+      "predictionOnly": 3999,
+      "iou": 0.7254382168361826,
+      "mae": 13.971884555149526,
+      "psnr": 21.407886529437107,
+      "baseMae": 19.510652049618415,
+      "basePsnr": 19.40496657264445
+    },
+    {
+      "frame": 475,
+      "seconds": 19,
+      "crop": [
+        2108,
+        1238,
+        260,
+        390
+      ],
+      "intersection": 13434,
+      "union": 15068,
+      "referenceOnly": 870,
+      "predictionOnly": 764,
+      "iou": 0.8915582691797186,
+      "mae": 10.843779465038956,
+      "psnr": 23.31334403139239,
+      "baseMae": 16.202520966701403,
+      "basePsnr": 20.10144058666709
+    },
+    {
+      "frame": 550,
+      "seconds": 22,
+      "crop": [
+        1506,
+        890,
+        216,
+        324
+      ],
+      "intersection": 9743,
+      "union": 12134,
+      "referenceOnly": 656,
+      "predictionOnly": 1735,
+      "iou": 0.8029503873413548,
+      "mae": 11.362687741626466,
+      "psnr": 22.604568885669273,
+      "baseMae": 16.550412261794794,
+      "basePsnr": 20.065833234787164
+    },
+    {
+      "frame": 650,
+      "seconds": 26,
+      "crop": [
+        1240,
+        556,
+        168,
+        252
+      ],
+      "intersection": 5788,
+      "union": 8958,
+      "referenceOnly": 856,
+      "predictionOnly": 2314,
+      "iou": 0.6461263674927439,
+      "mae": 9.772402672195346,
+      "psnr": 24.249735921919296,
+      "baseMae": 16.57532826537664,
+      "basePsnr": 20.536287537683023
+    }
+  ]
+}

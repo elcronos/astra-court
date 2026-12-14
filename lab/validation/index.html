@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091016">
+<title>Camera 01 · Astra Court</title>
+<meta name="description" content="Compare nine renderings of White #9 against a real camera excluded from player reconstruction.">
+<link rel="icon" href="../../mark.svg">
+<style>
+:root{color-scheme:dark;--bg:#091016;--surface:#101c25;--border:#293a46;--ink:#f5f9fb;--dim:#aabcc9;--mint:#73f5c9}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 30% 0,#13242d 0,transparent 45%),var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1096px;padding:0 28px 42px;margin:auto}
+header,.row,.brand,.deck,.legend,.select,.metric,.scale,.transport{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:74px;border-bottom:1px solid var(--border)}
+.brand{font-weight:950;letter-spacing:-1px;font-size:22px;font-style:italic;color:var(--ink);text-decoration:none;gap:9px}
+.brand img{width:30px}
+.brand span,small,.note,.kicker{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.2px;color:var(--dim);text-transform:uppercase}
+.brand span{letter-spacing:2px}
+a{color:var(--mint);text-underline-offset:3px}
+a:hover{color:white}
+button,select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.return{padding:9px 15px;background:#112e28;border:1px solid #2b5f53;text-decoration:none;border-radius:9px;font-size:14px;font-weight:650}
+h1,h2,h3,p,dl,dd,figure{margin:0}
+h1{font-size:clamp(32px,4.2vw,51px);line-height:1.06;letter-spacing:-.052em;font-weight:735}
+h1 b,.kicker,strong{color:var(--mint)}
+h2{font-size:23px;letter-spacing:-.03em;line-height:1.18}
+p{color:var(--dim);line-height:1.58}
+.lead{display:grid;grid-template-columns:1fr .95fr;gap:35px;align-items:center;padding:27px 0}
+.lead .kicker{margin-bottom:10px}
+.lead p{font-size:16px}
+.view{border:1px solid var(--border);background:var(--surface);border-radius:17px;overflow:hidden}
+.deck{padding:13px 18px;border-bottom:1px solid var(--border)}
+.transport{gap:6px}
+.transport button,.transport select{font-size:21px;line-height:1;padding:7px 10px;border:1px solid #314453;border-radius:7px;background:#182834;height:38px;color:#d5e8f3;min-width:38px}
+.transport select{font:600 14px ui-monospace,Menlo,Consolas,monospace;min-width:116px}
+.select{gap:2px;padding:3px;background:#0b151e;border:1px solid #2b3e4d;border-radius:9px}
+.select button{padding:6px 12px;color:#b8c9d5;border-radius:6px;font-weight:600;font-size:14px}
+.select button[aria-pressed=true]{color:var(--mint);background:#223b42}
+.transport button:hover,.select button:hover{color:white;background:#2a4350}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+figure{background:#101c25;position:relative}
+figure .photo{width:100%;height:clamp(270px,37vw,397px);display:grid;place-items:center;overflow:hidden;background:radial-gradient(#233440,#14222c);cursor:zoom-in}
+.photo img{display:block;width:100%;height:100%;object-fit:contain;max-height:clamp(270px,37vw,397px)}
+.photo:focus-visible{outline-offset:-4px}
+figcaption{padding:12px 17px;text-align:left;font-size:14px;font-weight:620;color:#e7f1f5;border-bottom:1px solid var(--border)}
+figcaption span{color:var(--mint);margin-right:6px}
+#mask{float:right;font-size:12px;color:var(--mint);text-decoration:underline;text-underline-offset:3px}
+.legend{font-size:13px;color:var(--dim);border-top:1px solid var(--border);padding:14px 18px;align-items:center;flex-wrap:wrap}
+.legend>span,.scale{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:10px;height:10px;display:inline-block;border-radius:2px;background:#7e9dfc}
+.legend .extra{background:#e18be7}
+.scale i{width:94px;background:linear-gradient(90deg,#162835,#147688,#37c6a2,#f7bc4a,#f45f43);border:1px solid #354855}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-top:1px solid var(--border);background:var(--border)}
+dl div{padding:15px 19px;background:#13212b}
+dt{font-size:13px;color:#bdced9}
+dd{font-weight:650;font-size:31px;letter-spacing:-1px;line-height:1.27;font-variant-numeric:tabular-nums;margin-top:2px}
+dd small{font:500 13px -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:0;text-transform:none}
+#frameNote{padding:14px 18px;font-size:14px;border-top:1px solid var(--border)}
+.detail{display:grid;grid-template-columns:1.12fr 1fr;gap:42px;padding:31px 0}
+.detail p{margin-top:10px;font-size:15px}
+.plot{margin-top:15px;display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.plot button{display:grid;gap:6px;font:500 11px Menlo,Consolas,monospace;color:var(--dim);letter-spacing:-.5px}
+.plot button i{display:flex;align-items:flex-end;height:72px;background:#1d2e3a;overflow:hidden;border-radius:5px}
+.plot button span{display:block;background:#44667a;width:100%;border-top:2px solid #88b7c9}
+.plot button[aria-pressed=true] span,.plot button:hover span{background:#2d967b;border-color:var(--mint)}
+.plot button[aria-pressed=true]{color:var(--mint)}
+.how{border-top:1px solid var(--border);padding:20px 0;border-bottom:1px solid var(--border)}
+summary{cursor:pointer;font-weight:620}
+.how li{margin:10px 0;color:var(--dim);max-width:89ch}
+footer{font-size:13px;margin-top:20px;color:var(--dim)}
+dialog{background:var(--surface);border-radius:14px;border:1px solid var(--border);color:var(--ink);padding:14px;max-height:96svh}
+dialog img{display:block;max-height:75svh;width:min(78vw,51svh);object-fit:contain}
+dialog button{color:var(--mint);padding:9px 0 9px 10px;font-size:15px}
+dialog::backdrop{background:rgba(2,7,11,.88)}
+[hidden]{display:none!important}
+@media(max-width:780px){
+main{padding:0 18px 36px}.lead{grid-template-columns:1fr;gap:9px;padding:22px 0}.lead p{font-size:15px}.detail{grid-template-columns:1fr;gap:26px}
+figcaption{font-size:14px;padding:11px}figcaption span{display:none}.gallery .photo,.photo img{height:42vw;max-height:350px}.legend{gap:10px;padding:13px}.legend>span:last-child{display:none}.transport select{min-width:auto}
+}
+@media(max-width:565px){
+header{height:60px}.brand{font-size:18px;gap:6px}.brand img{width:24px}.brand span{font-size:10px}.return{font-size:13px;padding:8px 11px}main{padding:0 12px 32px}
+.lead{padding:18px 2px 16px}.lead .kicker{font-size:10px;margin-bottom:6px}.lead p{font-size:14px}
+.deck{gap:6px;padding:9px 8px}.transport{gap:3px}.transport button,.transport select{height:36px;padding:4px;min-width:30px}.transport select{font-size:12px;letter-spacing:-.4px;max-width:95px}
+.select{gap:1px}.select button{font-size:12px;padding:6px 8px}.select .optional{display:none}#detail{text-transform:capitalize}.gallery .photo,.photo img{height:46vw}
+figcaption{font-size:12px;padding:8px 5px;text-align:center;white-space:nowrap}.wide{display:none}
+#mask{float:none;margin-left:5px;font-size:11px;padding:0 1px}.legend{font-size:11px;line-height:1.28;gap:6px;padding:11px 8px}.legend>span,.scale{gap:4px}.legend .scale i{width:44px;height:8px}.legend i{width:8px;height:8px}
+dl div{padding:11px 7px}dt{font-size:11px}dd{font-size:24px}dd small{font-size:11px}
+#frameNote{font-size:13px;padding:11px 12px}.detail{padding:24px 2px}h2{font-size:21px}.detail p,.how li{font-size:14px}.plot{gap:3px}.plot button{font-size:10px}.how ol{padding-left:19px}
+}
+@media(max-width:355px){.brand span{display:none}.select button{font-size:11px;padding:6px}.transport select{max-width:77px}.legend .scale i{width:23px}.legend{font-size:10px}.gallery figcaption{font-size:11px}dd{font-size:21px}.plot button{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="brand" href="../"><img src="../../mark.svg" alt="">ASTRA <span>COURT</span></a>
+<a id="return" class="return" href="../?t=6.8&amp;view=court">← Replay at 6.80s</a>
+</header>
+<section class="lead">
+<div><div class="kicker">White #9 &nbsp; / &nbsp; Held-out camera test</div><h1>Through camera <b>01</b></h1></div>
+<p>Twelve cameras supplied the player reconstruction. We rendered it from a thirteenth camera’s position and compared the result with the footage we kept aside.</p>
+</section>
+<section class="view" aria-label="Photo comparison">
+<div class="deck">
+<div class="transport">
+<button id="prev" aria-label="Previous sample">‹</button>
+<select aria-label="Sample time" id="time"></select>
+<button id="next" aria-label="Next sample">›</button>
+</div>
+<div class="select" aria-label="Render appearance">
+<button id="base" aria-pressed="false">Colour<span class="optional"> only</span></button>
+<button id="detail" aria-pressed="true"><span class="optional">Photo </span>detail</button>
+</div>
+</div>
+<div class="gallery">
+<figure><figcaption><span>01</span>Sensor<button id="mask" aria-pressed="false">Mask</button></figcaption><button class="photo" aria-label="Enlarge reference photo" id="reference"><img id="original" alt="Original view from camera 01" src="sensor-170.png"></button></figure>
+<figure><figcaption><span>02</span>Rendered</figcaption><button class="photo" aria-label="Enlarge rendered surface" id="reconstruction"><img id="prediction" alt="Reconstructed view from camera 01" src="detail-170.png"></button></figure>
+<figure><figcaption><span>03</span>Error map</figcaption><button class="photo" aria-label="Enlarge error map" id="difference"><img id="error" alt="Mean absolute RGB error and silhouette differences" src="error-170.png"></button></figure>
+</div>
+<div class="legend">
+<div class="scale">0 <i></i> 80+ <span class="wide">RGB error</span></div>
+<span><i></i>Sensor only</span><span><i class="extra"></i>Render only</span><span>Tap a view to enlarge</span>
+</div>
+<dl aria-live="polite">
+<div><dt>Mask overlap</dt><dd id="iou">—</dd></div>
+<div><dt>RGB error</dt><dd><span id="mae">—</span> <small>/ 255</small></dd></div>
+<div><dt>PSNR</dt><dd><span id="psnr">—</span> <small>dB</small></dd></div>
+</dl>
+<p id="frameNote" aria-live="polite"></p>
+</section>
+<div class="detail">
+<section>
+<h2>Overlap by replay time</h2>
+<p>Across nine samples the average overlap was <strong id="mean">—</strong>. Choose a bar to inspect that moment in seconds.</p>
+<div class="plot" id="plot" aria-label="Silhouette overlap at each time"></div>
+</section>
+<section>
+<h2>What the texture adds</h2>
+<p>Mean RGB error fell from <strong id="old">—</strong> to <strong id="new">—</strong> out of 255 when the renderer used the camera textures. Both views use the same geometry.</p>
+<p>This measures White #9’s captured surface. It leaves the separate anatomical model, finger positions and direction of gaze untested.</p>
+</section>
+</div>
+<details class="how">
+<summary>How we scored the frames</summary>
+<ol>
+<li>We built the player from cameras 00, 03, 06, 09, 12, 15, 18, 21, 24, 27, 30 and 33. Camera 01 supplied only the viewing geometry and independent reference frames. All cameras share the dataset’s calibration.</li>
+<li>We took seven samples every four seconds starting at 2.00s, plus the two separately refined frames at 6.80s and 19.00s. These are nine samples from one camera. They cannot establish quality across every angle or moment.</li>
+<li>We rendered White #9 alone using the original replay’s WebGL mesh, shader and the withheld camera’s lens distortion. We compared native pixels in matching 4K crops without image alignment or colour correction.</li>
+<li>We marked the person on the camera crops with a box and points. SAM 2 produced the reference masks. We removed isolated speckles and excluded small patches of court marking or another player’s shoe. These masks are estimates. Tap <b>Mask</b> to inspect them.</li>
+<li>Mask overlap is the area shared by the rendered silhouette and the mask divided by their combined area. A player hidden behind another person can appear larger in the isolated render. Both occlusion and segmentation errors affect the score.</li>
+<li>Within the shared area we calculated mean absolute error across red, green and blue channels on a 0–255 scale. Lower error is better. Higher peak signal-to-noise ratio (PSNR) is better. The map runs from dark blue for close agreement to red for errors of 80 or more. The nine frames carry equal weight in the averages.</li>
+</ol>
+<a href="metrics.json" download="camera-01-metrics.json">Download metrics and crop coordinates</a>
+</details>
+<footer>
+Cropped reference frames and reconstructed surfaces from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball">AVS-VRU Basketball Long360</a> by Jiahao Wu et al., via BestWJH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+</footer>
+</main>
+<dialog><div class="row"><b></b><button aria-label="Close enlarged view">Close ×</button></div><img alt=""></dialog>
+<script src="report.js"></script>
+</body>
+</html>

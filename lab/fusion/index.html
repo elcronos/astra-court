@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091118">
+<title>Texture sources · Astra Court</title>
+<link rel="icon" href="../../mark.svg">
+<style>
+:root{color-scheme:dark;--base:#091118;--paper:#101c26;--line:#2b3b49;--mint:#75f5cc;--mute:#acbfcd;--ink:#eff5f8}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(155deg,#11222f,#091118 70%);color:var(--ink);font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+main{width:min(980px,100%);margin:auto;padding:0 26px 60px}
+a{color:var(--mint);text-underline-offset:3px}
+header,.row,section nav,header strong,.selector{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding:19px 0}
+header a{text-decoration:none;font-size:14px;font-weight:600}
+header strong{font:italic 1000 21px system-ui;letter-spacing:-.06em;gap:9px}
+header img{height:17px}
+section{border:1px solid var(--line);background:var(--paper);border-radius:15px;overflow:hidden;margin-top:22px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.045em;line-height:1.12;margin-top:30px}
+h2{font-size:21px;letter-spacing:-.03em}
+h3{font-size:17px;letter-spacing:-.02em}
+p{color:var(--mute);margin-top:7px}
+small,.label,time{font:600 11px/1.6 ui-monospace,Menlo,monospace;letter-spacing:1.4px;color:var(--mute);text-transform:uppercase}
+nav{padding:14px;flex-wrap:wrap}
+label{font-size:13px;color:var(--mute);font-weight:600;display:flex;align-items:center;gap:9px}
+select,button{font:600 14px system-ui;color:inherit;cursor:pointer;border:0;border-radius:8px;min-height:40px;padding:9px 13px;background:transparent}
+select,.switch{background:#0c1620;border:1px solid var(--line);border-radius:9px;color:var(--ink)}
+button{color:var(--mute)}
+button[aria-pressed=true]{color:var(--mint);background:#243b40}
+:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-block:1px solid var(--line)}
+figure{padding:18px 24px 24px;min-width:0;background:radial-gradient(ellipse at 50% 55%,#35495b,#13212e 80%)}
+canvas{width:min(79%,239px);aspect-ratio:1;display:block;margin:15px auto 20px}
+strong{text-transform:none}
+time{letter-spacing:0;color:var(--mint)}
+figcaption{font-size:13px;color:#b8cbd8}
+figcaption .row{margin-top:8px}
+.scale{height:5px;background:#233644;border-radius:3px;overflow:hidden}
+.scale b{display:block;background:var(--mint);height:100%}
+#notice{font-size:14px;padding:14px 20px;margin:0}
+.line{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.detail{margin-top:25px;font-size:15px}
+summary{cursor:pointer;color:var(--mint);padding:10px 0}
+.sources{font-size:13px;border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+table{width:100%;font-size:13px;border-collapse:collapse}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:5px}
+tr{font-variant-numeric:tabular-nums}
+#problem{background:#57262b;padding:10px 15px;border-radius:8px;color:white}
+@media(max-width:750px){
+ main{padding-inline:15px}header{padding:16px 0}header strong{font-size:18px}header a{font-size:13px}
+ h1{margin-top:24px}.intro{font-size:15px}
+ .selector{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:9px}
+ label{display:block}select{display:block;margin-top:4px;width:100%;min-width:0}
+ .switch{display:flex;width:100%;text-align:center}.switch button{flex:1}
+ figure{padding:13px 10px 14px}canvas{width:100%;margin:12px auto 15px}
+ figcaption .row{display:block;line-height:1.6}figcaption span{display:block}
+ #notice{padding:14px}section{margin-top:18px}.line{display:block}h3{font-size:15px}
+}
+@media(max-width:380px){header strong small{display:none}select{font-size:13px;padding-inline:5px}nav{padding:10px}.tiles{font-size:14px}}
+</style>
+<main>
+<header><strong><img src="../../mark.svg" alt="">ASTRA <small>COURT</small></strong><a href="../?t=6.80&amp;view=court">← Back to the replay</a></header>
+<h1>Where the detail comes from</h1>
+<p class="intro">Across 28 seconds, twelve cameras catch different parts of each player. Explore the texture patches that help fill gaps when you turn the camera.</p>
+<p hidden id="problem">The texture data could not load. <a href="">Retry</a></p>
+<section>
+<nav aria-label="Texture selection">
+<div class="selector">
+<label>Player<select id="player" aria-label="Player"></select></label>
+<label>Region<select id="part" aria-label="Region"></select></label>
+</div>
+<div class="switch"><button id="rgb" aria-pressed="true">Texture</button><button id="mask" aria-pressed="false">Support</button></div>
+</nav>
+<div class="tiles">
+<figure><h3></h3><canvas width="124" height="124"></canvas><figcaption><div class="scale"><b></b></div><div class="row"><span></span><time></time></div></figcaption></figure>
+<figure><h3></h3><canvas width="124" height="124"></canvas><figcaption><div class="scale"><b></b></div><div class="row"><span></span><time></time></div></figcaption></figure>
+</div>
+<p id="notice" aria-live="polite">Loading the combined textures…</p>
+</section>
+<div class="line">
+<div class="detail"><h2>How to read the patches</h2>
+<p>These are flattened texture coordinates. The shape will stretch when a player bends, turns or moves. Short sleeves, loose shorts and nearby players can also cross a patch boundary.</p>
+<p>Switch to <b>Support</b> to see which parts agree across the selected observations. Brighter mint represents stronger support. This score is a visual guide, not a probability of accuracy.</p>
+</div>
+<div class="detail"><h2>Why some areas look softer</h2>
+<p>Each 124 × 124 patch combines several moments. We line up the visible surfaces, reduce the weight of conflicting colours and keep a sharp reference for small details such as jersey numbers.</p>
+<p>Fine facial detail and fast-moving limbs occupy very few camera pixels. Even a high support score cannot recover features the cameras could not resolve.</p>
+</div>
+</div>
+<div class="line">
+<div class="detail"><details><summary></summary><table></table></details></div>
+<div class="detail"><details><summary></summary><table></table></details></div>
+</div>
+<p class="sources">Derived from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball">AVS-VRU Basketball Long360</a>, Jiahao Wu et al. via BestWJH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Frames were cropped, aligned, combined and resampled. <a href="manifest.json">Source manifest</a></p>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const player=el('player'),part=el('part'),rgb=el('rgb'),mask=el('mask'),atlas=new Image()
+let data
+const regions=['Jersey','Head','Shorts','Upper arms','Forearms','Thighs','Shins','Shoes']
+function show(){
+ if(!data)return
+ const k=Number(player.value),q=Number(part.value),support=mask.getAttribute('aria-pressed')==='true'
+ const names=q<3?['Front','Back']:['Left','Right']
+ const sources=new Set(),times=new Set(),cams=new Set()
+ document.querySelectorAll('figure').forEach((figure,i)=>{
+   const tile=data.players[k].tiles[2*q+i],title=names[i]
+   const canvas=figure.querySelector('canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true})
+   ctx.clearRect(0,0,124,124);ctx.drawImage(atlas,128*(2*q+i)+2,k*128+2,124,124,0,0,124,124)
+   if(support){
+     const patch=ctx.getImageData(0,0,124,124)
+     for(let j=0;j<patch.data.length;j+=4){
+       const f=patch.data[j+3]/255
+       patch.data.set([10+105*f,20+225*f,32+172*f,255],j)
+     }
+     ctx.putImageData(patch,0,0)
+   }
+   canvas.setAttribute('aria-label',player.selectedOptions[0].text+' '+regions[q]+' '+title+' '+(support?'support':'texture'))
+   figure.querySelector('h3').textContent=title
+   figure.querySelector('b').style.width=(100*tile.meanSupport)+'%'
+   figure.querySelector('span').textContent='Mean support '+Math.round(tile.meanSupport*100)+'/100'
+   figure.querySelector('time').textContent=tile.sources.length+' samples'
+   const details=document.querySelectorAll('details')[i]
+   details.querySelector('summary').textContent=title+' sources · '+tile.sources.length
+   const table=details.querySelector('table')
+   table.innerHTML='<thead><tr><th>Camera</th><th>Frame</th><th>Time</th></tr></thead>'
+   const tbody=table.createTBody()
+   for(const [n,c] of tile.sources){
+     sources.add(n*36+c);times.add(n);cams.add(c)
+     const tr=tbody.insertRow()
+     for(const label of ['V'+String(c).padStart(2,'0'),n,(n/25).toFixed(2)+' s'])tr.insertCell().textContent=label
+   }
+ })
+ el('notice').textContent=player.selectedOptions[0].text+' · '+sources.size+' camera frames from '+cams.size+' cameras at '+times.size+' different moments. '+(support?'Dark areas have little support.':'Faded edges have less support.')
+}
+player.onchange=part.onchange=show
+for(const b of [rgb,mask])b.onclick=()=>{
+ rgb.setAttribute('aria-pressed',String(b===rgb));mask.setAttribute('aria-pressed',String(b===mask));show()
+}
+atlas.src='atlas.webp'
+Promise.all([fetch('manifest.json').then(r=>r.json()),atlas.decode()]).then(([m])=>{
+ data=m
+ for(let p of m.players)player.add(new Option((p.team==='white'?'White':'Navy')+' #'+p.number,p.track))
+ regions.forEach((s,i)=>part.add(new Option(s,i)))
+ const params=new URLSearchParams(location.search),track=Number(params.get('k'))
+ if(Number.isInteger(track)&&track>=0&&track<m.players.length)player.value=track
+ show()
+}).catch(e=>{console.error(e);el('problem').hidden=false})
+</script>
+</html>
