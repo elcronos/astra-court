@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f15">
+<meta name="description" content="Explore two moments of basketball in 3D. Orbit the play, inspect each of the ten players or see the floor from their eye level.">
+<title>Astra Court · 3D basketball</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="design.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+<h1><img alt="" src="mark.svg">ASTRA <span>COURT</span></h1>
+<div id="times" role="group" aria-label="Captured moment"><button aria-pressed="true" aria-label="6.80 seconds">06.80<span>s</span></button><button aria-pressed="false" aria-label="19 seconds">19.00<span>s</span></button></div>
+<button id="about" aria-label="About and model downloads" title="About and model downloads"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.7v.4"/></svg></button>
+</header>
+<main>
+<canvas id="view" tabindex="0" aria-label="3D basketball scene. Drag to orbit, pinch or scroll to zoom, use arrow keys to look around."></canvas>
+<div class="badge" id="badge" aria-live="polite">Courtside</div>
+<div class="tools">
+<button id="reset" aria-label="Reset camera" title="Reset camera"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1.1 5M4 5v6h6"/></svg></button>
+<button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+</div>
+<div id="hint">Drag to orbit · Pinch to zoom</div>
+<div id="status" role="status"><div class="loader"></div><span id="message">Building the court…</span><button hidden id="retry">Reload</button></div>
+</main>
+<footer>
+<nav id="modes" aria-label="Camera">
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 2 8.8 5v10L12 22l-8.8-5V7zM3.2 7l8.8 5 8.8-5M12 12v10M7.6 4.5l8.8 5"/></svg>Court</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="1.6" y="5" width="20.8" height="14" rx="1.3"/><path d="M12 5v14M2 9h4v6H2M22 9h-4v6h4"/><circle cx="12" cy="12" r="2.5"/></svg>Overhead</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.1" r="4.1"/><path d="M4 21v-2.1c0-3.3 3.3-5.1 8-5.1s8 1.8 8 5.1V21Z"/></svg>Player</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M1.5 12S5 5 12 5s10.5 7 10.5 7S19 19 12 19 1.5 12 1.5 12Z"/><circle cx="12" cy="12" r="3.2"/></svg>POV</button>
+</nav>
+<div id="roster">
+<div id="white" role="group" aria-label="White team"><span>White</span></div>
+<div id="navy" role="group" aria-label="Navy team"><span>Navy</span></div>
+</div>
+</footer>
+<dialog id="info">
+<form method="dialog"><button aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+<h2>Astra Court</h2>
+<p>Two captured moments, ten players and twelve camera angles. Select a jersey to inspect a player. Drag to look around, pinch to zoom or drag with two fingers to pan.</p>
+<p>Each 3D surface is fitted to player silhouettes. The viewer blends enhanced images from nearby angles as you orbit. Occlusions, hands and faces can still look soft or incomplete. POV places the camera near a player’s eyes and estimates a viewing direction. Actual gaze is unknown.</p>
+<h3>3D models</h3>
+<p>Each GLB contains ten individually selectable players in court coordinates. It uses fixed vertex colours. The higher-detail, view-dependent textures run in this viewer.</p>
+<div class="downloads">
+<a href="data/170.glb" download="Astra-Court-06.80.glb">06.80 s · GLB ↓</a><a href="data/475.glb" download="Astra-Court-19.00.glb">19.00 s · GLB ↓</a>
+</div>
+<h3>Source &amp; credits</h3>
+<p>Adapted from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball" target="_blank" rel="noopener">AVS-VRU Basketball · Long360</a>, via BestWJH, Jiahao Wu et al. (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Changes include segmentation, multi-frame super-resolution, mesh reconstruction and court texturing. Rendered with <a href="three-license.txt" target="_blank" rel="noopener">Three.js</a>.</p>
+</dialog>
+</body></html>
