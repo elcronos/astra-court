@@ -6,7 +6,7 @@ const Module=require('node:module'),zlib=require('node:zlib')
 const modules=process.env.ASTRA_MODULES||require('node:path').resolve(__dirname,'../../node_modules')
 const T=require(modules+'/three'),{buildSync}=require(modules+'/esbuild')
 const code=buildSync({
-  stdin:{contents:"export {makeAthlete} from './player.js'",resolveDir:__dirname},
+  stdin:{contents:"export {makeAthlete,poseAt} from './player.js'",resolveDir:__dirname},
   platform:'node',bundle:true,write:false,target:'es2020',external:['three']
 })
 const mod=new Module('grip',module)
@@ -22,6 +22,27 @@ const mesh=JSON.parse(zlib.gunzipSync(fs.readFileSync(path.resolve(__dirname,'..
 const packets=path.resolve(__dirname,'../Astra-Court/site/')
 const poses=new Int16Array(fs.readFileSync(packets+'/lab/poses.bin').buffer)
 const tracks=new Int16Array(fs.readFileSync(packets+'/data/tracks.bin').buffer)
+const fixed=process.argv.includes('--fitted')
+const packed=fixed?new Int16Array(fs.readFileSync(packets+'/lab/fitted/poses.bin').buffer):null
+const report=fixed?JSON.parse(fs.readFileSync(packets+'/lab/fitted/metrics.json')):null
+if(fixed){
+  assert.equal(packed.length,700*10*12*3)
+  const observed=fs.readFileSync(packets+'/lab/fitted/observed.bin')
+  const support=fs.readFileSync(packets+'/lab/support.bin')
+  assert.equal(observed.length,7000)
+  for(const {slot,directFrames} of report.players){
+    let direct=0
+    for(let i=slot;i<observed.length;i+=10){
+      if(observed[i]){assert.equal(observed[i],support[i]);direct++}
+    }
+    assert.equal(direct,directFrames)
+  }
+  assert.equal(require('node:crypto').createHash('sha256').update(packed).digest('hex'),report.sha256)
+}
+const joints=['arm','fore','hand','thigh','shin','ankle'].flatMap(k=>[k+'.L',k+'.R'])
+const lengths=['upperArm','forearm','thigh','shin']
+const pivots=[]
+let short=0,whiteShort=0,maxError=0,worst=0
 const V=T.Vector3,names=Object.keys(mesh.parents),v=new V()
 let tested=0,near=0,close=0,penetrations=0,missing=0,min=Infinity,hero
 for(let k=0;k<10;k++){
@@ -34,11 +55,25 @@ for(let k=0;k<10;k++){
     return [{i,digit:+key[6]||0}]
   }))
   for(let n=0;n<700;n++){
-    const p=Array.from({length:17},(_,i)=>new V().fromArray(poses,((n*10+k)*17+i)*3).multiplyScalar(.001))
+    const p=mod.exports.poseAt(poses,packed,n,k)
     const ball=new V().fromArray(tracks,63*n).multiplyScalar(.001)
     const original=p.map(q=>q.clone())
-    a.update(p,ball)
+    a.update(p,ball,fixed)
     a.group.updateMatrixWorld(true);a.body.skeleton.update()
+    // Read the skin's actual world transforms, independently of the input packet.
+    const q=joints.map(key=>a.bones[key].getWorldPosition(new V()))
+    if(k===0)pivots.push(q.map(x=>x.toArray()))
+    let collapse=false
+    for(const [joint,x] of q.entries()){
+      assert(x.toArray().every(Number.isFinite))
+      maxError=Math.max(maxError,x.distanceTo(original[joint+5])*1000)
+    }
+    for(const [idx,start] of [0,2,6,8].entries())for(let h=0;h<2;h++){
+      const mm=q[start+h].distanceTo(q[start+2+h])*1000
+      if(idx===1&&mm<100)collapse=true
+      if(fixed)worst=Math.max(worst,Math.abs(mm-report.players[k].lengthsMm[lengths[idx]]))
+    }
+    if(collapse){short++;if(k===0)whiteShort++}
     for(let h=0;h<2;h++){
       const minima=[Infinity,Infinity,Infinity,Infinity,Infinity,Infinity]
       for(const {i,digit} of sets[h]){
@@ -59,6 +94,13 @@ for(let k=0;k<10;k++){
   }
 }
 console.log({tested,near,close,penetrations,missing,minRadiusMm:+(min*1000).toFixed(2),heroDigitMinMm:hero})
+console.log({fixed,short,whiteShort,maxPivotChangeMm:maxError,maxSegmentErrorMm:fixed?worst:null})
+if(fixed){
+  assert.equal(short,0)
+  assert(maxError<1e-5)
+  assert(worst<2)
+}else assert.equal(whiteShort,13)
+if(process.env.ASTRA_PIVOTS)fs.writeFileSync(process.env.ASTRA_PIVOTS,JSON.stringify(pivots))
 assert.equal(tested,14000)
 assert.equal(penetrations,0,'Hand vertex inside the 119 mm sphere')
 assert.equal(missing,0,'Close tracked hand missing the ball by over 6 mm')

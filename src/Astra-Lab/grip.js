@@ -48,7 +48,7 @@ function closest(vertices,mats,ball,stride=1){
  }
  return Math.sqrt(best)
 }
-export function fitGrip(p,i,ball,pt,put,side,up,F,k){
+export function fitGrip(p,i,ball,pt,put,side,up,F,k,fixed=false){
  const observed=p[9+i],elbow=p[7+i],raw=observed.distanceTo(ball)
  if(!contacts||raw>=.345)return false
  const dir=i===0?1:-1,scale=k===0?1.075:1.04
@@ -57,9 +57,11 @@ export function fitGrip(p,i,ball,pt,put,side,up,F,k){
  // correction toward the elbow when the observed direction is unreliable.
  const back=unit(sub(elbow,ball),side.clone().multiplyScalar(dir))
  const away=unit(sub(observed,ball),back).lerp(back,1-S(raw,.035,.155))
- const dist=raw<.174?.174:raw<.194?.174+.020*((raw-.174)/.020)**2*(2-(raw-.174)/.020):raw
- const w=ball.clone().addScaledVector(unit(away,back),dist)
- p[9+i]=w
+ // The sequence solver already includes ball clearance. Keep its wrist pivot
+ // fixed and use palm rotation and finger flexion to follow the ball.
+ const dist=fixed?raw:raw<.174?.174:raw<.194?.174+.020*((raw-.174)/.020)**2*(2-(raw-.174)/.020):raw
+ const w=fixed?observed:ball.clone().addScaledVector(unit(away,back),dist)
+ if(!fixed)p[9+i]=w
  const fore=unit(sub(w,elbow),F)
  const toBall=unit(sub(ball,w),F)
  const activity=1-S(dist,.219,.32)
@@ -78,6 +80,10 @@ export function fitGrip(p,i,ball,pt,put,side,up,F,k){
  const mats=Array(16),keys=Array(16)
  let target=1-S(dist,.25,.32)
  let theta=Math.asin(C((.169-.022*S(dist,.21,.283))/dist,0,.99))
+ // With a constrained wrist, open the fingers and roll the palm slightly
+ // toward the little finger on approach. The same prior applies to both hands.
+ const spread=.025+(fixed?.085:.037)*activity
+ if(fixed)theta-=.12*activity
  function bend(f,q){
    let parent=mats[0]
    for(let j=1;j<=3;j++){
@@ -86,7 +92,7 @@ export function fitGrip(p,i,ball,pt,put,side,up,F,k){
      const rest=([0,.125,.15,.075][j]+(f-3)*.015)*(f===1?.45:1)
      const flex=rest*(1-activity)+activity*([0,.23,.29,.16][j]+(f-3)*.015)*(f===1?-.1:.9)+q*[0,.62,.34,.20][j]
      const m=new M().makeRotationAxis(curl,flex)
-     if(j===1)m.multiply(new M().makeRotationAxis(normal,dir*(f-3)*(.025+.037*activity)))
+     if(j===1)m.multiply(new M().makeRotationAxis(normal,dir*(f-3)*spread))
      parent=mats[id]=parent.clone().multiply(around(origin,m,origin))
    }
  }
@@ -95,7 +101,9 @@ export function fitGrip(p,i,ball,pt,put,side,up,F,k){
    const x=unit(fore.clone().lerp(toBall,.45*activity).lerp(along,target),along)
    let y=unit(inward.clone().lerp(toBall,target),toBall)
    if(Math.abs(x.dot(y))>.978)y=sweep
-   const rot=frame(x,y).multiply(bind).scale(new V(scale,scale,scale))
+   const rot=frame(x,y)
+   if(fixed)rot.multiply(new M().makeRotationX(-dir*.08*activity))
+   rot.multiply(bind).scale(new V(scale,scale,scale))
    mats[0]=around(w,rot,wrist)
    for(let f=1;f<=5;f++)bend(f,0)
  }

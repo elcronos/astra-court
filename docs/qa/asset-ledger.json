@@ -1,0 +1,73 @@
+{
+  "version": 2,
+  "project": "Fitted Replay",
+  "assets": [
+    {
+      "id": "fitted9",
+      "file": "lab/fitted/white-9.glb",
+      "kind": "model",
+      "origin": "procedural",
+      "class": "hero",
+      "hero": true,
+      "status": "in-use",
+      "author": "Astra Court, MakeHuman Community, Mindfront and Jiahao Wu et al.",
+      "source": {
+        "name": "MakeHuman CC0 body mesh, weights, rig and skin. AVS-VRU Long360 reference.",
+        "url": "https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md",
+        "script": "src/Astra-Lab/export.js",
+        "retrieved": "2026-12-14"
+      },
+      "licence": {
+        "spdx": "CC-BY-4.0",
+        "verified": true,
+        "verifiedFrom": "listing",
+        "proof": "Recorded reference https://huggingface.co/datasets/BestWJH/VRU_Basketball lists CC BY 4.0. CC0 body assets https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md and https://static.makehumancommunity.org/assets/assetpacks/skins02.html. Third-party marks separate.",
+        "commercial_ok": true,
+        "modifications_ok": true,
+        "credit_required": true,
+        "redistribute_raw": false,
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "credit_text": "Adapted frame 170 of AVS-VRU Basketball Long360 by Jiahao Wu et al., via BestWJH, under CC BY 4.0. New anatomy fitting, skinning, estimated grip and wardrobe."
+      },
+      "decision": {
+        "rung": "adapt",
+        "searched": [
+          "existing replay data and White 9 study",
+          "MakeHuman community body mesh, weights and skin packs"
+        ],
+        "reason": "Reuse the approved generic athlete and two jersey prints. Adapt the live kit to the improved sequence pose and add folds, binding and lining procedurally."
+      },
+      "changes": [
+        "Retargeted to metric joints and constrained estimated grip",
+        "Cropped covered UV charts, built custom kit and geometry",
+        "Rebound player geometry to a 53-joint skeleton at 6.80 seconds",
+        "One body shape per track fit over 700 frames",
+        "Full-resolution garment in inspected views",
+        "Digit contact preserves solved wrist pivots"
+      ],
+      "cost": {
+        "usd": 0
+      },
+      "qa": {
+        "inspect": "docs/qa/white-9.inspect.json",
+        "inspectOk": true,
+        "turntable": "docs/qa/athlete/sheet.png",
+        "engineOk": true,
+        "critic": "docs/qa/athlete/critic.json",
+        "criticScore": 76,
+        "criticArt": 4,
+        "criticVerdict": "pass"
+      },
+      "budget": {
+        "bytes": 4758956,
+        "tris": 47568,
+        "drawCalls": 6,
+        "textures": 5,
+        "gpuMB": 26.65
+      },
+      "used_in": [
+        "lab/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "layout": "frame, roster slot, COCO 5\u201316, xyz. Little-endian signed Int16 millimetres, Y up.",
+  "shape": [
+    700,
+    10,
+    12,
+    3
+  ],
+  "bytes": 504000,
+  "sha256": "b7f0d9b0fcde6cd0db6a130241c9a2ae2a87baa62296af7ed77ab76d9d142b74",
+  "players": [
+    {
+      "slot": 0,
+      "number": 9,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 325,
+      "lengthsMm": {
+        "torso": 512.523,
+        "shoulders": 369.116,
+        "hips": 208.07,
+        "upperArm": 305.769,
+        "forearm": 272.409,
+        "thigh": 438.604,
+        "shin": 440.502
+      },
+      "maxLengthErrorMm": 1.225276,
+      "maxJointRoundingErrorMm": 0.833961,
+      "minForearmMm": 271.23606,
+      "minAnkleHeightMm": 94,
+      "minWristToBallCentreMm": 170.695636,
+      "closestWrist": {
+        "frame": 609,
+        "side": "left"
+      }
+    },
+    {
+      "slot": 1,
+      "number": 2,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 351,
+      "lengthsMm": {
+        "torso": 518.195,
+        "shoulders": 368.171,
+        "hips": 207.095,
+        "upperArm": 314.65,
+        "forearm": 279.35,
+        "thigh": 443.057,
+        "shin": 434.215
+      },
+      "maxLengthErrorMm": 1.29609,
+      "maxJointRoundingErrorMm": 0.835822,
+      "minForearmMm": 278.053952,
+      "minAnkleHeightMm": 96,
+      "minWristToBallCentreMm": 170.795199,
+      "closestWrist": {
+        "frame": 2,
+        "side": "left"
+      }
+    },
+    {
+      "slot": 2,
+      "number": 14,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 347,
+      "lengthsMm": {
+        "torso": 539.455,
+        "shoulders": 381.734,
+        "hips": 217.329,
+        "upperArm": 326.939,
+        "forearm": 286.278,
+        "thigh": 467.068,
+        "shin": 467.045
+      },
+      "maxLengthErrorMm": 1.22686,
+      "maxJointRoundingErrorMm": 0.840799,
+      "minForearmMm": 285.247261,
+      "minAnkleHeightMm": 95,
+      "minWristToBallCentreMm": 173.104015,
+      "closestWrist": {
+        "frame": 440,
+        "side": "right"
+      }
+    },
+    {
+      "slot": 3,
+      "number": 6,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 337,
+      "lengthsMm": {
+        "torso": 515.477,
+        "shoulders": 373.38,
+        "hips": 215.554,
+        "upperArm": 311.275,
+        "forearm": 269.657,
+        "thigh": 445.941,
+        "shin": 442.804
+      },
+      "maxLengthErrorMm": 1.355737,
+      "maxJointRoundingErrorMm": 0.837571,
+      "minForearmMm": 268.479049,
+      "minAnkleHeightMm": 96,
+      "minWristToBallCentreMm": 170.076453,
+      "closestWrist": {
+        "frame": 100,
+        "side": "left"
+      }
+    },
+    {
+      "slot": 4,
+      "number": 23,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 350,
+      "lengthsMm": {
+        "torso": 539.28,
+        "shoulders": 379.547,
+        "hips": 218.293,
+        "upperArm": 318.139,
+        "forearm": 279.332,
+        "thigh": 456.125,
+        "shin": 453.709
+      },
+      "maxLengthErrorMm": 1.282084,
+      "maxJointRoundingErrorMm": 0.847354,
+      "minForearmMm": 278.111488,
+      "minAnkleHeightMm": 97,
+      "minWristToBallCentreMm": 1660.013855,
+      "closestWrist": {
+        "frame": 141,
+        "side": "left"
+      }
+    },
+    {
+      "slot": 5,
+      "number": 19,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 342,
+      "lengthsMm": {
+        "torso": 563.917,
+        "shoulders": 389.356,
+        "hips": 222.953,
+        "upperArm": 342.498,
+        "forearm": 299.483,
+        "thigh": 487.011,
+        "shin": 486.219
+      },
+      "maxLengthErrorMm": 1.27295,
+      "maxJointRoundingErrorMm": 0.845623,
+      "minForearmMm": 298.345437,
+      "minAnkleHeightMm": 119,
+      "minWristToBallCentreMm": 172.145287,
+      "closestWrist": {
+        "frame": 262,
+        "side": "left"
+      }
+    },
+    {
+      "slot": 6,
+      "number": 25,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 346,
+      "lengthsMm": {
+        "torso": 536.051,
+        "shoulders": 378.133,
+        "hips": 218.87,
+        "upperArm": 320.636,
+        "forearm": 281.113,
+        "thigh": 453.414,
+        "shin": 455.923
+      },
+      "maxLengthErrorMm": 1.260743,
+      "maxJointRoundingErrorMm": 0.852648,
+      "minForearmMm": 279.948209,
+      "minAnkleHeightMm": 95,
+      "minWristToBallCentreMm": 169.508112,
+      "closestWrist": {
+        "frame": 343,
+        "side": "left"
+      }
+    },
+    {
+      "slot": 7,
+      "number": 20,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 335,
+      "lengthsMm": {
+        "torso": 534.631,
+        "shoulders": 373.699,
+        "hips": 214.301,
+        "upperArm": 316.947,
+        "forearm": 278.279,
+        "thigh": 458.517,
+        "shin": 460.354
+      },
+      "maxLengthErrorMm": 1.227746,
+      "maxJointRoundingErrorMm": 0.837286,
+      "minForearmMm": 277.142563,
+      "minAnkleHeightMm": 97,
+      "minWristToBallCentreMm": 567.237164,
+      "closestWrist": {
+        "frame": 195,
+        "side": "right"
+      }
+    },
+    {
+      "slot": 8,
+      "number": 3,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 329,
+      "lengthsMm": {
+        "torso": 516.241,
+        "shoulders": 361.037,
+        "hips": 207.71,
+        "upperArm": 312.288,
+        "forearm": 278.661,
+        "thigh": 440.746,
+        "shin": 437.753
+      },
+      "maxLengthErrorMm": 1.399549,
+      "maxJointRoundingErrorMm": 0.845329,
+      "minForearmMm": 277.261609,
+      "minAnkleHeightMm": 96,
+      "minWristToBallCentreMm": 623.763577,
+      "closestWrist": {
+        "frame": 574,
+        "side": "right"
+      }
+    },
+    {
+      "slot": 9,
+      "number": 51,
+      "directFrames": 351,
+      "interpolatedFrames": 349,
+      "maxInterpolatedRun": 1,
+      "shapeFramesWithAtLeast8Cameras": 347,
+      "lengthsMm": {
+        "torso": 507.902,
+        "shoulders": 363.951,
+        "hips": 205.482,
+        "upperArm": 303.44,
+        "forearm": 265.654,
+        "thigh": 426.764,
+        "shin": 420.515
+      },
+      "maxLengthErrorMm": 1.272841,
+      "maxJointRoundingErrorMm": 0.836344,
+      "minForearmMm": 264.459827,
+      "minAnkleHeightMm": 94,
+      "minWristToBallCentreMm": 171.452617,
+      "closestWrist": {
+        "frame": 292,
+        "side": "right"
+      }
+    }
+  ]
+}

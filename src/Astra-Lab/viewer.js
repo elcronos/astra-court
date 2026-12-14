@@ -1,4 +1,5 @@
 import * as T from 'three'
+import comparisons from './comparisons.json'
 import {makeAthlete, playerData, faceDirection} from './player.js'
 const $=id=>document.getElementById(id)
 const V=T.Vector3, clamp=T.MathUtils.clamp
@@ -63,7 +64,11 @@ async function start(){
  const data=await playerData()
  const updateAtlas=models.map((model,k)=>registerFusion(T,model.material,k))
  const athletes=Array(10).fill(null)
- let layer=['capture','fusion','rigged','coverage'].includes(query.get('layer'))?query.get('layer'):'capture'
+ const layers=['capture','fusion','rigged','fitted','coverage']
+ let layer=layers.includes(query.get('layer'))?query.get('layer'):'capture'
+ const articulated=name=>name==='rigged'||name==='fitted'
+ const usingFit=()=>layer==='fitted'&&data.fitReady
+ let fitError=false,fitLoading=false
  let hands=query.get('hands')==='1',handIndex=9
  const studioLight=new T.DirectionalLight(0xe4efff,.79)
  studioLight.position.set(-4,5,-2)
@@ -76,7 +81,9 @@ async function start(){
  const film=$('film'),main=document.querySelector('main')
  const optics=createLens(T,renderer,film),out=new T.PerspectiveCamera()
  const rig=cameraRig(await get('tracks.bin','arrayBuffer'),stations)
- const stream=createStream(T,models,decode,moments,()=>{optics.invalidate();redraw()})
+ const nativeCapable=renderer.capabilities.maxTextureSize>=3072
+ let native=query.get('detail')!=='standard'&&nativeCapable
+ const stream=createStream(T,models,decode,moments,()=>{optics.invalidate();redraw()},native)
  const number=(name,otherwise,min,max)=>{
    const q=query.get(name)
    return q&&Number.isFinite(Number(q))?clamp(Number(q),min,max):otherwise
@@ -85,7 +92,7 @@ async function start(){
  const requested=views.map(v=>v.toLowerCase()).indexOf(query.get('view'))
  let who=Math.max(0,id),mode=requested<0?(id<0?0:2):requested
  let n=Math.round(number('t',6.8,0,27.96)*25),mix=number('mix',query.get('view')==='video'?0:100,0,100)/100
- if(hands){mode=2;layer='rigged';mix=1}
+ if(hands){mode=2;if(!articulated(layer))layer='rigged';mix=1}
  if(layer==='coverage')mix=1
  let offset=framing()
  offset.yaw=number('yaw',null,-100,100);offset.pitch=number('pitch',null,-1.54,1.57)
@@ -100,9 +107,15 @@ async function start(){
  const buttons=numbers.map((num,k)=>rosterButton(num,k,()=>selectPlayer(k)))
  const selected=()=>(who<5?'White':'Navy')+' #'+numbers[who]
  const label=()=>mix===0?'Video':mix<.999?'Video · '+Math.round(100*mix)+'% 3D':mode===0?'Courtside':mode===1?'Overhead':mode===2?selected():(mode===3?'Follow · ':'Est. POV · ')+selected()
- let poses=[],posed=-1
+ // Studio playback only needs the skeleton. Skip the surface stream here.
+ const fitStudio=()=>layer==='fitted'&&mode===2&&mix===1
+ let poses=[],posed=-1,posedFit=false
  function landmarks(){
-   if(posed!==n){posed=n;poses=Array.from({length:10},(_,i)=>data.pose(n,i))}
+   const fixed=usingFit()
+   if(posed!==n||posedFit!==fixed){
+     posed=n;posedFit=fixed
+     poses=Array.from({length:10},(_,i)=>data.pose(n,i,fixed))
+   }
    return poses
  }
  function gaze(){
@@ -131,8 +144,10 @@ async function start(){
      const f=p[5].clone().sub(p[6]).cross(new V(0,1,0)).normalize()
      q.yaw=Math.atan2(f.x,f.z)+(handIndex===9?2.12:-2.12);q.pitch=.055
      q.fov=31;q.radius=Math.max(.62,.65/camera.aspect)/(2*Math.tan(q.fov*Math.PI/360))
-   }else if(mode===2&&layer==='rigged'){
-     const f=p[5].clone().sub(p[6]).cross(new V(0,1,0)).normalize()
+   }else if(mode===2&&articulated(layer)){
+     // Use the same original camera for matched Rigged and Fitted comparisons.
+     const recorded=data.pose(n,who)
+     const f=recorded[5].clone().sub(recorded[6]).cross(new V(0,1,0)).normalize()
      q.yaw=Math.atan2(f.x,f.z)+.24;q.pitch=.075
      q.aim.y=Math.max(.87,(p[3].y+.15)*.52)
      q.radius=Math.max(2.33,1.61/camera.aspect)/(2*Math.tan(q.fov*Math.PI/360))
@@ -152,10 +167,14 @@ async function start(){
    return athletes[k]
  }
  function prepareLayer(solo){
-   const current=landmarks()
+   const current=landmarks(),fixed=usingFit(),useRig=articulated(layer)
    for(let k=0;k<10;k++){
      const visible=solo?k===who:(!(mode===4||fadeWearer)||k!==who)
-     const useRig=layer==='rigged'
+     const fine=fixed&&solo&&visible
+     if(athletes[k]?.detailed&&!fine){
+       athletes[k].setDetail(false)
+       athletes[k].frame=-1
+     }
      const model=models[k]
      model.visible=visible&&!useRig
      model.userData.reflect=visible
@@ -163,7 +182,15 @@ async function start(){
      if(!useRig)updateAtlas[k](layer==='fusion'?current[k]:null)
      if(useRig&&visible){
        const a=loadModel(k)
-       if(a.frame!==n){a.update(current[k],rig.ball(n));a.frame=n}
+       if(fine&&!a.detailed){
+         a.setDetail(true)
+         a.ready.then(redraw).catch(error)
+         a.frame=-1
+       }
+       if(a.frame!==n||a.fixed!==fixed){
+         a.update(current[k],rig.ball(n),fixed)
+         a.frame=n;a.fixed=fixed
+       }
        a.group.visible=true
      }else if(athletes[k])athletes[k].group.visible=false
    }
@@ -171,24 +198,52 @@ async function start(){
    studioBall.position.copy(b).sub(rig.hips(n,who).setY(0))
    studioBall.rotation.copy(ball.rotation)
    studioBall.visible=solo&&Math.min(b.distanceTo(current[who][9]),b.distanceTo(current[who][10]))<.56
-   studioLight.visible=layer==='rigged'
+   studioLight.visible=useRig
    // Fitted surfaces need a softer fill than the pre-lit camera textures.
-   sun.intensity=layer==='rigged'?1.32:1.65
+   sun.intensity=useRig?1.32:1.65
    const text=$('evidence')
    let caption=''
    if(layer==='coverage')caption=stream.detailed?'<span>Sparse</span><i></i><span>Strong</span>':'Loading surface observations…'
+   else if(layer==='fitted'&&!fixed)caption='Loading fitted poses…'
+   else if(layer==='rigged'&&fitError)caption='Fit unavailable · showing original rig'
    else if(hands)caption=(handIndex===9?'Left':'Right')+' hand · estimated fingers'
-   else if(layer==='rigged')caption='Fitted anatomy · estimated details'
+   else if(layer==='rigged')caption='Original rig · estimated anatomy'
+   else if(fixed)caption=solo?'<strong>Fitted</strong> Fixed limb lengths · detailed kit':'Fixed limb lengths · estimated anatomy'
+
    else if(layer==='fusion')caption='Texture fusion · multiple times'
+   // Pose support describes sampled tracking, never inferred gaze. Do not
+   // present the ordinary stream's interpolated counts as direct evidence.
+   if(fixed&&!playing&&mode>=2&&!hands){
+     const count=data.observations(n,who)
+     caption=count?'<strong>'+count+'/12 views</strong> Fitted pose':'<strong>Fitted</strong> Interpolated pose'
+   }
    if(mode===4){
      const count=data.support[n*10+who],quality=gaze().weight
-     caption=(layer==='coverage'?caption+' · ':'')+'<strong>'+count+'/12 views</strong> '+(quality>.5?'Head direction':'Fallback direction')
+     const context=fixed?caption:(layer==='coverage'?caption+' · ':'')+'<strong>'+count+'/12 views</strong>'
+     caption=context+' · '+(quality>.5?'Head direction':'Fallback direction')
+   }
+   const toggle=$('detailSwitch')
+   toggle.hidden=!(layer==='capture'&&nativeCapable&&(n===367||n===667)&&stream.detailed&&!playing&&mode!==4&&mix===1)
+   if(!toggle.hidden){
+     press(toggle,stream.nativeDetail)
+     toggle.textContent=stream.nativeDetail?'Native detail · On':'Native detail · Off'
    }
    if(text.innerHTML!==caption)text.innerHTML=caption
  }
  function sync(){
+   if(layer==='fitted'&&!data.fitReady&&!fitLoading){
+     fitError=false;fitLoading=true
+     data.loadFit().then(()=>{
+       if(layer==='fitted'&&hands)pickHand()
+     }).catch(e=>{
+       console.warn('Fitted poses unavailable',e)
+       if(layer==='fitted'){layer='rigged';fitError=true}
+     }).finally(()=>{
+       fitLoading=false;optics.invalidate();sync();redraw()
+     })
+   }
    $('badge').textContent=label()
-   for(const name of ['capture','fusion','rigged','coverage'])press($(name),mix>0&&layer===name)
+   for(const name of layers)press($(name),mix>0&&layer===name)
    press($('hands'),hands&&mode===2&&mix>0)
    $('hint').hidden=layer!=='capture'||mode===4
    range($('mix'),Math.round(mix*100),100)
@@ -218,7 +273,7 @@ async function start(){
  function redraw(){dirty=true;schedule()}
  function refreshDetail(){
    clearTimeout(detailTimer)
-   if(playing||mix===0||grab||layer==='rigged')return
+   if(playing||mix===0||grab||articulated(layer))return
    const frame=n
    detailTimer=setTimeout(()=>{
      if(!playing&&!grab&&n===frame&&mix>0)stream.sharpen(n,mode>=2?who:0)
@@ -233,7 +288,7 @@ async function start(){
      if(n===target){last=0;redraw()}
    }).catch(e=>{
      if(fetching===target)fetching=-1
-     if(n!==target||mix===0)return
+     if(n!==target||mix===0||fitStudio())return
      playing=false;cancelTour();sync();busy(false)
      console.warn('Loading interrupted',e)
      $('busy').hidden=false;$('busy').textContent='Connection interrupted · Tap to retry'
@@ -334,7 +389,9 @@ async function start(){
      setTime(Math.min(stopAt,Math.floor(clock)))
      if(n>=stopAt)pause()
    }
-   if(mix>0){
+   if(fitStudio()){
+     ball.rotation.set(1.24,n*.27,2.7)
+   }else if(mix>0){
      const prior=stream.frame
      if(!stream.show(n)){
        blocked=true
@@ -395,13 +452,14 @@ async function start(){
  function selectPlayer(k){who=k;setMode(mode===3||mode===4?mode:2)}
  function chooseLayer(name){
    interrupt();pause();hands=false
-   const resetView=mode===2&&(layer==='rigged'||name==='rigged')||mix<1
+   fitError=false
+   const resetView=mode===2&&articulated(layer)!==articulated(name)||mix<1
    layer=name;mix=1;if(resetView)offset=framing();optics.invalidate();sync();refreshDetail();redraw()
  }
- for(const name of ['capture','fusion','rigged','coverage'])$(name).onclick=()=>chooseLayer(name)
+ for(const name of layers)$(name).onclick=()=>chooseLayer(name)
  $('hands').onclick=()=>{
    if(hands){hands=false;setMode(2);return}
-   chooseLayer('rigged');mode=2;offset=framing();hands=true;pickHand();sync();redraw()
+   chooseLayer(layer==='fitted'?'fitted':'rigged');mode=2;offset=framing();hands=true;pickHand();sync();redraw()
  }
  function blend(value){
    if(value<1&&layer==='coverage'){layer='capture';optics.invalidate()}
@@ -428,6 +486,7 @@ async function start(){
  }
  function shareState(){
    const url=new URL(location.pathname,location.origin),q=url.searchParams
+   if(!native)q.set('detail','standard')
    q.set('layer',layer);if(hands)q.set('hands','1')
    q.set('t',timeLabel(n));q.set('view',mix===0?'video':views[mode].toLowerCase())
    if(mode>=2)q.set('player',numbers[who])
@@ -483,6 +542,29 @@ async function start(){
  }
  const step=d=>{interrupt();pause();seek(n+d)}
  gestures(canvas,{move,scale,pan:panCamera,reset,toggle,tap,step,expand})
+ $('detailSwitch').onclick=async()=>{
+   const button=$('detailSwitch')
+   button.disabled=true
+   native=!stream.nativeDetail
+   try{await stream.setNative(native)}
+   finally{button.disabled=false;redraw()}
+ }
+ // Share camera settings with the regression screenshots. Users can still
+ // orbit and scrub from any of these starting views.
+ for(const shot of comparisons){
+   const button=document.createElement('button'),tag=document.createElement('b')
+   tag.textContent=timeLabel(shot.frame)+' · '+(shot.layer==='capture'?'Capture':'Fitted')
+   button.append(tag,shot.title)
+   button.onclick=()=>{
+     $('highlights').close()
+     interrupt();pause();hands=false;fitError=false
+     mix=1;layer=shot.layer;mode=layer==='fitted'?2:0;who=0
+     offset=framing()
+     offset.yaw=shot.yaw;offset.pitch=shot.pitch;offset.zoom=shot.zoom;offset.pan.fromArray(shot.pan)
+     optics.invalidate();seek(shot.frame);sync()
+   }
+   $('comparisons').append(button)
+ }
  dialogs(jump,()=>{interrupt();pause()},shareState)
  $('reset').onclick=reset;$('expand').onclick=expand
  $('play').onclick=toggle
@@ -598,9 +680,9 @@ async function start(){
  }
  $('tour').onclick=runTour
  // The local authoring harness supplies its own callback for static export.
- if(typeof globalThis.astraAuthor==='function')globalThis.astraAuthor({loadModel,data,rig,renderer,scene,models,base})
+ if(typeof globalThis.astraAuthor==='function')globalThis.astraAuthor({loadModel,data,rig,renderer,scene,models,base,stream,shareState})
  quality();timeUI();sync()
- const opening=mix>0?stream.request(n):Promise.resolve()
+ const opening=mix>0&&!fitStudio()?stream.request(n):Promise.resolve()
  if(mix<1)alignVideo(true)
  arena=await prepareWorld
  await opening

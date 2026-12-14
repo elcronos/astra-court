@@ -4,11 +4,18 @@
 import * as T from 'three'
 import {GLTFExporter} from 'three/examples/jsm/exporters/GLTFExporter.js'
 import {makeAthlete,playerData} from './player.js'
-window.exportAthlete=async()=>{
+window.exportAthlete=async(fitted=false)=>{
  const V=T.Vector3,scene=new T.Scene(),data=await playerData()
- const A=makeAthlete(data,0,scene),p=data.pose(170,0),ball=new V(4.8863,.8538,23.9481)
+ if(fitted)await data.loadFit()
+ const A=makeAthlete(data,0,scene),p=data.pose(170,0,fitted),ball=new V(4.8863,.8538,23.9481)
+ if(fitted){
+   const response=await fetch('../data/tracks.bin')
+   if(!response.ok)throw Error('Missing reference tracks')
+   ball.fromArray(new Int16Array(await response.arrayBuffer()),63*170).multiplyScalar(.001)
+   A.setDetail(true)
+ }
  await A.ready
- A.update(p,ball)
+ A.update(p,ball,fitted)
  A.group.visible=true;A.group.updateMatrixWorld(true);A.body.skeleton.update()
  const names=Object.keys(A.bones)
  const bonePos=names.map(name=>new V().setFromMatrixPosition(A.bones[name].matrixWorld))
@@ -38,7 +45,7 @@ window.exportAthlete=async()=>{
    return best
  }
  const bounds=new T.Box3()
- A.group.traverse(mesh=>{
+ A.group.traverseVisible(mesh=>{
    if(!mesh.isMesh)return
    const geo=mesh.geometry,at=geo.attributes,ix=geo.index
    const groups=Array.isArray(mesh.material)?geo.groups:[{start:0,count:ix?ix.count:at.position.count,materialIndex:0}]

@@ -2,6 +2,7 @@
 // axial twist are inferred. Recording coordinates are metres and +Y is up.
 import * as T from 'three'
 import {prepareGrip,fitGrip} from './grip.js'
+import {players as shapes} from '../../lab/fitted/metrics.json'
 import {createKit} from './kit/uniform.js'
 const V=T.Vector3, M=T.Matrix4, Q=T.Quaternion, clamp=T.MathUtils.clamp
 const Y=new V(0,1,0),Z=new V(0,0,1)
@@ -32,8 +33,42 @@ export async function playerData(){
   loader.loadAsync(new URL('diffuse.webp',location.href).href),loader.loadAsync(new URL('relief.webp',location.href).href)])
  map.colorSpace=T.SRGBColorSpace
  const poses=new Int16Array(buf),support=new Uint8Array(sup)
- const pose=(n,k)=>Array.from({length:17},(_,i)=>new V().fromArray(poses,((n*10+k)*17+i)*3).multiplyScalar(.001))
- return {pose,support,mesh,map,relief}
+ let fitted, observed, pending
+ // The pose and observation packets are fetched only on a visit to Fitted.
+ function loadFit(){
+   if(!pending)pending=Promise.all(['poses','observed'].map(name=>
+     load('fitted/'+name+'.bin').then(r=>r.arrayBuffer())
+   )).then(([bytes,counts])=>{
+     const views=new Uint8Array(counts)
+     if(bytes.byteLength!==700*10*12*3*2||views.length!==7000||views.some(n=>n>12))
+       throw Error('Invalid fitted pose packet')
+     const team=new Int16Array(bytes)
+     // Catch stale, zero-filled or incorrectly ordered data even if the
+     // response length matches. Quantised limb lengths stay within 2 mm.
+     for(let slot=0;slot<views.length;slot++){
+       const len=shapes[slot%10].lengthsMm
+       for(const j of [0,1,2,3,6,7,8,9]){
+         const i=slot*36+j*3
+         const mm=Math.hypot(team[i]-team[i+6],team[i+1]-team[i+7],team[i+2]-team[i+8])
+         const target=j<2?len.upperArm:j<4?len.forearm:j<8?len.thigh:len.shin
+         if(Math.abs(mm-target)>2)throw Error('Inconsistent fitted pose at '+slot)
+       }
+     }
+     observed=views
+     fitted=team
+   }).catch(e=>{pending=null;throw e})
+   return pending
+ }
+ const pose=(n,k,useFit=false)=>poseAt(poses,useFit?fitted:null,n,k)
+ return {pose,support,mesh,map,relief,loadFit,observations:(n,k)=>observed[n*10+k],get fitReady(){return !!fitted}}
+}
+// Keep the original five head observations for the gaze estimate.
+export function poseAt(poses,fit,n,k){
+ const slot=n*10+k
+ return Array.from({length:17},(_,i)=>{
+   const body=fit&&i>=5
+   return new V().fromArray(body?fit:poses,3*(body?slot*12+i-5:slot*17+i)).multiplyScalar(.001)
+ })
 }
 function makeSkin(data,k){
  prepareGrip(data.mesh)
@@ -142,10 +177,10 @@ function makeSkin(data,k){
  }
  return {body,origins,setPose,bones}
 }
-function solveArm(p,s,i,O,F,up,side,ball,k){
+function solveArm(p,s,i,O,F,up,side,ball,k,fixed){
  const suffix=i===0?'.L':'.R',dir=i===0?1:-1
  const pt=name=>O[name+suffix],put=(key,m)=>s[key+suffix]=m
- const grip=fitGrip(p,i,ball,pt,put,side,up,F,k)
+ const grip=fitGrip(p,i,ball,pt,put,side,up,F,k,fixed)
  const a=p[5+i],e=p[7+i],w=p[9+i],upper=delta(e,a),lower=delta(w,e)
  const elbow=unit(upper.clone().cross(lower),side)
  const restAxis=unit(delta(pt('fore'),pt('arm')).cross(delta(pt('hand'),pt('fore')))).multiplyScalar(dir)
@@ -194,7 +229,7 @@ function solveArm(p,s,i,O,F,up,side,ball,k){
    }
  }
 }
-export function solvePose(p,ball,O,k){
+export function solvePose(p,ball,O,k,fixed=false){
  const s={},c=mid(p[5],p[6]),h=mid(p[11],p[12]),ears=mid(p[3],p[4])
  const up=unit(delta(c,h),Y),f=unit(delta(p[5],p[6]).cross(up))
  const l=unit(up.clone().cross(f)),trunk=frame(l,up)
@@ -211,7 +246,7 @@ export function solvePose(p,ball,O,k){
    const col=q('collar').clone().applyMatrix4(s.chest)
    s['collar'+suffix]=align(q('collar'),q('arm'),col,p[5+i],Y,up)
    s['eye'+suffix]=s.head
-   solveArm(p,s,i,O,f,up,l,ball,k)
+   solveArm(p,s,i,O,f,up,l,ball,k,fixed)
    const a=p[11+i],b=p[13+i],d=p[15+i]
    const ref=new V(1,0,0)
    s['thigh'+suffix]=align(q('thigh'),q('shin'),a,b,ref,l)
@@ -233,12 +268,20 @@ export function makeAthlete(data,k,scene){
  const sk=makeSkin(data,k),kit=createKit(T,group,k)
  if(!kit.group.parent)group.add(kit.group)
  group.add(sk.body)
- const ready=Promise.resolve(kit.ready)
- const update=(pose,ball)=>{
-   pose=pose.slice()
-   const {s,f}=solvePose(pose,ball,sk.origins,k)
-   sk.setPose(s)
-   kit.update(pose,ball,f)
+ let fine
+ // Keep just one inspected kit at full resolution across the ten athletes.
+ function setDetail(enabled){
+   if(enabled&&!fine)fine=createKit(T,group,k,true)
+   if(!enabled&&fine){fine.dispose();fine=null}
+   kit.group.visible=!enabled
  }
- return {group,ready,update,...sk}
+ const update=(pose,ball,fixed=false)=>{
+   pose=pose.slice()
+   const {s,f}=solvePose(pose,ball,sk.origins,k,fixed)
+   sk.setPose(s)
+   const garment=fine||kit
+   garment.update(pose,ball,f)
+ }
+ return {group,get ready(){return fine?Promise.all([kit.ready,fine.ready]):kit.ready},
+         get detailed(){return !!fine},setDetail,update,...sk}
 }

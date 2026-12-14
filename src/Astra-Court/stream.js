@@ -1,8 +1,8 @@
 // Fast geometry for playback. The renderer upgrades a settled frame on demand.
-function createStream(T,models,decode,moments,refresh){
+function createStream(T,models,decode,moments,refresh,nativeTiles=false){
  const motion=createMotion(),pinned=new Map(),loading=new Map()
  const special=n=>n===170||n===475
- let active=-1,extra=null,hd=null,epoch=0,refining=-1,detailKey='',cancel
+ let active=-1,requested=-1,extra=null,hd=null,epoch=0,refining=-1,detailKey='',cancel
  const dispose=tex=>{if(tex){tex.dispose();tex.image.close?.()}}
  const freePacket=packet=>{
    if(!packet)return
@@ -22,12 +22,45 @@ function createStream(T,models,decode,moments,refresh){
    return loading.get(n)
  }
  const cached=n=>special(n)?pinned.get(n)?.bytes:motion.get(n)
+ async function detailPacket(n,signal){
+   async function read(folder,requestSignal){
+     const response=await fetch(folder+'/'+n+'.bin',{signal:requestSignal})
+     if(!response.ok)throw Error('Missing detail '+n+' ('+response.status+')')
+     return unpackDetail(T,await response.arrayBuffer())
+   }
+   if(nativeTiles&&(n===367||n===667)){
+     // Try the original camera resolution on these two frames only. Fetch a
+     // standard packet if the experiment is unavailable or too slow to load.
+     const nativeRequest=new AbortController()
+     const stop=()=>nativeRequest.abort(),timer=setTimeout(stop,6000)
+     signal.addEventListener('abort',stop,{once:true})
+     try{
+       const result=await read('lab/detail-hq',nativeRequest.signal)
+       const {width,height}=result.texture.image
+       if(width===2400&&height===3072){
+         result.native=true
+         return result
+       }
+       freePacket(result)
+     }catch(e){
+       if(signal.aborted)throw e
+     }finally{
+       clearTimeout(timer)
+       signal.removeEventListener('abort',stop)
+     }
+   }
+   return read('detail',signal)
+ }
  function show(n){
+   // A scrub invalidates in-flight work even if the destination geometry
+   // is still downloading. Leave the last displayed texture intact meanwhile.
+   if(n!==requested){
+     requested=n;epoch++;cancel?.abort();cancel=null
+     refining=-1;detailKey=''
+   }
    if(n===active)return true
    const bytes=cached(n);if(!bytes)return false
-   epoch++;cancel?.abort()
    freePacket(extra);extra=null;dispose(hd?.tex);hd=null
-   detailKey='';refining=-1
    decode(bytes)
    for(const model of models){
      const u=model.material.uniforms
@@ -36,9 +69,9 @@ function createStream(T,models,decode,moments,refresh){
    active=n
    return true
  }
- async function sharpen(n,focus){
-   if(active!==n)return
-   if(!extra){
+ async function sharpen(n,focus,replace=false){
+   if(active!==n||requested!==n)return
+   if(!extra||replace){
      if(refining===n)return
      const token=epoch
      refining=n
@@ -49,11 +82,11 @@ function createStream(T,models,decode,moments,refresh){
          result={maps,projections:pinned.get(n).projections}
        }else{
          cancel=new AbortController()
-         const response=await fetch('detail/'+n+'.bin',{signal:cancel.signal})
-         if(!response.ok)throw Error('Missing detail '+n)
-         result=await unpackDetail(T,await response.arrayBuffer())
+         result=await detailPacket(n,cancel.signal)
        }
        if(active!==n||token!==epoch){freePacket(result);return}
+       // Keep the previous texture visible while switching detail levels.
+       freePacket(extra)
        extra=result
        models.forEach((m,k)=>{
          const u=m.material.uniforms
@@ -73,12 +106,12 @@ function createStream(T,models,decode,moments,refresh){
      }finally{if(epoch===token)refining=-1}
    }
    if(!extra?.maps||focus<0||active!==n)return
-   const key=n+'-'+focus
+   const key=n+'-'+focus,token=epoch
    if(detailKey===key)return
    detailKey=key
    try{
      const tex=await texture(key+'-hd',true)
-     if(active!==n||detailKey!==key||!extra?.maps){dispose(tex);return}
+     if(token!==epoch||active!==n||detailKey!==key||!extra?.maps){dispose(tex);return}
      if(hd){
        models[hd.k].material.uniforms.frames.value=extra.maps[hd.k]
        dispose(hd.tex)
@@ -86,11 +119,17 @@ function createStream(T,models,decode,moments,refresh){
      hd={k:focus,tex}
      models[focus].material.uniforms.frames.value=tex
      refresh()
-   }catch{if(detailKey===key)detailKey=''}
+   }catch{if(token===epoch&&detailKey===key)detailKey=''}
  }
- return {show,request,sharpen,warm(n){
+ async function setNative(value){
+   nativeTiles=value
+   if((active!==367&&active!==667)||requested!==active)return
+   if(!extra||refining===active||!!extra.native===value)return
+   await sharpen(active,0,true)
+ }
+ return {show,request,sharpen,setNative,warm(n){
    motion.warm(n)
    if(special(n)&&!motion.get(n))motion.load(n).catch(()=>{})
    for(const marker of [170,475])if(n<marker&&marker-n<=12)request(marker).catch(()=>{})
- },get frame(){return active},get detailed(){return !!extra}}
+ },get frame(){return active},get detailed(){return !!extra},get nativeDetail(){return !!extra?.native}}
 }

@@ -4,6 +4,10 @@
 
 This experiment has its own directory under Astra-Court/site/lab. It uses the existing replay's media, anatomy-independent moving surfaces, motion packets, frame detail, arena and shader infrastructure from the parent page. Serve the whole site by HTTP. A standalone copy of the lab directory will be missing those resources.
 
+## Fitted Replay branch
+
+Use the [branch setup](../../README.md#run-locally) for Fitted. The hosted links above show the stable release. The branch adds [sequence-fitted tracks](fitted/README.md), a higher-detail solo kit, native camera tiles at frames 367 and 667 and six comparisons under Highlights. The [measured results](../../docs/comparison/README.md) include the additional layer. The original camera table below remains the historical comparison.
+
 ## Using the viewer
 
 - **Play tour** runs an interactive camera path. It starts in the recorded sideline view, stops at 6.80 seconds, orbits overhead, descends to White #9's eye level, inspects the fitted grip and body, then returns to the moving play and original recording. Drag or tap a control to interrupt it.

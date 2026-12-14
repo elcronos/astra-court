@@ -1,0 +1,8 @@
+[
+  {"id": "wrist", "title": "White #9 · Forearm", "frame": 512, "layer": "fitted", "yaw": 1.05, "pitch": 0.04, "zoom": 1.93, "pan": [0, 0.42, 0.14]},
+  {"id": "front", "title": "White #9 · Grip", "frame": 170, "layer": "fitted", "yaw": 0.24, "pitch": 0.1, "zoom": 1.59, "pan": [0, 0.275, 0]},
+  {"id": "back", "title": "White #9 · Jersey", "frame": 170, "layer": "fitted", "yaw": 3.4, "pitch": 0.32, "zoom": 2.05, "pan": [0, 0.35, 0]},
+  {"id": "fourteen", "title": "White #14 · Drive", "frame": 367, "layer": "capture", "yaw": 2.13, "pitch": 0.135, "zoom": 2.14, "pan": [1.68, -0.33, -0.49]},
+  {"id": "basket", "title": "Rebound", "frame": 667, "layer": "capture", "yaw": 1.52, "pitch": 0.11, "zoom": 1.22, "pan": [0.57, -0.92, -0.16]},
+  {"id": "twenty", "title": "Navy #20 · Close-up", "frame": 667, "layer": "capture", "yaw": 1.52, "pitch": 0.11, "zoom": 2.4, "pan": [0.57, -1.22, -0.13]}
+]

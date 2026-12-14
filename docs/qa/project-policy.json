@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "project": "Fitted Replay",
+  "licensing": {
+    "allow_cc_by_with_attribution": true,
+    "require_commercial_use": true,
+    "allow_unknown_license": false
+  },
+  "quality": {
+    "critic_required_for": [
+      "hero"
+    ],
+    "turntable_required_for": [
+      "hero"
+    ]
+  },
+  "paid_generation": {
+    "enabled": false,
+    "allowed_providers": [],
+    "approved_budget_usd": 0,
+    "max_per_asset_usd": 0,
+    "approved_requests": []
+  },
+  "notes": "Existing on-court data and the generic rig from the original replay. No paid assets or external generation."
+}

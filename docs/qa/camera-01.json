@@ -1,0 +1,59 @@
+{
+  "camera": 1,
+  "subject": "White #9",
+  "sequence": {
+    "frameCoverage": {
+      "uncertainTorso": 77,
+      "retained": 228,
+      "multipleDetections": 395
+    },
+    "sampleFrames": {
+      "367": "retained",
+      "667": "multipleDetections"
+    },
+    "frames": 228,
+    "points": 2364,
+    "meanPx": {
+      "rigged": 9.558109486067943,
+      "fitted": 8.389399040772043
+    },
+    "medianPx": {
+      "rigged": 7.144602083817804,
+      "fitted": 6.404538856086631
+    },
+    "framesImproved": 211
+  },
+  "stills": {
+    "original": {
+      "frames": 9,
+      "points": 78,
+      "meanPx": {
+        "rigged": 8.177696347034985,
+        "fitted": 7.186099379156022
+      },
+      "medianPx": {
+        "rigged": 6.198211043802245,
+        "fitted": 5.21142740250182
+      },
+      "framesImproved": 8
+    },
+    "stress": {
+      "frames": 4,
+      "points": 33,
+      "meanPx": {
+        "rigged": 10.2104307884947,
+        "fitted": 8.788244984319006
+      },
+      "medianPx": {
+        "rigged": 7.441613650532269,
+        "fitted": 6.053302517398302
+      },
+      "framesImproved": 3
+    },
+    "meanIoU": {
+      "rigged": 0.6545814351999475,
+      "fitted": 0.6775480922766915
+    },
+    "masksImproved": 9
+  }
+}

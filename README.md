@@ -1,4 +1,14 @@
-# Astra Court
+# Astra Court · Fitted Replay
+
+**Research branch** · [Compare the close-ups on your phone](docs/comparison/README.md) · [Read the experiment plan](docs/fitted-replay-plan.md) · [Download the White #9 model](lab/fitted/white-9.glb)
+
+Open **Highlights** on a local branch build and choose **White #9 · Forearm**. Toggle Rigged and Fitted at 20.48 s. Next try **Navy #20 · Close-up** and switch Native detail on and off. The two experiments address different causes of blur and distortion.
+
+| Rigged at 20.48 s | Fitted at 20.48 s |
+| --- | --- |
+| ![Original wrist](docs/comparison/wrist-rigged.png) | ![Sequence-fitted wrist](docs/comparison/wrist-fitted.png) |
+
+The public Pages links below show the stable baseline. Use the branch checkout for the new controls.
 
 **Pause a basketball replay, step off the recorded sideline and move through the same play in 3D.** The camera is interactive at all 700 frames of the 28-second sequence.
 
@@ -22,7 +32,7 @@ Use a browser with WebGL 2, WebP and gzip decompression streams. Watching the wh
 Use Node.js 22 or newer with npm. The checkout includes processed replay data, so the viewer build needs no camera downloads, model weights or GPU training.
 
 ```sh
-git clone --depth 1 https://github.com/elcronos/astra-court.git
+git clone --depth 1 --branch research/fitted-replay https://github.com/elcronos/astra-court.git
 cd astra-court
 npm ci
 npm run build
@@ -39,11 +49,11 @@ Open [Court](http://127.0.0.1:54797/) or [Replay Lab](http://127.0.0.1:54797/lab
 | `npm run test:meshes` | Compile the C++17 solvers with clang++ and reconstruct all 20 enhanced player meshes from saved observations |
 | `npx playwright install chromium` then `npm run test:browser` | Touch controls, camera changes, photo detail, rig and pose report in a mobile Chromium viewport |
 
-See [Reproducing the replay](docs/reproduction.md) for the Python pose experiment, GLB export, large inputs, camera reconstruction and publishing.
+The [branch checks and comparisons](docs/comparison/README.md#reproduce) cover native detail, the fitted skeleton, garment geometry, hand contact and held-out camera measurements. See [Reproducing the replay](docs/reproduction.md) for the Python pose experiment, GLB export, large inputs, camera reconstruction and publishing.
 
 ## How it works
 
-A rectified camera 30 recording provides the original view. During the transition, the renderer checks the camera depth buffer before projecting a recorded pixel onto the 3D surface. Once you fly around the play, it uses observations from twelve calibrated cameras. The Lab offers three ways to inspect that reconstruction.
+A rectified camera 30 recording provides the original view. During the transition, the renderer checks the camera depth buffer before projecting a recorded pixel onto the 3D surface. Once you fly around the play, it uses observations from twelve calibrated cameras. On this branch the Lab offers four ways to inspect that reconstruction.
 
 | Layer | What you see | Where it breaks down |
 | --- | --- | --- |
@@ -53,9 +63,11 @@ A rectified camera 30 recording provides the original view. During the transitio
 
 [6.80 s](data/170.glb) and [19.00 s](data/475.glb) have extra segmentation and multi-frame texture processing. Each downloadable GLB contains ten named vertex-coloured meshes in metres, Y up. The browser adds view-dependent textures, lighting and the arena. Spectators are static and some seating is repeated. POV uses a body and ball heuristic. It cannot establish what a player saw.
 
+| Fitted | One set of segment lengths per player, a constrained grip and a detailed kit in solo inspection | Body proportions are estimated. Interpolated poses and inferred fingers can be wrong. |
+
 ## Evidence and source map
 
-[Camera 01](https://elcronos.github.io/astra-court/lab/bench/) was withheld from the twelve reconstruction views. On nine selected stills of White #9 the original Capture silhouette overlapped the estimated mask by 75.36% on average. The original rig reached 65.46%. The [separate fixed-length fit](src/Astra-Lab/pose-study/README.md) reached 67.77% and removed 13 implausibly short forearms. These comparisons use estimated masks and joint detections. They do not measure identity, gaze or accuracy for the other nine players.
+[Camera 01](https://elcronos.github.io/astra-court/lab/bench/) was withheld from the twelve reconstruction views. On nine selected stills of White #9 the original Capture silhouette overlapped the estimated mask by 75.36% on average. The original rig reached 65.46%. The [separate fixed-length fit](src/Astra-Lab/pose-study/README.md) reached 67.77% and removed 13 implausibly short forearms. The [branch runtime](docs/comparison/README.md#what-changed-in-the-measurements) reached 67.75% after millimetre packing, hand fitting and garment changes. Across all ten players, 21 player frames with an implausibly short forearm fell to zero. These comparisons use estimated masks and joint detections. They do not measure identity, gaze or accuracy for the other nine players.
 
 | Directory | Purpose |
 | --- | --- |

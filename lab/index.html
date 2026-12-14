@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="design.css?v=2">
-<link rel="stylesheet" href="lab/design.css?v=1">
-<script src="lab/app.js?v=1" defer></script>
+<link rel="stylesheet" href="lab/design.css?v=fit1">
+<script src="lab/app.js?v=fit1" defer></script>
 </head>
 <body>
 <header>
@@ -37,6 +37,7 @@
 <button id="expand" aria-label="Expand replay" title="Expand replay"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 </div>
 <div id="evidence"></div>
+<button type="button" id="detailSwitch" aria-pressed="false" hidden>Native detail</button>
 <div id="hint">Drag to orbit · Pinch to zoom</div>
 <div id="busy" hidden role="status">Loading play…</div>
 <div id="status" role="status"><div class="loader"></div><span id="message">Building the court…</span><button hidden id="retry">Reload</button><a id="fallback" hidden href="media/replay.mp4">Watch the video</a></div>
@@ -45,6 +46,7 @@
 <button id="capture" aria-pressed="true" title="Recorded colours and paused camera detail">Capture</button>
 <button id="fusion" aria-pressed="false" title="Blend detail from the same player at other times">Fusion</button>
 <button id="rigged" aria-pressed="false" title="Anatomical models with inferred hands">Rigged</button>
+<button id="fitted" aria-pressed="false" title="Compare fixed limb lengths across the entire replay">Fitted</button>
 <button id="coverage" aria-pressed="false" title="Estimated camera support for each part of the surface">Coverage</button>
 <button id="hands" aria-pressed="false" title="Inspect the selected player’s hands">Hands</button>
 <a class="right" href="lab/fusion/"><span class="large">Texture atlas ↗</span><span class="small">Atlas</span></a>
@@ -77,6 +79,9 @@
 <dialog id="highlights">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2>Highlights</h2>
+<h3>Compare the reconstruction</h3>
+<div id="comparisons"></div>
+<h3>Game timeline</h3>
 <div id="choices"></div>
 </dialog>
 <dialog id="sharing">
@@ -91,17 +96,19 @@
 <dialog id="info">
 <form method="dialog"><button aria-label="Close">×</button></form>
 <h2>Inside the play</h2>
-<p><strong>Capture</strong> combines recorded colour and camera textures. <strong>Fusion</strong> adds detail from the same player at other times. Switch between the two without moving the camera to compare. The <a href="lab/bench/">camera test</a> compares all three rendering methods. <strong>Rigged</strong> fits an articulated athlete and tailored uniform to each of the ten motion tracks. The anatomy is illustrative. Faces, garment details, shoes and finger articulation are estimates.</p>
-<p><strong>Hands</strong> follows the wrist nearest the ball. Finger bends are fitted around a sphere. When a tracked wrist intersects the ball, its position is adjusted. The adjustment can exceed 15 cm in poorly observed frames. Choose any jersey to inspect that player. <strong>POV</strong> uses head landmarks with a stabilised fallback. Drag to change the direction.</p>
+<p><strong>Capture</strong> combines recorded colour and camera textures. <strong>Fusion</strong> adds detail from the same player at other times. Switch between the two without moving the camera to compare. The <a href="lab/bench/">camera test</a> compares the original Capture, Fusion and Rigged layers. <strong>Rigged</strong> fits an articulated athlete and tailored uniform to each of the ten motion tracks. The anatomy is illustrative. Faces, garment details, shoes and finger articulation are estimates.</p>
+<p><strong>Fitted</strong> estimates one set of body proportions per player across the full replay. Switch between Rigged and Fitted to compare the pose from the same angle. Select a jersey for finer cloth geometry. Paused Player views show how many cameras supported the pose. Interpolated poses use measurements at neighbouring times. The <a href="pose-study/">pose study</a> covers White #9. Other players have not been independently scored.</p>
+<p><strong>Hands</strong> follows the wrist nearest the ball. Finger bends are fitted around a sphere. Rigged adjusts a wrist that intersects the ball. Fitted keeps the solved wrist in place. The adjustment can exceed 15 cm in poorly observed frames. Choose any jersey to inspect that player. <strong>POV</strong> uses head landmarks with a stabilised fallback. Drag to change the direction.</p>
 <p><strong>Coverage</strong> pauses the play. Mint surfaces have support from aligned cameras. Amber means partial support, red means sparse or oblique observations. Grey means detail has yet to load. The colours do not measure gaze or give a probability of accuracy.</p>
 <p><a href="lab/validation/">Inspect the reference masks</a> · <a href="lab/fusion/">Explore the atlas</a> · <a href="white-9/">Inspect the jersey</a></p>
 <p>Pause the 28-second replay and move the slider from Video to 3D. Drag to orbit, pinch or scroll to zoom, and pan with two fingers or a right drag. Tap a jersey to inspect a player, then choose Follow or POV.</p>
 <p><a href="lab/preview.mp4">Watch the 23-second preview</a> · <a href="./">Original replay</a></p>
 <p>Space plays or pauses. Comma and period step one frame at a time. In 3D, the arrow keys turn the camera and Home resets it.</p>
 <h3>What you’re seeing</h3>
-<p>The recording comes from camera 30. The reconstruction combines 12 synchronised views. Ten meshes change at 25 frames per second. Pause for extra texture detail. Two moments, 6.80 and 19.00 seconds, include refined silhouettes and multi-frame super-resolution.</p>
+<p>The recording comes from camera 30. The reconstruction combines 12 synchronised views. Ten meshes change at 25 frames per second. Pause for extra texture detail. The experimental replay uses native camera crops at 14.68 and 26.68 seconds when supported. Two moments, 6.80 and 19.00 seconds, include refined silhouettes and multi-frame super-resolution.</p>
 <p>Camera counts describe support for tracking a person. Eye direction is approximate. Hands, faces, occluded limbs and the arena can look distorted. The 3D crowd is static. Video and 3D stream on demand, so full 3D playback uses more mobile data.</p>
 <h3>Download the models</h3>
+<p><a href="lab/fitted/white-9.glb" download>Fitted White #9 at 6.80 s · GLB ↓</a></p>
 <p><a href="lab/white-9.glb" download>Rigged White #9 at 6.80 s · GLB ↓</a></p>
 <p>Each capture below contains ten individual players with fixed vertex colours. The viewer adds the court and camera-dependent textures.</p>
 <div class="downloads"><a href="data/170.glb" download="Astra-Court-06.80.glb">06.80 s · GLB ↓</a><a href="data/475.glb" download="Astra-Court-19.00.glb">19.00 s · GLB ↓</a></div>

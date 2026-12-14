@@ -1,0 +1,5 @@
+# Fitted player and tracks
+
+[White #9](white-9.glb) is the project's generic articulated body in the fitted 6.80 s pose. The fit, motion, roster, kit colours and print placement are derived from [AVS-VRU Basketball Long360](https://huggingface.co/datasets/BestWJH/VRU_Basketball), Jiahao Wu et al. via BestWJH under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include multiview reconstruction, fixed-length fitting, quantisation, skinned anatomy, estimated hands and modelled garments. The 3D face is illustrative. No external press photos or biometric scans are included.
+
+The [MakeHuman Community](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md) base mesh, rig, weights and targets and [Mindfront’s Aksel skin](https://static.makehumancommunity.org/assets/assetpacks/skins02.html) are CC0. Team and sponsor marks belong to their respective owners. No affiliation or endorsement is implied. See [asset provenance](../../docs/qa/asset-ledger.json) and the [original jersey credits](../../src/Astra-White9/LICENSES.md).

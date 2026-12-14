@@ -6,10 +6,15 @@ const {chromium} = require(process.env.ASTRA_MODULES ? process.env.ASTRA_MODULES
 process.chdir(__dirname)
 const read = file => JSON.parse(fs.readFileSync(file))
 const {camera,origin,intrinsic,basis,dist} = read('../validation/cache/lens.json')
-const fit = read('cache/fit.json')
-const samples = read('observations.json').map(({n,x,y,w,h}) => ({n,x,y,w,h,fit:fit[n]}))
+// The study and the running browser are different experiments. Write the
+// latter to its own folder, never over the published reference stills.
+const runtime = process.argv.includes('--fitted')
+const folder = runtime ? '../fitted/renders' : 'cache'
+fs.mkdirSync(folder,{recursive:true})
+const fit = runtime ? null : read('cache/fit.json')
+const samples = read('observations.json').map(({n,x,y,w,h}) => ({n,x,y,w,h,fit:fit?.[n]}))
 assert(camera === 1 && samples.length === 13 && new Set(samples.map(s => s.n)).size === 13)
-const url = process.argv[2] || 'http://127.0.0.1:54797/lab/'
+const url = process.argv.slice(2).find(arg=>!arg.startsWith('--')) || 'http://127.0.0.1:54797/lab/'
 
 // Match the calibration in bench/render.cjs, after skinning.
 const projection = `
@@ -46,12 +51,13 @@ async function main() {
    }
   })
   const bundle = page.waitForResponse(r => new URL(r.url()).pathname.endsWith('/lab/app.js'))
-  await page.goto(url+'?view=player&player=9&layer=rigged', {waitUntil:'domcontentloaded'})
+  await page.goto(url+'?view=player&player=9&layer='+(runtime?'fitted':'rigged'), {waitUntil:'domcontentloaded'})
   assert((await (await bundle).body()).equals(fs.readFileSync('../../Astra-Court/site/lab/app.js')))
   await page.waitForFunction(() => window.lensCamera && window.lab && lab.loadModel(0).group.visible)
+  if(runtime)await page.waitForFunction(() => lab.loadModel(0).fixed && lab.loadModel(0).detailed)
   await page.evaluate(() => lab.loadModel(0).ready.then(() => true))
 
-  const results = await page.evaluate(({samples,origin,intrinsic:K,basis,dist,projection}) => {
+  const results = await page.evaluate(({samples,origin,intrinsic:K,basis,dist,projection,runtime}) => {
    const {scene,renderer,data,rig,loadModel} = lab
    const athlete = loadModel(0)
    const cam = window.lensCamera.clone()
@@ -107,10 +113,10 @@ async function main() {
    const keys = ['arm','fore','hand','thigh','shin','ankle'].flatMap(k => [k+'.L',k+'.R'])
    const frames = []
    for (const {n,x,y,w,h,fit} of samples) {
-    const p = data.pose(n,0)
-    fit.forEach((point,i) => p[i+5].fromArray(point))
-    const ball = rig.ball(n), proxy = gripTarget(ball,p[9],p[10])
-    athlete.update(p,proxy)
+    const p = data.pose(n,0,runtime)
+    if(!runtime)fit.forEach((point,i) => p[i+5].fromArray(point))
+    const ball = rig.ball(n), proxy = runtime ? ball : gripTarget(ball,p[9],p[10])
+    athlete.update(p,proxy,runtime)
     athlete.group.updateMatrixWorld(true)
     athlete.body.skeleton.update()
     cam.lookAt(p[0])
@@ -120,20 +126,20 @@ async function main() {
     r.render(scene,cam)
     if (r.getContext().getError() || patched < 2 || !athlete.body.isSkinnedMesh) throw Error('Rig render failed')
     const points = keys.map(k => athlete.bones[k].getWorldPosition(cam.position.clone()).toArray())
-    frames.push({n,points,offset:ball.distanceTo(proxy),png:r.domElement.toDataURL('image/png').split(',')[1]})
+    frames.push({n,points,expected:p.slice(5).map(v=>v.toArray()),offset:ball.distanceTo(proxy),png:r.domElement.toDataURL('image/png').split(',')[1]})
    }
    r.dispose()
    return frames
-  },{samples,origin,intrinsic,basis,dist,projection})
+  },{samples,origin,intrinsic,basis,dist,projection,runtime})
 
   assert.equal(errors.length,0,errors.join('\n'))
-  for (const {n,points,offset,png} of results) {
-   const error = Math.max(...points.map((point,i) => Math.hypot(...point.map((v,j) => v-fit[n][i][j]))))
+  for (const {n,points,expected,offset,png} of results) {
+   const error = Math.max(...points.map((point,i) => Math.hypot(...point.map((v,j) => v-(runtime?expected:fit[n])[i][j]))))
    assert(error < 1e-6, 'Model deviates from fitted pivots at '+n)
    console.log(n,'max pivot error (m)',error,'finger-target offset (mm)',(offset*1000).toFixed(2))
-   fs.writeFileSync('cache/model-'+n+'.png',Buffer.from(png,'base64'))
+   fs.writeFileSync(folder+'/model-'+n+'.png',Buffer.from(png,'base64'))
   }
-  fs.writeFileSync('cache/model-poses.json',JSON.stringify(results.map(({n,points}) => ({n,points}))))
+  fs.writeFileSync(folder+'/model-poses.json',JSON.stringify(results.map(({n,points}) => ({n,points}))))
  } finally {
   await browser.close()
  }

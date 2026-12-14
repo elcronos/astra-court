@@ -33,7 +33,9 @@ function getWeave(T,loader){
   }
  }}
 }
-export function createKit(T,scene,playerIndex=0){
+// Use detail for the single athlete being inspected. The regular kit stays
+// inexpensive for the other players and reproduces the original rig.
+export function createKit(T,scene,playerIndex=0,detail=false){
  const V=T.Vector3, sub=(a,b)=>new V().subVectors(a,b), cross=(a,b)=>new V().crossVectors(a,b).normalize()
  const mid=(a,b)=>a.clone().lerp(b,.5), k=playerIndex, navy=k>=5
  const group=new T.Group()
@@ -69,16 +71,29 @@ export function createKit(T,scene,playerIndex=0){
   const obj=new T.Mesh(new T.BufferGeometry(),mat),g=obj.geometry
   obj.name=name;obj.frustumCulled=false;obj.receiveShadow=true;obj.castShadow=true;group.add(obj)
   let xyz,uv=[],indices=[],rgb=[]
-  function grid(n,m,attr){
+  function grid(n,m,attr,fanRows=0){
    const start=uv.length/2, at=(i,j)=>start+j*(n+1)+i
    for(let j=0;j<=m;j++)for(let i=0;i<=n;i++){
     const [u,v,c]=attr(i,j,i/n,j/m)
     uv.push(u,v)
     if(c!=null){const a=color(c);rgb.push(a.r,a.g,a.b)}
     const id=at(i,j)
-    if(j<m&&i<n)indices.push(id,id+n+1,id+n+2,id,id+n+2,id+1)
+    if(j<m&&i<n){
+     // Mirror the diagonal where the rows fan out from the neckline.
+     if(j<fanRows&&i<n/2)indices.push(id,id+n+1,id+1,id+1,id+n+1,id+n+2)
+     else indices.push(id,id+n+1,id+n+2,id,id+n+2,id+1)
+    }
    }
    return at
+  }
+  function lining(surface,tone){
+   const start=uv.length/2,tex=surface.attributes.uv,ids=surface.index.array,c=color(tone)
+   for(let i=0;i<tex.count;i++){
+    uv.push(tex.getX(i),tex.getY(i))
+    rgb.push(c.r,c.g,c.b)
+   }
+   for(let i=0;i<ids.length;i+=3)indices.push(start+ids[i],start+ids[i+2],start+ids[i+1])
+   return start
   }
   function setup(){
    const a=new T.BufferAttribute(new Float32Array(uv.length/2*3),3)
@@ -97,17 +112,22 @@ export function createKit(T,scene,playerIndex=0){
    g.computeVertexNormals()
    g.boundingBox=null;g.boundingSphere=null
   }
-  return {obj,grid,setup,set,get,finish}
+  return {obj,grid,lining,setup,set,get,finish}
  }
  const base=navy?0x141f39:0xe7e9ee,midTone=navy?0x1c2544:0xc9d2de
  const trim=navy?0xba4755:0x574071, gold=navy?0xf1d9de:0xd6ad54
  // Pattern adapted from the static Astra-White9 garment. Taper to the
  // waistband and bend the shoulder seams around the upper chest.
- const W=24,H=24,A=10,B=7
+ const [W,H,A,B]=detail?[48,50,20,14]:[24,24,10,7]
  const piping=part('Neck and arm bindings',plain)
  const panels=[1,-1].map(sign=>{
   const side=sign>0?'front':'back'
   const mat=material(side+' / screen print',{...knit,map:tex(k?k+'.webp':side+'.png')})
+  if(detail){
+   mat.side=T.FrontSide
+   mat.vertexColors=true
+   mat.normalScale=new T.Vector2(.42,.42)
+  }
   const patch=part('Jersey / '+side,mat)
   const verts=[]
   const at=patch.grid(W,H,(i,j)=>{
@@ -115,7 +135,7 @@ export function createKit(T,scene,playerIndex=0){
    let u,t,h=0
    if(j>=A){
     const seam=Math.sign(d)*(m<=B?mix(1,1/3,m/B):(W/2-m)/(W/2-B)/3)
-    u=mix(seam,d,ease((j-A)/6));t=.37+.63*(j-A)/(H-A)
+    u=mix(seam,d,ease((j-A)/(detail?11:6)));t=.37+.63*(j-A)/(H-A)
    }else if(m>=B){
     const a=(i-W/2)/(W/2-B)
     u=mix(sin(a*PI/2),a,q)/3
@@ -130,17 +150,49 @@ export function createKit(T,scene,playerIndex=0){
    const bulge=.004*bell((t-.81)/.1)
    const x=seam*(1.235+.035*u*u-.27*u**4)*(.186+.033*full+bulge-.009*ease((t-.86)/.14))
    const y=1-t+.077*bell(t/.128)
-   const shoulderRoom=(sign<0?.073:.017)*bell((abs(u)-.65)/.39)*bell((t-.153)/.17)
+   // Give the front binding clearance over the round deltoid. The
+   // cos term tapers the extra depth to zero at the sewn side.
+   const armhole=detail&&sign>0?.030*bell((abs(u)-.70)/.20)*bell((t-.26)/.13):0
+   const shoulderRoom=(sign<0?.073:.017)*bell((abs(u)-.65)/.39)*bell((t-.153)/.17)+armhole
    const z=sign*cos(u*PI/2)*sqrt(max(0,1-exp(-max(0,t-h)*16)))*(.125+.025*full+bulge+shoulderRoom)
    const sag=t+.024*cos(4*angle+.7)+.021*sin(angle-.4)
    const flow=angle+.09*cos(2*angle+4*t)-.1*t+.042*sin(5*angle-3*t)
-   let r=(.0027+.003*sin(angle)**2+.002*t)*(sin(11*flow+2*t)+.5*sin(17*angle-4*t)+.38*sin(15*angle+5*t))
-   r+=.006*bell((sag-.81)/.15)*sin(42*sag+1.1*sin(4*angle))+.003*sin(7*angle+17*t)
-   r*=ease((t-h)/.10)*ease((1.025-t)/.11)
-   verts.push({x:x+r*sin(angle),z:z+r*cos(angle),y,twist:ease((t-.33)/.65)})
    const U=.5*u+.5
-   return [k?(.002+.496*U+(sign<0?.5:0)):U,y]
-  })
+   const printU=k?(.002+.496*U+(sign<0?.5:0)):U
+   const twist=ease((t-.33)/.65)
+   if(!detail){
+    let r=(.0027+.003*sin(angle)**2+.002*t)*(sin(11*flow+2*t)+.5*sin(17*angle-4*t)+.38*sin(15*angle+5*t))
+    r+=.006*bell((sag-.81)/.15)*sin(42*sag+1.1*sin(4*angle))+.003*sin(7*angle+17*t)
+    r*=ease((t-h)/.10)*ease((1.025-t)/.11)
+    verts.push({x:x+r*sin(angle),z:z+r*cos(angle),y,twist})
+    return [printU,y]
+   }
+   // Drape follows the perimeter of both panels. The tucked version of
+   // the standalone jersey gathers above the waistband and becomes flat
+   // underneath it. Keep the number readable across the centre of the back.
+   const sa=sin(angle),ca=cos(angle),flank=sa*sa
+   const gather=bell((sag-.795)/.15)
+   const tension=flank*bell((t-.411)/.18)*ease((t-h)/.16)
+   const pull=tension*sin(41*t+6*abs(ca)+.7*sa)
+   let r=(.0014+.0035*flank+.0028*t)*(sin(11*flow+2*t)
+     +.51*sin(17*angle-4*t+.55*cos(3*angle))+.32*sin(23*angle+5*t))
+   r+=.0055*pull+.005*gather*sin(48*sag+1.1*sin(4*angle))
+   r+=.003*bell((sag-.895)/.094)*sin(63*sag+3*sa)+.0027*sin(7*angle+17*t)*bell((t-.69)/.22)
+   r*=ease((t-h)/.10)*ease((1.016-t)/.116)
+   const ripple=.005*sin(3*angle+12*t)*ease((t-h)/.2)*ease((1-t)/.13)
+   const hem=(.008*sin(5*angle+.7)+.005*cos(2*angle+.4)+.003*sin(13*angle))*ease((t-.64)/.36)
+   // Anchor each armpit to the corresponding arm. The outer flank lifts
+   // and tightens when that elbow rises, while the waistband stays fixed.
+   const tuck=1-.09*ease((t-.81)/.15)
+   const strap=ease((abs(u)-.235)/.31)*ease((.365-t)/.29)
+   verts.push({x:(x+r*sa)*tuck,z:(z+r*ca)*tuck,y:y+ripple+hem,twist,arm:seam>0?0:1,strap,
+    lift:.032*tension,drawX:-.003*pull*sa,drawZ:-.003*pull*ca})
+   const shade=255-Math.round(7*tension+12*ease((t-.82)/.12)+5*clamp(-r/.011))
+   // The flat print includes a hem allowance. Keep the name above the
+   // shorts when the shirt is tucked, without moving the chest emblems.
+   const printT=t+.085*ease((t-.27)/.55)*(1-ease((t-.82)/.18))
+   return [printU,1-printT,shade*0x010101]
+  },detail?A:0)
   patch.setup()
   return {patch,verts,at}
  })
@@ -155,14 +207,83 @@ export function createKit(T,scene,playerIndex=0){
    }
   }
  }
+ // Sew the doubled UV boundaries before offsetting the inner knit. Both
+ // ends of each rolled binding refer to the same points on the shell.
  const edges=[]
- for(const panel of panels){
-  const ref=(i,j)=>[panel,panel.at(i,j)]
-  edges.push(edge(W-2*B,i=>[ref(B+i,0),ref(B+i,2)]))
-  for(const side of [-1,1]){
-   const i=side<0?0:W
-   edges.push(edge(A,j=>[ref(i,j),ref(i-side,j)]))
+ function sewing(){
+  const [front,back]=panels,joins=[]
+  const ref=(panel,i,j)=>[panel.patch.obj.geometry.attributes,panel.at(i,j)]
+  const join=(i,j)=>joins.push([front.at(i,j),back.at(W-i,j)])
+  for(let i=0;i<=B;i++){join(i,0);join(W-i,0)}
+  for(let j=A;j<=H;j++){join(0,j);join(W,j)}
+  const lining=panels.map(({patch})=>{
+   const g=patch.obj.geometry
+   return {attr:g.attributes,start:piping.lining(g,navy?0x141b32:0xd4d6df)}
+  })
+  const p=new V(),n=new V(),t=new V(),q=new V()
+  edges.push(()=>{
+   const a=front.patch.obj.geometry.attributes.normal,b=back.patch.obj.geometry.attributes.normal
+   for(const [i,j] of joins){
+    n.fromBufferAttribute(a,i).add(t.fromBufferAttribute(b,j)).normalize()
+    a.setXYZ(i,n.x,n.y,n.z);b.setXYZ(j,n.x,n.y,n.z)
+   }
+   for(const {attr,start} of lining){
+    for(let i=0;i<attr.position.count;i++){
+     p.fromBufferAttribute(attr.position,i).addScaledVector(n.fromBufferAttribute(attr.normal,i),-.0012)
+     piping.set(start+i,p)
+    }
+   }
+  })
+  // Profile distances are in millimetres along and above the knit.
+  // Each stripe has separate colour vertices but shares its neighbours'
+  // positions. All trim and lining are batched into the same draw call.
+  function tape(path,profile,width=1,loop=true){
+   const len=path.length,segments=loop?len:len-1
+   const strips=profile.slice(1).map(([, ,shade])=>piping.grid(segments,1,(i,j,u,v)=>[u,v,shade]))
+   const point=(i,v)=>{
+    const [attr,id]=path[(i+len)%len]
+    return v.fromBufferAttribute(attr.position,id)
+   }
+   edges.push(()=>{
+    for(let i=0;i<=segments;i++){
+     const [attr,id]=path[i%len]
+     point(i,p)
+     n.fromBufferAttribute(attr.normal,id)
+     point(loop?i+1:min(segments,i+1),t).sub(point(loop?i-1:max(0,i-1),q))
+     t.crossVectors(n,t).normalize()
+     for(let j=0;j<profile.length;j++){
+      const [d,z]=profile[j]
+      q.copy(p).addScaledVector(t,width*d*.001).addScaledVector(n,z*.001)
+      if(j>0)piping.set(strips[j-1](i,1),q)
+      if(j<strips.length)piping.set(strips[j](i,0),q)
+     }
+    }
+   })
   }
+  const binding=[[4,-1.7],[0,-1.7,midTone],[-.75,.6,base],[2,1.3,base],
+    [4.6,1.6,trim],[6.4,1.4,base],[8.6,1.6,gold],[11.5,1.2,base],[12,-.4,base]]
+  const neck=[],hem=[]
+  for(const sheet of panels){
+   for(let i=W-B;i>B;i--)neck.push(ref(sheet,i,0))
+   for(let i=0;i<W;i++)hem.push(ref(sheet,i,H))
+   const other=sheet===front?back:front,arm=[],seam=[]
+   for(let j=0;j<A;j++)arm.push(ref(sheet,0,j))
+   for(let j=A;j>0;j--)arm.push(ref(other,W,j))
+   for(let j=A;j<=H;j++)seam.push(ref(sheet,0,j))
+   tape(arm,binding,.74)
+   tape(seam,[[-1.6,-.2],[-.55,1.2,trim],[.55,1.2,base],[1.6,-.2,trim]],1,false)
+  }
+  tape(neck,binding)
+  tape(hem,[[4,-1.6],[0,-1.6,midTone],[-.6,.4,base],[6,.9,base],[7,-.2,midTone]])
+ }
+ if(detail)sewing()
+ else for(const panel of panels){
+   const ref=(i,j)=>[panel,panel.at(i,j)]
+   edges.push(edge(W-2*B,i=>[ref(B+i,0),ref(B+i,2)]))
+   for(const side of [-1,1]){
+    const i=side<0?0:W
+    edges.push(edge(A,j=>[ref(i,j),ref(i-side,j)]))
+   }
  }
  piping.setup()
  const knitwear=part('Shorts, liner, socks and sleeve',fabric)
@@ -254,13 +375,19 @@ export function createKit(T,scene,playerIndex=0){
   const bottom=hip.clone().addScaledVector(up,.019)
   const delta=sub(p[11],p[12]).normalize()
   const hipX=cross(up,pelvis)
+  const lift=detail?[0,1].map(i=>ease((sub(p[7+i],p[5+i]).normalize().dot(up)+.70)/1.40)):null
+  // The orthogonal torso basis loses the height difference between the
+  // shoulders. Restore it at each strap and let it fade into the chest.
+  const slope=detail?.80*clamp(left.dot(up),-.28,.28):0
   for(const {patch,verts} of panels){
    const point=new V()
    for(let i=0;i<verts.length;i++){
-    const v=verts[i],a=v.twist,dx=v.x*width,dz=v.z*width
-    point.copy(bottom).lerp(top,v.y)
+    const v=verts[i],a=v.twist,w=detail?lift[v.arm]:0
+    const dx=(detail?v.x+w*v.drawX:v.x)*width,dz=(detail?v.z+w*v.drawZ:v.z)*width
+    point.copy(bottom).lerp(top,detail?v.y+w*v.lift:v.y)
      .addScaledVector(x,dx*(1-a)).addScaledVector(front,dz*(1-a))
      .addScaledVector(hipX,dx*a).addScaledVector(pelvis,dz*a)
+    if(detail)point.addScaledVector(up,v.strap*(.004+slope*dx-.010*w))
     patch.set(i,point)
    }
    patch.finish()
@@ -306,7 +433,9 @@ export function createKit(T,scene,playerIndex=0){
        })
    }
    for(let j=0;j<liner.length;j++){
-    const [t,r]=liner[j],h=ease((t-.78)/.43)
+    const [t,radius]=liner[j],h=ease((t-.78)/.43)
+    // Keep the final exposed thigh vertices beneath the tight liner.
+    const r=detail?radius+.004*bell((t-.766)/.125):radius
     const origin=t<1?a.clone().lerp(b,t):b.clone().lerp(c,t-1)
     if(t>=1)origin.addScaledVector(calfZ,-.029*ease((t-.97)/.23)).addScaledVector(calfX,.011*dir*ease((t-.94)/.26))
     inner(j,origin,sideX.clone().lerp(footX,h).normalize().multiplyScalar(r*width),

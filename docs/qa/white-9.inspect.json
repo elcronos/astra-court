@@ -1,0 +1,213 @@
+{
+  "file": "lab/fitted/white-9.glb",
+  "class": "hero",
+  "tier": "desk",
+  "budgetsFile": "3d-asset-creator/scripts/budgets.default.json",
+  "fileMB": 4.538,
+  "validator": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0,
+    "messages": []
+  },
+  "extensionsUsed": [],
+  "extensionsRequired": [],
+  "externalRefs": {
+    "images": [],
+    "buffers": [],
+    "missing": []
+  },
+  "metrics": {
+    "counts": {
+      "triangles": 47568,
+      "uniqueTriangles": 47568,
+      "vertices": 27772,
+      "nodes": 59,
+      "meshes": 6,
+      "primitives": 6,
+      "drawCalls": 6,
+      "materials": 6,
+      "textures": 5,
+      "maxTexturePx": 1024,
+      "gpuTextureMB": 26.65,
+      "animations": 0,
+      "skins": 6,
+      "morphTargets": 0
+    },
+    "bounds": {
+      "min": [
+        -0.425,
+        0,
+        -0.409
+      ],
+      "max": [
+        0.425,
+        1.724,
+        0.409
+      ],
+      "size": [
+        0.85,
+        1.724,
+        0.817
+      ],
+      "heightM": 1.724
+    },
+    "pivot": {
+      "offsetFromBottomCenter": [
+        0,
+        0,
+        0
+      ],
+      "offsetM": 0,
+      "offsetPct": 0
+    },
+    "upAxis": {
+      "suspect": false
+    },
+    "geometry": {
+      "degenerateTriangles": 0,
+      "degeneratePct": 0,
+      "zeroUVAreaPct": 0,
+      "texelDensity": {
+        "pxPerM_p10": 356.7,
+        "pxPerM_p50": 1559.3,
+        "pxPerM_p90": 3137.5,
+        "spread": 8.8
+      },
+      "primitivesMissingNormals": 0,
+      "primitivesMissingUVs": 1,
+      "texturedPrimitivesMissingUVs": 0
+    },
+    "materials": {
+      "nonPBR": [],
+      "unlit": []
+    },
+    "textures": [
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      },
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      },
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      },
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      },
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      }
+    ],
+    "albedo": [
+      {
+        "material": "Skin · generic athlete",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 0,
+        "darkPct": 0,
+        "max": 185,
+        "roughness": 0.66,
+        "metalness": 0,
+        "upFacingPct": 6.9
+      },
+      {
+        "material": "Trim, hair and eyes",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 100,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.76,
+        "metalness": 0,
+        "upFacingPct": 3.5
+      },
+      {
+        "material": "front / screen print",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 0.7,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.79,
+        "metalness": 0,
+        "upFacingPct": 2.3
+      },
+      {
+        "material": "back / screen print",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 1.3,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.79,
+        "metalness": 0,
+        "upFacingPct": 9.3
+      },
+      {
+        "material": "Knit and compression wear",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 100,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.79,
+        "metalness": 0,
+        "upFacingPct": 7.1
+      },
+      {
+        "material": "Mesh, rubber and laces",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 100,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.68,
+        "metalness": 0,
+        "upFacingPct": 9.1
+      }
+    ]
+  },
+  "generator": "THREE.GLTFExporter r170",
+  "limits": {
+    "tris": 60000,
+    "drawCalls": 12,
+    "materials": 6,
+    "textures": 12,
+    "maxTexturePx": 2048,
+    "gpuTextureMB": 96,
+    "fileMB": 8
+  },
+  "overruns": [],
+  "failures": [],
+  "warnings": [
+    "1 primitive(s) without UVs (untextured; cannot take a texture later)",
+    "texel density spread 8.8x (p10 356.7 / p90 3137.5 px/m) > 2x: some faces look sharper than others (re-UV: blender_adapt.py --uv-all)",
+    "albedo Trim, hair and eyes: 100% of texels >= sRGB 240 (max 255); may blow out under game light",
+    "albedo Knit and compression wear: 100% of texels >= sRGB 240 (max 255); may blow out under game light",
+    "albedo Mesh, rubber and laces: 100% of texels >= sRGB 240 (max 255); may blow out under game light"
+  ],
+  "pass": true
+}

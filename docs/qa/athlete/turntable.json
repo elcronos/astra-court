@@ -1,0 +1,115 @@
+{
+  "file": "lab/fitted/white-9.glb",
+  "outDir": "docs/qa/athlete",
+  "sheet": "docs/qa/athlete/sheet.png",
+  "size": 600,
+  "angles": 4,
+  "bible": "src/Astra-Lab/look-bible.json",
+  "camera": {
+    "fovDeg": 34,
+    "position": [
+      1.7,
+      1.29,
+      3.33
+    ],
+    "target": [
+      0,
+      0.85,
+      0
+    ]
+  },
+  "lighting": {
+    "background": "#192839",
+    "ground": "#15202a",
+    "keyColor": "#fffaf4",
+    "keyIntensity": 1.94,
+    "keyElevationDeg": 36,
+    "keyAzimuthDeg": -40,
+    "ambientSky": "#f6fbff",
+    "ambientGround": "#e4e0de",
+    "ambientIntensity": 2.04,
+    "environmentIntensity": 0.6,
+    "shadowOpacity": 0.45,
+    "exposure": 1,
+    "fog": null,
+    "toneMapping": "neutral"
+  },
+  "info": {
+    "bboxSize": [
+      0.85,
+      1.724,
+      0.817
+    ],
+    "bboxMin": [
+      -0.425,
+      0,
+      -0.409
+    ],
+    "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "animations": 0
+  },
+  "images": [
+    {
+      "name": "angle_000",
+      "path": "docs/qa/athlete/angle_000.png",
+      "triangles": 95264
+    },
+    {
+      "name": "angle_090",
+      "path": "docs/qa/athlete/angle_090.png",
+      "triangles": 95264
+    },
+    {
+      "name": "angle_180",
+      "path": "docs/qa/athlete/angle_180.png",
+      "triangles": 95264
+    },
+    {
+      "name": "angle_270",
+      "path": "docs/qa/athlete/angle_270.png",
+      "triangles": 95264
+    },
+    {
+      "name": "game",
+      "path": "docs/qa/athlete/game.png",
+      "triangles": 95264
+    },
+    {
+      "name": "game_crop",
+      "path": "docs/qa/athlete/game_crop.png",
+      "triangles": 95264
+    },
+    {
+      "name": "scale_000",
+      "path": "docs/qa/athlete/scale_000.png",
+      "triangles": 96896
+    },
+    {
+      "name": "scale_090",
+      "path": "docs/qa/athlete/scale_090.png",
+      "triangles": 96896
+    },
+    {
+      "name": "scale_180",
+      "path": "docs/qa/athlete/scale_180.png",
+      "triangles": 96896
+    },
+    {
+      "name": "scale_270",
+      "path": "docs/qa/athlete/scale_270.png",
+      "triangles": 96896
+    },
+    {
+      "name": "scale_game",
+      "path": "docs/qa/athlete/scale_game.png",
+      "triangles": 96896
+    },
+    {
+      "name": "scale_game_crop",
+      "path": "docs/qa/athlete/scale_game_crop.png",
+      "triangles": 96896
+    }
+  ],
+  "blank": [],
+  "consoleErrors": []
+}

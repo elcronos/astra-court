@@ -89,13 +89,14 @@ async function test(browser,layer){
          let worst=0,adjusted=0
          const valid=athletes.every((m,i)=>{
            if(!m.group.visible||m.frame!==frame)return false
-           const pose=a.data.pose(frame,i)
+           if(kind==='fitted'&&(!m.fixed||m.detailed))return false
+           const pose=a.data.pose(frame,i,kind==='fitted')
            for(const [id,key] of [[9,'hand.L'],[10,'hand.R']]){
              const hand=m.bones[key].getWorldPosition(pose[id].clone())
              const ball=a.rig.ball(frame),raw=pose[id].distanceTo(ball),fitted=hand.distanceTo(ball)
              // A wrist inside the ball is pushed to the sphere's exterior.
              // Beyond the contact zone it must stay on the tracked landmark.
-             if(raw>=.194)worst=Math.max(worst,hand.distanceTo(pose[id]))
+             if(kind==='fitted'||raw>=.194)worst=Math.max(worst,hand.distanceTo(pose[id]))
              else{
                if(fitted<.1739||fitted>.195)return false
                adjusted++
@@ -243,7 +244,7 @@ async function test(browser,layer){
 }
 ;(async()=>{
  const browser=await webkit.launch({headless:true})
- try{for(const l of mode==='all'?['capture','rigged']:[mode==='rigged'?'rigged':'capture'])await test(browser,l)}
+ try{for(const l of mode==='all'?['capture','rigged','fitted']:['rigged','fitted'].includes(mode)?[mode]:['capture'])await test(browser,l)}
  finally{await browser.close()}
  if(warnings.length)say('Warnings',warnings.slice(0,5))
  assert.deepEqual(failures,[])

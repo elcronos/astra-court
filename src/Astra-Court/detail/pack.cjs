@@ -1,8 +1,13 @@
 const fs=require('node:fs'),cp=require('node:child_process'),path=require('node:path'),zlib=require('node:zlib'),assert=require('node:assert/strict')
-const dir=__dirname, dest=path.join(dir,'../site/detail')
-const tile=process.env.TILE||'120',q=process.env.Q||'82',m=process.env.M||'3'
+const dir=__dirname, native=process.argv[2]==='--native'
+if(native&&process.argv.length!==3)throw Error('Use --native alone to rebuild frames 367 and 667')
+const dest=path.join(dir,native?'../../../lab/detail-hq':'../site/detail')
+const source=process.env.ASTRA_HQ_INPUT||path.join(dir,'../../world/frames-hq')
+// The native path copies each supported camera pixel at its original coordinates.
+// Use a higher quality WebP encode on the two test frames only.
+const [tile,q,m]=native?['160','94','6']:[process.env.TILE||'120',process.env.Q||'82',process.env.M||'3']
 function src(n){
- const [_,mesh,,pr,,jpg]=fs.readFileSync(path.join(dir,'../../world/frames-hq/'+n+'.js'),'utf8').split('"')
+ const [_,mesh,,pr,,jpg]=fs.readFileSync(path.join(source,n+'.js'),'utf8').split('"')
  const data=Buffer.from(mesh,'base64'),projections=Buffer.from(pr,'base64').subarray(0,4320)
  const vis=Buffer.alloc(600020)
  let p=0,s=0
@@ -26,8 +31,9 @@ function src(n){
  return {header,input:Buffer.concat([lens,projections,data.subarray(0,p),image])}
 }
 let used=0,i=0,t=Date.now()
-const tests=process.argv.slice(2).map(Number)
-const ids=tests.length?tests.slice():Array.from({length:700},(_,n)=>n).filter(n=>n!==170&&n!==475)
+const tests=native?[]:process.argv.slice(2).map(Number)
+const ids=native?[367,667]:tests.length?tests.slice():Array.from({length:700},(_,n)=>n).filter(n=>n!==170&&n!==475)
+if(native)fs.mkdirSync(dest,{recursive:true})
 async function batch(){
  while(ids.length){
   const n=ids.shift(),{header,input}=src(n)
@@ -43,7 +49,8 @@ async function batch(){
   fs.writeFileSync(file+'.temp',result)
   fs.renameSync(file+'.temp',file)
   used+=result.length;i++
-  if(tests.length||i%25===0||i===698)console.log(i,n,header.length,compressed.length,result.length,Math.round(used/i),Math.round(698*used/i/1e6)+'MB',Math.round((Date.now()-t)/100)/10+'s')
+  if(native)console.log('Native camera detail',n,result.length,'bytes')
+  else if(tests.length||i%25===0||i===698)console.log(i,n,header.length,compressed.length,result.length,Math.round(used/i),Math.round(698*used/i/1e6)+'MB',Math.round((Date.now()-t)/100)/10+'s')
  }
 }
 Promise.all(Array.from({length:Number(process.env.THREADS||5)},batch)).catch(e=>{console.error(e);process.exit(1)})

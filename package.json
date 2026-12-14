@@ -12,7 +12,10 @@
     "test": "node scripts/verify.cjs",
     "test:kit": "node src/Astra-Lab/kit/check.cjs",
     "test:meshes": "node scripts/meshes.cjs",
-    "test:browser": "node scripts/smoke.cjs"
+    "test:browser": "node scripts/smoke.cjs",
+    "test:fitted": "node src/Astra-Lab/check-grip.cjs --fitted && node src/Astra-Lab/kit/detail-check.cjs",
+    "test:detail": "node src/Astra-Court/detail/native-test.cjs",
+    "compare": "node scripts/comparison.cjs"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
