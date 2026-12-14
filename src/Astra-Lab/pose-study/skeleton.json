@@ -1,0 +1,60 @@
+{
+  "subject": "White #9",
+  "units": "court metres, +Y up",
+  "joints": "COCO 5 to 16, left then right for shoulders, elbows, wrists, hips, knees, ankles",
+  "source": "depth/track.py multiview triangulations, slot zero. Ball from depth/long-replay.json.",
+  "sampleCount": 700,
+  "directFrames": 351,
+  "shapeFramesWithAtLeast8Cameras": 325,
+  "shapeMethod": "Equal blend of prior and bilateral multiview statistics. Median torso and widths, upper quartile limbs.",
+  "poseMethod": "Fixed lengths, robust IK, temporal acceleration penalty, soft ankle height and forearm clearance. Missing observations interpolated.",
+  "limits": "Estimates of joint centres. No finger, joint angle, skin, appearance or hand contact validation.",
+  "prior": {
+    "torso": 0.52,
+    "shoulders": 0.42,
+    "hips": 0.208,
+    "upperArm": 0.323,
+    "forearm": 0.292,
+    "thigh": 0.455,
+    "shin": 0.446
+  },
+  "observed": {
+    "torso": 0.505046,
+    "shoulders": 0.318233,
+    "hips": 0.208139,
+    "upperArm": 0.288538,
+    "forearm": 0.252818,
+    "thigh": 0.422208,
+    "shin": 0.435004
+  },
+  "fitted": {
+    "torso": 0.512523,
+    "shoulders": 0.369116,
+    "hips": 0.20807,
+    "upperArm": 0.305769,
+    "forearm": 0.272409,
+    "thigh": 0.438604,
+    "shin": 0.440502
+  },
+  "min": {
+    "torso": 0.512523,
+    "shoulders": 0.369116,
+    "hips": 0.20807,
+    "upperArm": 0.305769,
+    "forearm": 0.272409,
+    "thigh": 0.438604,
+    "shin": 0.440502
+  },
+  "max": {
+    "torso": 0.512523,
+    "shoulders": 0.369116,
+    "hips": 0.20807,
+    "upperArm": 0.305769,
+    "forearm": 0.272409,
+    "thigh": 0.438604,
+    "shin": 0.440502
+  },
+  "minWristToBallCentre": 0.1706772256390054,
+  "wristsInsideBall": 0,
+  "minAnkleHeight": 0.09432989
+}

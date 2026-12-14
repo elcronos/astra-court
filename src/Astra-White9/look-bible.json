@@ -1,0 +1,13 @@
+{
+  "name": "Astra Court / White 9",
+  "purpose": "Close, rotatable material study of the white Beijing jersey from the Long360 basketball footage. No body, rig or animation.",
+  "reference": ["source/v21-140.png","source/v3-475.png","source/v3-416.png","source/v21-232.png"],
+  "target": "Fine matte sports knit, loose sleeveless cut, proper hollow neck and armholes, subtly asymmetric gathers. Purple and gold edging and stepped chest bands. Distinct compact 9, gold scroll and crossed motifs at front. Dark teal sponsor above a larger 9 on the back. Simplified small insignia. No baked photography or lighting.",
+  "scale": "Metres, hem at ground, Y up, front +Z, about 0.76 m tall and 0.51 m wide. Estimated garment, not a measured pattern.",
+  "palette": {"cloth":"#eaebee","plum":"#503771","gold":"#e5b643","teal":"#19485a"},
+  "platform": "Phone hero, 25k triangles, 1024 px maps",
+  "camera":{"fovDeg":32,"position":[0.20,0.44,1.75],"target":[0,0.38,0]},
+  "background":"#172733","ground":"#14212b",
+  "ambient":{"sky":"#f6fbff","ground":"#e4e0de","intensity":2.1},
+  "sun":{"color":"#fffaf4","elevationDeg":36,"azimuthDeg":-40,"intensity":1.95}
+}

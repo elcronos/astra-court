@@ -1,0 +1,11 @@
+{
+  "name":"Astra Court • Replay Lab",
+  "purpose":"Articulated 6.80 second basketball study. Rebuild the athlete's kit, stance and proportions from recorded sources without pretending that a generic face or a fitted grip came directly from the cameras.",
+  "target":"Anatomically rounded, game-realistic basketball player. White uniform with contrasting plum, gold and teal details, large #9 on back, left white compression sleeve, white socks, bright coral trainers and lime laces. Controlled matte material response. Tucked garment, short dark hair, beard, five fingers per hand. The left wrist is closest to the ball. No ball included in the character export.",
+  "reference":["../Astra-White9/source/v21-140.png","../Astra-White9/source/v3-475.png"],
+  "platform":"Standalone detailed GLB for desktop editors, runtime uses separate compressed data for WebGL mobile",
+  "camera":{"fovDeg":34,"position":[1.7,1.29,3.33],"target":[0,0.85,0]},
+  "background":"#192839","ground":"#15202a",
+  "ambient":{"sky":"#f6fbff","ground":"#e4e0de","intensity":2.04},
+  "sun":{"color":"#fffaf4","elevationDeg":36,"azimuthDeg":-40,"intensity":1.94}
+}

@@ -1,0 +1,186 @@
+{
+  "method": "Per-channel median sRGB from a square of native pixels centred at zero-based x, y from the top left of each source crop.",
+  "limitations": "Recorded colours include exposure, reflections, motion blur and compression. Use these values to judge a render under game lighting. They are unsuitable as direct unlit material colours. Three-pixel regions are particularly uncertain.",
+  "samples": [
+    {
+      "name": "Jersey front",
+      "source": "source/v21-140.png",
+      "center": [
+        71,
+        111
+      ],
+      "size": 7,
+      "sRGB": [
+        176,
+        185,
+        202
+      ],
+      "hex": "#b0b9ca"
+    },
+    {
+      "name": "Jersey back",
+      "source": "source/v3-475.png",
+      "center": [
+        68,
+        132
+      ],
+      "size": 7,
+      "sRGB": [
+        182,
+        199,
+        222
+      ],
+      "hex": "#b6c7de"
+    },
+    {
+      "name": "Jersey in shadow",
+      "source": "source/v21-232.png",
+      "center": [
+        136,
+        133
+      ],
+      "size": 7,
+      "sRGB": [
+        145,
+        153,
+        161
+      ],
+      "hex": "#9199a1"
+    },
+    {
+      "name": "Sponsor ink",
+      "source": "source/v3-475.png",
+      "center": [
+        97,
+        115
+      ],
+      "size": 3,
+      "sRGB": [
+        56,
+        77,
+        89
+      ],
+      "hex": "#384d59"
+    },
+    {
+      "name": "Left sleeve",
+      "source": "source/v3-475.png",
+      "center": [
+        56,
+        139
+      ],
+      "size": 7,
+      "sRGB": [
+        159,
+        170,
+        185
+      ],
+      "hex": "#9faab9"
+    },
+    {
+      "name": "Left sleeve in shadow",
+      "source": "source/v21-232.png",
+      "center": [
+        190,
+        173
+      ],
+      "size": 7,
+      "sRGB": [
+        138,
+        159,
+        172
+      ],
+      "hex": "#8a9fac"
+    },
+    {
+      "name": "Shorts",
+      "source": "source/v3-475.png",
+      "center": [
+        74,
+        177
+      ],
+      "size": 7,
+      "sRGB": [
+        186,
+        205,
+        234
+      ],
+      "hex": "#bacdea"
+    },
+    {
+      "name": "Shoe toe",
+      "source": "source/v3-416.png",
+      "center": [
+        102,
+        337
+      ],
+      "size": 7,
+      "sRGB": [
+        191,
+        43,
+        22
+      ],
+      "hex": "#bf2b16"
+    },
+    {
+      "name": "Shoe heel",
+      "source": "source/v3-475.png",
+      "center": [
+        64,
+        320
+      ],
+      "size": 7,
+      "sRGB": [
+        215,
+        84,
+        57
+      ],
+      "hex": "#d75439"
+    },
+    {
+      "name": "Laces",
+      "source": "source/v21-140.png",
+      "center": [
+        70,
+        283
+      ],
+      "size": 3,
+      "sRGB": [
+        110,
+        122,
+        29
+      ],
+      "hex": "#6e7a1d"
+    },
+    {
+      "name": "Laces",
+      "source": "source/v3-416.png",
+      "center": [
+        95,
+        315
+      ],
+      "size": 3,
+      "sRGB": [
+        124,
+        129,
+        18
+      ],
+      "hex": "#7c8112"
+    },
+    {
+      "name": "Hair at nape",
+      "source": "source/v3-475.png",
+      "center": [
+        93,
+        75
+      ],
+      "size": 7,
+      "sRGB": [
+        10,
+        7,
+        6
+      ],
+      "hex": "#0a0706"
+    }
+  ]
+}

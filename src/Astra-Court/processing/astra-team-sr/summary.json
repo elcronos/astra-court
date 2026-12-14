@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "neural",
+    "tiles": 216,
+    "atlases": 18,
+    "meanAbsoluteError": 4.3340332753549555,
+    "worstError": 7.128744400895856,
+    "nonzeroOffsets": 0,
+    "bytes": 9651639
+  },
+  {
+    "mode": "hybrid",
+    "tiles": 216,
+    "atlases": 18,
+    "meanAbsoluteError": 2.7049937442108014,
+    "worstError": 3.826993514371034,
+    "nonzeroOffsets": 0,
+    "bytes": 8049827
+  }
+]

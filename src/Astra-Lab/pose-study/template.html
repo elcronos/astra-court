@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>White #9 · Pose study — Astra Replay Lab</title>
+<style>
+:root{color-scheme:dark;--mint:#70f3cf;--gold:#ffad67;--dim:#a7baca;--line:#293844;--paper:#101b24;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(80% 600px at 50% 5%,#12242c,transparent),#080f15;color:#edf5fb;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1030px,100% - 48px,max(820px,200vh - 610px));margin:auto;padding:22px 0 32px}
+header,.tools,nav,.bar,.key,.tablist,.control,.brand,figcaption{display:flex;align-items:center}
+header,.bar,figcaption,.tools{justify-content:space-between}
+header,.bar,.tools{gap:12px}
+.brand{font:600 11px var(--mono);letter-spacing:2px;color:var(--dim);gap:10px}
+.brand b{font:bold italic 19px/1 Arial,sans-serif;color:#fff;letter-spacing:-.8px}
+.brand i{height:14px;width:24px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,var(--mint) 0 5px,transparent 5px 9px)}
+h1,h2,h3,p,figure{margin:0}
+h1{margin-top:8px;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-1.3px}
+h2{font-size:21px;letter-spacing:-.6px}
+h3{font-size:15px;line-height:1.25}
+nav{gap:6px}
+button,select{color:inherit;background:#15232e;border:1px solid #344755;border-radius:9px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer}
+select{padding:0 12px;font-variant-numeric:tabular-nums}
+button{padding:0 12px;touch-action:manipulation}
+nav button{width:40px;padding:0;display:grid;place-items:center}
+button:hover,select:hover{border-color:var(--mint)}
+button[aria-pressed=true]{color:var(--mint);border-color:#316758;background:#153730}
+*:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.tools{margin:17px 0 11px;border-top:1px solid var(--line);padding-top:13px}
+.key,.control{gap:13px}
+.key span,figcaption h3{display:flex;align-items:center;gap:7px}
+.key{color:#c1d0da;font-size:13px}
+.key i,figcaption i{width:10px;height:10px;background:currentColor;border-radius:50%;flex:none}
+i.ref{background:transparent;color:white;border:2px solid currentColor}
+.rig{color:var(--gold)}
+.fit,a{color:var(--mint)}
+.control{gap:6px}
+.control button{min-height:36px;font-size:13px}
+.tablist{display:none}
+.panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{overflow:hidden;border-radius:14px;background:var(--paper);border:1px solid var(--line)}
+figcaption{padding:12px 13px}
+small,.meta,.detail,footer{color:var(--dim);font-size:13px}
+figcaption small{font:11px var(--mono);text-transform:uppercase;letter-spacing:.5px}
+.view{position:relative;background:radial-gradient(ellipse,#344652 0%,#18252f)}
+img,.view svg{display:block;width:100%}
+.view svg{height:100%;position:absolute;inset:0;pointer-events:none}
+.hideJoints .view svg{display:none}
+.stats{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 6px;padding:11px 13px}
+.stats b,.stats strong{text-align:right;font:600 14px var(--mono)}
+.stats strong{font-size:18px}
+.stats span{font-size:13px;color:var(--dim)}
+.meta{margin:12px 0}
+.review{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td,th{text-align:right;font-size:14px;padding:9px 7px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--dim)}
+tr>:first-child{text-align:left;padding-left:0}
+td:not(:first-child){font-family:var(--mono)}
+.detail{max-width:88ch;line-height:1.6;margin-top:10px}
+summary{cursor:pointer;color:var(--mint);font-weight:600;font-size:14px;padding:12px 0 3px}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12px}
+@media(max-width:870px){
+ main{width:calc(100% - 28px)}
+ .panels{gap:8px}
+ figcaption,.stats{padding:10px}
+ figcaption small{font-size:10px}
+ .stats span,.stats b{font-size:12px}
+}
+@media(max-width:745px){
+ main{width:min(470px,100% - 24px);padding-top:15px}
+ header,.tools{display:grid;gap:11px;grid-template-columns:1fr}
+ .brand{font-size:10px}
+ nav select{flex:1;min-width:0}
+ button,select,.control button{min-height:41px}
+ .tools{margin:10px 0;padding:0;border:none}
+ .control,.key{justify-content:space-between}
+ .control button{flex:1}
+ .key{font-size:12px;gap:5px}
+ .key span{gap:4px}
+ .tablist{display:flex;gap:4px;margin-bottom:7px}
+ .tablist button{padding:0 5px;flex:1;font-size:13px}
+ .panels{display:block}
+ figure:not(.active){display:none}
+ figure{width:min(100%,max(275px,66vh - 236px));margin:auto}
+ .stats span,.stats b{font-size:13px}
+ .meta{font-size:12px}
+ td,th{font-size:12px;padding:9px 4px}
+ .review{margin-top:16px}
+}
+</style>
+<main>
+<header>
+  <div>
+    <div class="brand"><i></i><b>ASTRA</b> REPLAY LAB</div>
+    <h1>White #9 · Pose study</h1>
+  </div>
+  <nav aria-label="Moment">
+    <button id="prev" aria-label="Previous frame"><svg width="19" height="19" viewBox="0 0 20 20"><path d="M13 4L7 10L13 16" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+    <select id="moment" aria-label="Choose frame"></select>
+    <button id="next" aria-label="Next frame"><svg width="19" height="19" viewBox="0 0 20 20"><path d="M7 4L13 10L7 16" stroke="currentColor" fill="none" stroke-width="2"/></svg></button>
+  </nav>
+</header>
+<div class="tools">
+  <div class="key"><span><i class="ref"></i>Apple Vision</span><span><i class="rig"></i>Current rig</span><span><i class="fit"></i>Fixed skeleton</span></div>
+  <div class="control">
+    <button id="joints" aria-pressed="true">Show joints</button>
+    <button id="model" aria-pressed="false">Show 3D model</button>
+  </div>
+</div>
+<div class="tablist" role="group" aria-label="Comparison panel">
+  <button aria-pressed="false">Reference</button>
+  <button aria-pressed="false">Current rig</button>
+  <button aria-pressed="true">Fixed skeleton</button>
+</div>
+<section class="panels" aria-label="Camera 01 comparison"></section>
+<p class="meta" aria-live="polite" id="explain"></p>
+<div class="review">
+  <h2>Across the replay</h2>
+  <table>
+    <thead><tr><th scope="col">Measurement</th><th scope="col" class="rig">Current rig</th><th scope="col" class="fit">Fixed skeleton</th></tr></thead>
+    <tbody id="summary"></tbody>
+  </table>
+  <p class="detail" id="coverage"></p>
+  <details>
+  <summary>How we fitted and checked the skeleton</summary>
+  <p class="detail" id="method"></p>
+  <p class="detail" id="stills"></p>
+  <p class="detail">White rings mark estimates with confidence of at least 0.50. Joint error measures the mean distance from those rings to the projected joints in the original camera pixels. Lower is better. Overlap measures the intersection of the rendered silhouette and the estimated mask divided by their union. Higher is better. Both references can be wrong, particularly when players overlap.</p>
+  </details>
+</div>
+<footer>
+  Adapted from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball">AVS-VRU Basketball Long360</a> by Jiahao Wu et al. via BestWJH under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes include cropping, pose fitting, projection and comparison overlays. Body, skeleton and weights from <a href="https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md">MakeHuman Community</a> and <a href="https://static.makehumancommunity.org/assets/assetpacks/skins02.html">Aksel skin by Mindfront</a> under CC0, adapted with custom uniform and contact constraints.
+</footer>
+</main>
+<script>
+const data = /*REPORT*/
+const $ = id => document.getElementById(id)
+const select = $('moment')
+const tabs = [...document.querySelectorAll('.tablist button')]
+const panels = document.querySelector('.panels')
+const samples = data.samples
+const px = n => n.toFixed(1) + ' px'
+const percent = n => (100*n).toFixed(1) + '%'
+let active = 2, model = false, joints = true
+for (const s of samples) select.add(new Option((s.n/25).toFixed(2) + ' s  ·  Frame ' + s.n + (s.stress?'  ·  Stress':''), s.n))
+select.value = '512'
+function skeleton(s, name) {
+  const body = s[name]
+  let art = ''
+  if (body) {
+    for (const [i,j] of [[0,1],[0,2],[1,3],[2,4],[3,5],[0,6],[1,7],[6,7],[6,8],[7,9],[8,10],[9,11]]) {
+      const [x,y] = body[i], [u,v] = body[j]
+      art += `M${x},${y}L${u},${v}`
+    }
+    art = `<path d="${art}" fill="none" stroke="#07101ccc" stroke-width="5"/><path d="${art}" fill="none" stroke="currentColor" stroke-width="2.5"/>`
+    for (const [x,y] of body) art += `<circle cx="${x}" cy="${y}" r="3.2" fill="currentColor" stroke="#07101c" stroke-width="1.2"/>`
+  }
+  for (const [x,y,c] of s.points) if (c >= .5) {
+    art += `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#07101cd0" stroke-width="3.8"/><circle cx="${x}" cy="${y}" r="5" fill="none" stroke="white" stroke-width="1.8"/>`
+  }
+  return `<svg aria-hidden="true" class="${name}" viewBox="0 0 ${s.w} ${s.h}">${art}</svg>`
+}
+function render(){
+  const s = samples[select.selectedIndex]
+  panels.innerHTML = ['ref','rig','fit'].map((key,i) => {
+    const fitted = i===2 && model
+    const title = ['Reference camera','Current rig','Fixed skeleton'][i]
+    const length = s[key+'Forearms']
+    const stats = i===0 ?
+      `<span>Joints used</span><strong>${s.count} / 12</strong><span>Native crop</span><b>${s.w} × ${s.h} px</b>` :
+      `<span>Joint error</span><strong class="${key}">${px(s[key+'Error'])}</strong><span>Forearm L / R</span><b>${length.map(v=>v.toFixed(1)).join(' / ')} cm</b>`
+    return `<figure class="${active===i?'active':''}"><figcaption><h3><i class="${key}"></i>${title}</h3><small>${i===0?'Cam 01':fitted?'Model':'Photo'}</small></figcaption>
+      <div class="view"><img width="${s.w}" height="${s.h}" style="height:auto" alt="${title} at frame ${s.n}" src="${fitted?s.model:s.sensor}">${skeleton(s,key)}</div><div class="stats">${stats}</div></figure>`
+  }).join('')
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+  $('explain').textContent = (s.stress?'Stress test':'Original test') + ' · Frame ' + s.n + ' of the 28-second replay. Forearm lengths are measured in 3D from elbow to wrist.'
+}
+function step(dir){
+  select.selectedIndex = (select.selectedIndex + dir + samples.length) % samples.length
+  render()
+}
+$('prev').onclick = () => step(-1)
+$('next').onclick = () => step(1)
+select.onchange = render
+tabs.forEach((b,i)=>b.onclick=()=>{active=i;render()})
+$('joints').onclick = () => {
+  joints = !joints
+  $('joints').setAttribute('aria-pressed',joints)
+  panels.classList.toggle('hideJoints',!joints)
+}
+$('model').onclick = () => {
+  model = !model
+  $('model').setAttribute('aria-pressed',model)
+  active = 2
+  render()
+}
+const {original:o,stress:t,scan} = data
+const row = (name,a,b) => `<tr><td>${name}</td><td>${a}</td><td>${b}</td></tr>`
+$('summary').innerHTML =
+  row('Joint error · ' + scan.frames + ' qualifying frames',scan.rig.mean.toFixed(2)+' px',scan.fit.mean.toFixed(2)+' px') +
+  row('Joint error · 9 original frames',px(o.rigError),px(o.fitError)) +
+  row('Overlap · 9 original frames',percent(o.rigIoU),percent(o.fitIoU)) +
+  row('Joint error · 4 stress frames',px(t.rigError),px(t.fitError)) +
+  row('Forearm under 10 cm · 700 frames',data.rigCollapses,data.fitCollapses)
+$('coverage').textContent = `We screened all ${scan.screened} frames for a single centred person with at least three confident shoulder or hip points. The ${scan.frames} qualifying frames yielded ${scan.points.toLocaleString('en-US')} joint estimates. None qualified in the final four seconds. The first row compares the current rig with the proposed 3D joint targets.`
+$('method').textContent = `We gave equal weight to the generic rig’s starting proportions and measurements from ${scan.shapeFrames} moments with at least eight cameras. We held those bone lengths fixed across the replay. Camera 01 was excluded from fitting. We used the player track to crop each photograph and Apple Vision to estimate its 2D joints independently.`
+$('stills').textContent = `The 13 stills above form a separate test of the rendered mesh. The nine original frames include ${o.count} joint estimates. Four difficult poses add ${t.count} estimates and have no silhouette masks. In five renders, we adjusted the target used to pose the fingers so that gripping the ball would leave the wrists in place. These offline renders use the existing generic athlete mesh.`
+render()
+</script>
+</html>

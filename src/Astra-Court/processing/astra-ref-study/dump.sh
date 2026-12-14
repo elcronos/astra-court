@@ -1,0 +1,12 @@
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 6.80 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=128:256:1204:630 -y /tmp/astra-ref-study/pub/v3-170.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 19.00 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=182:364:1650:1252 -y /tmp/astra-ref-study/pub/v3-475.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 5.60 -i /tmp/long-inspect/view_021.mp4 -frames:v 1 -vf crop=164:328:2788:958 -y /tmp/astra-ref-study/pub/v21-140.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 16.64 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=182:364:1914:1254 -y /tmp/astra-ref-study/pub/v3-416.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 17.60 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=186:372:1948:1292 -y /tmp/astra-ref-study/pub/v3-440.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 19.80 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=174:348:1514:1156 -y /tmp/astra-ref-study/pub/v3-495.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 9.28 -i /tmp/long-inspect/view_021.mp4 -frames:v 1 -vf crop=206:412:3658:1308 -y /tmp/astra-ref-study/pub/v21-232.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 1.28 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=160:320:1022:972 -y /tmp/astra-ref-study/pub/v3-32.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 5.56 -i /tmp/long-inspect/view_021.mp4 -frames:v 1 -vf crop=164:328:2784:956 -y /tmp/astra-ref-study/pub/v21-139.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 7.08 -i /tmp/long-inspect/view_021.mp4 -frames:v 1 -vf crop=184:368:2912:1188 -y /tmp/astra-ref-study/pub/v21-177.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 16.00 -i /tmp/long-inspect/view_003.mp4 -frames:v 1 -vf crop=184:368:1870:1268 -y /tmp/astra-ref-study/pub/v3-400.png
+ffmpeg -hide_banner -loglevel error -threads 2 -ss 6.48 -i /tmp/long-inspect/view_021.mp4 -frames:v 1 -vf crop=174:348:2820:1088 -y /tmp/astra-ref-study/pub/v21-162.png

@@ -1,0 +1,51 @@
+ASTRA WORLD HQ    /    BASKETBALL REPLAY
+
+Open Astra-World.html in a desktop browser with WebGL 2. If you received
+a ZIP, extract the whole folder first. Keep world/frames-hq beside the HTML
+file with all 700 numbered files inside it. The viewer works offline.
+Chrome on Mac was tested.
+
+The replay opens two seconds before the corner shot. The action freezes
+at 7.80 seconds while the camera moves out of the recorded angle.
+
+• Under Highlights select Courtside · 6.80 s to inspect the close view.
+  The still image automatically sharpens when playback or a tour stops.
+• Play full tour follows the shot, flies over the fast break and returns
+  to the footage on the next layup. Drag during the tour to take control.
+• The upper slider changes game time over all 28 seconds of the recording.
+  The lower slider moves the camera between the video and a 3D viewpoint.
+  Press Video to return to the recorded lens at the current game time.
+• Drag to orbit, scroll or pinch to zoom, shift-drag or right-drag to pan.
+  In Free, W A S D move the camera and Q E change height. Space toggles
+  playback. The left and right arrow keys step a frame.
+• Choose Overhead for the entire floor, or Rim to watch the nearby basket.
+  Under Highlights choose Corner shot. Try Navy #20 and press POV. Switch
+  to White #9 for the same release from the shooter's estimated position.
+  Drag in POV to turn. Press Follow to move behind the selected player.
+• The interactive viewer is silent. The MP4 preview has a synthesized score.
+
+PHONE PREVIEW
+
+A phone file preview can display HTML as text. For a browser preview, put
+your phone and Mac on the same trusted private Wi-Fi. On your Mac launch
+Astra-World-Phone.command and open its temporary address on your phone.
+The launcher needs Python 3. It serves only the viewer and its replay
+frames for 15 minutes. Press Control-C to stop it earlier. The frame data
+is large. A desktop browser with local files gives smoother playback.
+
+WHAT IS ESTIMATED
+
+Both recorded angles have been rectified and resized. The court and
+seating use photographs from the event. The ten players and three officials
+are estimated 3D surfaces reconstructed over time from 12 calibrated views.
+Player views estimate eye height and a direction toward the play. The
+count of supporting views describes the body track, not gaze accuracy.
+Small features, occluded limbs and shallow views of the stands can distort.
+The crowd outside the projected footage is static. The roof, equipment,
+lighting and ball are modeled. This is a private research prototype.
+
+Footage and calibration adapted from AVS-VRU Basketball, Long360, Wu et al.
+https://huggingface.co/datasets/BestWJH/VRU_Basketball
+Dataset license listed as CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Pose detection used YOLO11. The viewer includes Three.js and its license.

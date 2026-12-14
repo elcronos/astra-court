@@ -1,0 +1,7 @@
+# Additional player instance masks
+
+Run zsh run.sh in /tmp/astra-mask-yolo on the development Mac. The environment used Ultralytics 8.4.21, PyTorch 2.10 CPU, NumPy and FFmpeg. The detector weights come from the official [Ultralytics releases](https://github.com/ultralytics/assets/releases/tag/v8.3.0). See [instance segmentation](https://docs.ultralytics.com/tasks/segment/).
+
+For the two White #9 examples the ensemble includes YOLO11m-seg on two sizes of calibrated crops from the original recordings. Complementary YOLO11s-seg and YOLO11m-seg predictions use three scales of temporal super-resolution and one scale each of neural super-resolution. Selection favours the tracked player at the centre of each crop, with targeted exclusions where defenders and basketball hardware overlap. The aggregate is a detector-weighted vote. It indicates segmentation agreement and has no calibrated statistical interpretation. Code uses existing camera recordings, the worldhd reconstruction cache and both 2× texture atlases.
+
+The 12 camera masks in each raw file run in order 0, 3, 6, …, 33. Each is a row-major single-channel uint8 array of 160 × 384 or, for mask2x files, 320 × 768. White means foreground. Cameras 15 and 18 at 6.80 s have substantial occlusion. Camera 6 at 19.00 s is fully masked out. Thin extremities, the ball and occluding players can still be mixed with the target, particularly on frame 170.

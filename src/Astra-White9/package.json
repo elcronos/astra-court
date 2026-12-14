@@ -1,0 +1,16 @@
+{
+  "name": "astra-white9-study",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node tools/build.cjs",
+    "preview": "node tools/build.cjs --viewer-only",
+    "test": "node tools/proof.cjs",
+    "inspect": "sh tools/inspect.sh"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "camera": 1,
+  "units": "Euclidean distance in native sensor pixels, pooled by detected joint",
+  "detector": "Apple Vision revision 1. Unmodified native RGB crops decoded with OpenCV. No masks.",
+  "inclusion": "Exactly one detection, at least three of four shoulder and hip points with confidence >= 0.5, normalized mean of those points within radius 0.20 of (0.50, 0.42). Score only confidence >= 0.5.",
+  "limitations": "Detection confidence cannot verify player identity or rule out occlusion. Camera 01 is held out from fitting, but fixed crops use the existing multiview track. Errors are relative to a second detector. Frame samples are correlated and share the 13 previously inspected times. Fit uses proposed skeleton targets, not live grip or a surface render.",
+  "frameCoverage": {
+    "uncertainTorso": 77,
+    "retained": 228,
+    "multipleDetections": 395
+  },
+  "overall": {
+    "frames": 228,
+    "points": 2364,
+    "rig": {
+      "mean": 9.558109486067956,
+      "median": 7.144602083817804
+    },
+    "fit": {
+      "mean": 8.389136263284668,
+      "median": 6.412150020185553
+    },
+    "framesImproved": 212
+  },
+  "group": {
+    "Shoulders": {
+      "frames": 228,
+      "points": 455,
+      "rig": {
+        "mean": 6.649186366985309,
+        "median": 6.082771577567805
+      },
+      "fit": {
+        "mean": 5.46162316409289,
+        "median": 4.505506871899236
+      },
+      "framesImproved": 183
+    },
+    "Elbows": {
+      "frames": 225,
+      "points": 380,
+      "rig": {
+        "mean": 6.799465671640433,
+        "median": 6.206752855487919
+      },
+      "fit": {
+        "mean": 5.980398734702287,
+        "median": 5.2144558798777645
+      },
+      "framesImproved": 143
+    },
+    "Wrists": {
+      "frames": 218,
+      "points": 339,
+      "rig": {
+        "mean": 7.020524161778357,
+        "median": 6.409506151583185
+      },
+      "fit": {
+        "mean": 6.708333462362107,
+        "median": 6.0049252080311355
+      },
+      "framesImproved": 124
+    },
+    "Hips": {
+      "frames": 228,
+      "points": 350,
+      "rig": {
+        "mean": 7.17874578672712,
+        "median": 6.6063283162775654
+      },
+      "fit": {
+        "mean": 7.23151392605602,
+        "median": 6.598646872398852
+      },
+      "framesImproved": 115
+    },
+    "Knees": {
+      "frames": 223,
+      "points": 410,
+      "rig": {
+        "mean": 8.560029329095732,
+        "median": 7.724992953070561
+      },
+      "fit": {
+        "mean": 7.781389311789857,
+        "median": 7.01182919367317
+      },
+      "framesImproved": 158
+    },
+    "Ankles": {
+      "frames": 226,
+      "points": 430,
+      "rig": {
+        "mean": 19.962937980782243,
+        "median": 15.57776809765358
+      },
+      "fit": {
+        "mean": 16.46233379502701,
+        "median": 12.166049437192637
+      },
+      "framesImproved": 209
+    }
+  },
+  "secondsHalfOpen": {
+    "0-4": {
+      "frames": 41,
+      "points": 444,
+      "rig": {
+        "mean": 7.094907678763195,
+        "median": 5.706248233905038
+      },
+      "fit": {
+        "mean": 6.321771509580748,
+        "median": 4.890317723031995
+      },
+      "framesImproved": 34
+    },
+    "4-8": {
+      "frames": 5,
+      "points": 41,
+      "rig": {
+        "mean": 9.38109578525248,
+        "median": 6.50856538547019
+      },
+      "fit": {
+        "mean": 8.313804886235921,
+        "median": 5.392744083970593
+      },
+      "framesImproved": 4
+    },
+    "8-12": {
+      "frames": 39,
+      "points": 396,
+      "rig": {
+        "mean": 10.687326362629104,
+        "median": 7.902868212375565
+      },
+      "fit": {
+        "mean": 9.514925576073493,
+        "median": 7.039717722313739
+      },
+      "framesImproved": 36
+    },
+    "12-16": {
+      "frames": 47,
+      "points": 486,
+      "rig": {
+        "mean": 10.818628401696508,
+        "median": 8.209245437135008
+      },
+      "fit": {
+        "mean": 9.86348091018783,
+        "median": 7.204476909168451
+      },
+      "framesImproved": 43
+    },
+    "16-20": {
+      "frames": 69,
+      "points": 719,
+      "rig": {
+        "mean": 9.403280002073387,
+        "median": 7.330239663467595
+      },
+      "fit": {
+        "mean": 8.033892420379717,
+        "median": 6.528216808890039
+      },
+      "framesImproved": 68
+    },
+    "20-24": {
+      "frames": 27,
+      "points": 278,
+      "rig": {
+        "mean": 10.106524907129657,
+        "median": 7.12851475532616
+      },
+      "fit": {
+        "mean": 8.439765018295045,
+        "median": 6.427057536074026
+      },
+      "framesImproved": 27
+    },
+    "24-28": {
+      "frames": 0,
+      "points": 0
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "file": "Astra-White9/White-9.glb",
+  "class": "hero",
+  "tier": "phone",
+  "budgetsFile": "3d-asset-creator/scripts/budgets.default.json",
+  "fileMB": 1.124,
+  "validator": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 2,
+    "hints": 0,
+    "messages": []
+  },
+  "extensionsUsed": [],
+  "extensionsRequired": [],
+  "externalRefs": {
+    "images": [],
+    "buffers": [],
+    "missing": []
+  },
+  "metrics": {
+    "counts": {
+      "triangles": 21888,
+      "uniqueTriangles": 21888,
+      "vertices": 12740,
+      "nodes": 5,
+      "meshes": 4,
+      "primitives": 4,
+      "drawCalls": 4,
+      "materials": 3,
+      "textures": 3,
+      "maxTexturePx": 1024,
+      "gpuTextureMB": 15.99,
+      "animations": 0,
+      "skins": 0,
+      "morphTargets": 0
+    },
+    "bounds": {
+      "min": [
+        -0.263,
+        0,
+        -0.16
+      ],
+      "max": [
+        0.26,
+        0.765,
+        0.178
+      ],
+      "size": [
+        0.524,
+        0.765,
+        0.338
+      ],
+      "heightM": 0.765
+    },
+    "pivot": {
+      "offsetFromBottomCenter": [
+        0.001,
+        0,
+        -0.009
+      ],
+      "offsetM": 0.009,
+      "offsetPct": 1.2
+    },
+    "upAxis": {
+      "suspect": false
+    },
+    "geometry": {
+      "degenerateTriangles": 0,
+      "degeneratePct": 0,
+      "zeroUVAreaPct": 0,
+      "texelDensity": {
+        "pxPerM_p10": 1353.8,
+        "pxPerM_p50": 1467.9,
+        "pxPerM_p90": 1598.8,
+        "spread": 1.18
+      },
+      "primitivesMissingNormals": 0,
+      "primitivesMissingUVs": 0,
+      "texturedPrimitivesMissingUVs": 0
+    },
+    "materials": {
+      "nonPBR": [],
+      "unlit": []
+    },
+    "textures": [
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      },
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      },
+      {
+        "name": "(unnamed)",
+        "mime": "image/png",
+        "width": 1024,
+        "height": 1024,
+        "gpuMB": 5.33
+      }
+    ],
+    "albedo": [
+      {
+        "material": "Printed knit / front",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 0.7,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.79,
+        "metalness": 0,
+        "upFacingPct": 2.7
+      },
+      {
+        "material": "Printed knit / back",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 1.3,
+        "darkPct": 0,
+        "max": 255,
+        "roughness": 0.79,
+        "metalness": 0,
+        "upFacingPct": 2.4
+      },
+      {
+        "material": "Bound edges and jersey interior",
+        "emissive": 0,
+        "emissiveTexture": false,
+        "brightPct": 0,
+        "darkPct": 0,
+        "max": 239,
+        "roughness": 0.86,
+        "metalness": 0,
+        "upFacingPct": 1
+      }
+    ]
+  },
+  "generator": "THREE.GLTFExporter r170",
+  "limits": {
+    "tris": 25000,
+    "drawCalls": 8,
+    "materials": 4,
+    "textures": 8,
+    "maxTexturePx": 1024,
+    "gpuTextureMB": 32,
+    "fileMB": 4
+  },
+  "overruns": [],
+  "failures": [],
+  "warnings": [],
+  "pass": true
+}

@@ -1,0 +1,17 @@
+{
+  "frames": 700,
+  "players": 7000,
+  "vertices": 72971490,
+  "triangles": 146006212,
+  "packedBytes": 97569729,
+  "unpackedBytes": 511486499,
+  "maxPacket": 1528469,
+  "averageUnpackMs": 38.68307435714284,
+  "positionRmsMM": 1.529054577115408,
+  "positionP99MM": 3.1843366656181313,
+  "positionMaxMM": 7.000714249274855,
+  "channelRms": 3.8291437709728546,
+  "channelP99": 10.583005244258363,
+  "worstColor": 51.01633725255731,
+  "over25Fraction": 0.00009093962587306357
+}

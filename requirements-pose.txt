@@ -1,0 +1,4 @@
+# White #9 pose study from saved detections and camera calibration. Python 3.12.
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+scipy==1.18.1

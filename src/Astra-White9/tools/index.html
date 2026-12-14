@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>White 9 · Jersey study · Astra Court</title>
+<style>
+:root{--ink:#f2f6fa;--muted:#a3b6c4;--mint:#72f6cb;--line:#2a3a47;--card:#101b24;--base:#091118}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:linear-gradient(170deg,#0d1923 0,#080f16 65%);font:16px/1.48 -apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif}
+main{max-width:1180px;margin:auto;padding:0 32px 44px}
+header,.between,.angles,.brand,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);height:74px}
+.brand{font-size:22px;font-style:italic;font-weight:990;letter-spacing:-1px}
+.brand i{height:16px;width:30px;transform:skewX(-22deg);background:repeating-linear-gradient(to right,var(--mint) 0 6px,transparent 6px 10px)}
+.brand span,small,.tag,.time,.mono,dt{font:600 11px/1.4 ui-monospace,Menlo,Consolas,monospace;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}
+.brand span{letter-spacing:2.5px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-size:clamp(32px,4.3vw,53px);line-height:1.07;letter-spacing:-.049em;font-weight:740}
+h1 span{color:var(--mint)}
+h2{font-size:24px;letter-spacing:-.03em}
+h3{font-size:17px;letter-spacing:-.015em}
+p{color:var(--muted)}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:white}
+button,a.dl{cursor:pointer;touch-action:manipulation}
+button{font-family:inherit;font-size:14px;background:none;color:inherit;padding:0;border:none}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.dl{font-size:13px;text-decoration:none;font-weight:650;padding:9px 14px;background:#13312c;border-radius:8px;color:var(--mint);border:1px solid #2c5e53}
+.intro{padding:28px 0 24px;align-items:end}
+.intro p{font-size:15px;margin-top:9px}
+.identity{text-align:right;line-height:1.5}
+.identity strong{font-size:20px;display:block;letter-spacing:-.025em}
+.identity .tag,.accent{color:var(--mint)}
+.study{display:grid;grid-template-columns:1.16fr 1fr;gap:16px}
+.studio,.capture{border:1px solid var(--line);border-radius:17px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.field{position:relative;isolation:isolate;flex:1;min-height:420px;background:radial-gradient(ellipse at 51% 40%,#3a4e5e 0,#243542 44%,#142230 75%,#111d28 100%)}
+#viewport{position:absolute;inset:0}
+#viewport canvas:focus-visible{outline-offset:-3px}
+.field .tag,.hint{position:absolute;pointer-events:none;left:18px;z-index:2}
+.field .tag{top:17px;color:var(--ink);background:rgba(5,15,24,.72);padding:6px 9px;border-radius:6px}
+.field .tag:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:7px}
+.hint{bottom:12px;font-size:12px;color:#e1edf5;background:rgba(5,15,24,.78);padding:3px 7px;border-radius:5px}
+#error{position:absolute;inset:0;background:#172733;z-index:3;text-align:center;padding-top:20px;font-size:14px}
+#error img{width:100%;height:80%;object-fit:contain;display:block}
+nav{padding:12px;gap:6px;border-top:1px solid var(--line)}
+nav button{padding:11px 4px;flex:1;min-height:42px;border-radius:8px;color:#c6d7e1;font-weight:620}
+nav button:hover{background:#1c2a36}
+nav button[aria-pressed=true]{color:var(--mint);background:#233b42}
+.capture{padding:21px 22px 16px}
+.capture p{font-size:14px;margin:3px 0 17px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1}
+.shots button{text-align:left;display:grid;grid-template-columns:46% 1fr;gap:12px;align-items:center;position:relative;border-radius:8px;background:#15242f;overflow:hidden;border:1px solid transparent}
+.shots button:hover{border-color:var(--mint)}
+.shots img{width:100%;display:block}
+.shots b,.shots span{display:block}
+.shots b{font-weight:650;margin:5px 0 6px;font-size:15px}
+.shots .caption{padding:8px 8px 8px 0}
+.shots .note{font-size:13px;line-height:1.35;color:#b2c6d4}
+.time{font-size:11px;letter-spacing:.25px;color:var(--mint)}
+.capture .aside{font-size:12px;margin:14px 0 0}
+.below{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:44px;border-top:1px solid var(--line);padding-top:26px}
+.below p,.copy{font-size:15px;line-height:1.58;color:var(--muted);margin-top:9px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:20px 0 3px}
+dt{font-size:10px;letter-spacing:.7px}
+dd{font-size:28px;font-weight:650;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:2px}
+dd small{font:400 14px/1 system-ui;letter-spacing:0;text-transform:none}
+.ref{display:flex;align-items:center;gap:15px;text-decoration:none;padding:15px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.ref b{display:block;font-size:15px}
+.ref span{color:var(--muted);font-size:14px}
+.ref .time{color:var(--mint);font-size:12px;white-space:nowrap}
+.ref em{font-style:normal;margin-left:auto;color:var(--mint)}
+.ref:hover b{color:var(--mint)}
+.sources{font-size:13px;color:var(--muted);line-height:1.65;margin-top:28px;padding-top:17px;border-top:1px solid var(--line)}
+details{margin-top:12px}summary{cursor:pointer;color:#d4e7f3}
+
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(137px,1fr));gap:10px;margin:16px 0}
+.chip{display:flex;align-items:center;padding:8px 9px;border-radius:8px;background:#15232e;gap:9px}
+.chip i{width:24px;height:30px;border:1px solid #ffffff22;border-radius:5px;flex-shrink:0}
+.chip code{display:block;color:#edf9fe;font-size:12px}
+.chip span{font-size:12px;line-height:1.4}
+pre{white-space:pre-wrap;font-size:11px}
+dialog{border:1px solid #556777;border-radius:15px;color:white;max-width:min(90vw,420px);background:#13222f;padding:14px}
+dialog::backdrop{background:#02070cd9}
+dialog img{display:block;width:100%;height:min(68vh,660px);object-fit:contain;margin-top:10px}
+dialog p{font-size:14px;margin:9px 0 3px}dialog button{color:var(--mint);padding:7px 0 7px 15px}
+@media(max-width:1030px){
+.study{grid-template-columns:1.05fr 1fr}.shots{gap:8px}.shots button{gap:8px;grid-template-columns:47% 1fr}.shots b{font-size:14px}.shots .note{font-size:12px}.capture{padding:16px}.below{gap:24px}main{padding-inline:20px}dd{font-size:24px}}
+@media(max-width:860px){
+.study,.below{grid-template-columns:1fr}.field{min-height:0;height:clamp(365px,107vw,520px);flex:auto}.shots button{grid-template-columns:40% 1fr;gap:12px}.shots img{max-height:214px;object-fit:contain}.study{gap:12px}.identity strong{font-size:18px}.capture{padding:18px}.below{margin-top:24px}h2{font-size:21px}.shots .note{font-size:14px}}
+@media(max-width:620px){
+main{padding:0 14px 32px}header{height:60px}.brand{font-size:19px;gap:8px}.brand i{width:29px;height:13px}.brand span{font-size:10px}.dl{font-size:12px;padding:8px 10px}
+.intro{display:block;padding:21px 1px 16px}.intro p{font-size:14px;margin-top:6px}
+.identity{display:flex;align-items:baseline;gap:10px;text-align:left;margin-top:8px}.identity strong{font-size:16px}.identity .tag{font-size:10px}
+.field .tag{top:10px;left:11px;font-size:10px}.hint{bottom:8px;font-size:11px;left:11px}
+nav{padding:8px;gap:3px}.capture{padding:14px}.shots button{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.shots img{width:100%;height:185px;object-fit:contain;background:#0d1720}.shots .caption{padding:9px}.shots b{margin:2px 0 4px}.shots .note{font-size:12px}.time{font-size:10px}
+.below{padding-top:18px}.below p{font-size:14px}dd{font-size:23px}dt{font-size:9px;letter-spacing:.15px}dl{gap:4px}.ref{gap:12px}.ref b{font-size:14px}.ref span{font-size:13px}}
+@media(max-width:365px){.brand span{display:none}.identity{flex-wrap:wrap;gap:4px}.identity .tag{margin-right:4px}.field{height:345px}.shots .caption{padding:7px}.shots img{height:163px}dd{font-size:21px}}
+</style>
+<main>
+<header><div class="brand"><i></i>ASTRA <span>COURT</span></div><a class="dl" href="#download" download="White-9.glb" id="download">↓ &nbsp; Download GLB</a></header>
+<div class="between intro">
+<div><h1>White <span>#9</span> &nbsp;Jersey study</h1><p>Beijing Royal Fighters &nbsp;·&nbsp; 2023–24 CBA season</p></div>
+<div class="identity"><div class="tag">Likely player</div><strong>Grant Riller &nbsp;·&nbsp; 里勒</strong></div>
+</div>
+<section class="study">
+<div class="studio">
+<div class="field">
+<div class="tag">3D garment</div><div id="viewport"></div>
+<div class="hint">Drag to turn &nbsp;·&nbsp; Pinch or scroll to zoom</div>
+<div id="error" hidden><img alt="Jersey front render" src="data:image/png;base64,{{qa/white9/angle_000.png}}">Open in a WebGL 2 browser to rotate the jersey.</div>
+</div>
+<nav aria-label="Jersey angles"><button data-angle="front" aria-pressed="true">Front</button><button data-angle="side">Side</button><button data-angle="back">Back</button><button data-angle="detail">Detail</button></nav>
+</div>
+<section class="capture">
+<h2>From the replay</h2>
+<p>Open a frame to inspect the original crop.</p>
+<div class="shots">
+<button><img alt="Front of player nine running toward camera" src="data:image/png;base64,{{source/v21-140.png}}"><span class="caption"><span class="time">05.60s · V21</span><b>Front</b><span class="note">Small 9 above a stepped band and gold scroll.</span></span></button>
+<button><img alt="Rear of white jersey nine" src="data:image/png;base64,{{source/v3-475.png}}"><span class="caption"><span class="time">19.00s · V03</span><b>Back</b><span class="note">北控集团 above the 9 and 里勒 below.</span></span></button>
+<button><img alt="Right side of player and footwear" src="data:image/png;base64,{{source/v3-416.png}}"><span class="caption"><span class="time">16.64s · V03</span><b>Side</b><span class="note">Bare right arm, coral shoes and bright laces.</span></span></button>
+<button><img alt="Three quarter front with white compression sleeve" src="data:image/png;base64,{{source/v21-232.png}}"><span class="caption"><span class="time">09.28s · V21</span><b>In motion</b><span class="note">Neck trim, loose fit and white left sleeve.</span></span></button>
+</div>
+<p class="aside">The jersey is a new mesh. The cut, weave and small marks are estimates.</p>
+</section>
+</section>
+<div class="below">
+<section>
+<h2>How the numbers line up</h2>
+<p>All ten jersey numbers in the replay appear on the <a href="https://cba.sports.sina.com.cn/look_scores.php?m_id=21289">7 March 2024 game sheet</a> for the corresponding teams. It lists Beijing’s #9 as 里勒. The <a href="https://hooppedia.com/teams/beijing-royal-fighters?saison=2023-2024">season roster</a> lists Grant Riller at #9. This is a strong match. The recording has no player names in its metadata.</p>
+<dl><div><dt>Wingspan</dt><dd>196.2 <small>cm</small></dd></div><div><dt>Hand length</dt><dd>20.3 <small>cm</small></dd></div><div><dt>Hand span</dt><dd>21.6 <small>cm</small></dd></div></dl>
+<p>These <a href="https://www.sportiveworld.com/en/player/0bd42967-14ee-4879-a484-cbad114b005a">2020 combine measurements</a> can guide the proportions of a future player model. They leave the finger joints and grip during this play unresolved.</p>
+</section>
+<section>
+<h2>Photo references</h2>
+<p>Three Xinhua galleries show the uniform from different angles. Dates refer to the games.</p>
+<a class="ref" href="https://www.news.cn/sports/20240308/977ae612da0341ad984f0992bd0c9267/c.html#:~:text=孟子凯"><span class="time">07 Mar</span><span><b>At Guangdong</b>Find #9 on the left in the first 孟子凯 photo.</span><em>↗</em></a>
+<a class="ref" href="https://www.news.cn/sports/20240320/41bf04d52eb34caaa7fb858884481492/c.html#:~:text=里勒"><span class="time">19 Mar</span><span><b>Jump shot against Tianjin</b>The 里勒 photo shows the chest print and trim.</span><em>↗</em></a>
+<a class="ref" href="https://english.news.cn/20240325/2882aee856c547e39320c9ddacb782b6/c.html#:~:text=Grant%20Riller"><span class="time">24 Mar</span><span><b>Guangdong at Beijing</b>A closer view captioned Grant Riller.</span><em>↗</em></a>
+</section>
+</div>
+<div class="sources">Frames cropped from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball">AVS-VRU Basketball Long360</a> by Jiahao Wu et al., via BestWJH · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.<br>
+The 3D print was drawn separately. Press photos are linked for comparison. Team and sponsor marks belong to their respective owners.
+<details><summary>Colour samples from the four frames</summary>
+<p>These are the colours the cameras recorded under arena lighting. The same white jersey looks much darker in shadow. The samples include reflections and blur, so they are best used to check a lit render. The tiny lettering and lace samples are less reliable.</p>
+<div class="samples" id="palette"></div>
+</details>
+<details><summary>Viewer licence</summary><pre>{{credit}}</pre></details></div>
+</main>
+<dialog aria-label="Replay frame"><div class="between"><strong></strong><button>Close ✕</button></div><img alt=""><p></p></dialog>
+<script type="application/octet-stream" id="glb">{{White-9.glb}}</script>
+<script>
+const sampleData=JSON.parse(atob('{{material/samples.json}}'))
+for(const sample of sampleData.samples){
+  const chip=document.createElement('div'),swatch=document.createElement('i'),label=document.createElement('span'),value=document.createElement('code')
+  chip.className='chip'
+  chip.title=sample.source+' · '+sample.size+' × '+sample.size+' px · '+sample.center.join(', ')
+  swatch.style.backgroundColor=sample.hex
+  label.textContent=sample.name
+  value.textContent=sample.hex.toUpperCase()
+  label.append(value)
+  chip.append(swatch,label)
+  document.getElementById('palette').append(chip)
+}
+const modal=document.querySelector('dialog')
+for(const button of document.querySelectorAll('.shots button'))button.onclick=()=>{
+  modal.querySelector('strong').textContent=button.querySelector('b').textContent+'  ·  '+button.querySelector('.time').textContent
+  modal.querySelector('p').textContent=button.querySelector('.note').textContent
+  modal.querySelector('img').src=button.querySelector('img').src
+  modal.querySelector('img').alt=button.querySelector('img').alt
+  modal.showModal()
+}
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+document.querySelector('#download').href='data:model/gltf-binary;base64,'+document.getElementById('glb').textContent
+for(const link of document.querySelectorAll('a[href^="https"]')){link.target='_blank';link.rel='noopener noreferrer'}
+</script>
+<script>{{viewer}}</script>
+</html>

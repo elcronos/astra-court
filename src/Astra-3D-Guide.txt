@@ -1,0 +1,43 @@
+ASTRA REPLAY   /   INTERACTIVE BASKETBALL
+
+Open Astra-3D.html in a current desktop browser with WebGL 2. The entire
+viewer, footage and 3D data are in that one file. Chrome on Mac was tested.
+
+For a phone that displays the source code, keep Astra-Phone.command beside
+Astra-3D.html on the Mac. On trusted private Wi-Fi, run the launcher on the
+Mac and open its temporary address in your phone's browser. This uses
+Python 3 on the Mac and serves only the viewer at that address. The link
+is available for 15 minutes while the launcher runs. Control-C stops it
+sooner. A firewall or network that isolates devices may block access.
+
+TRY THE CORNER SHOT
+
+The replay opens paused at 7.80 s. Move the Video–3D slider slowly, then
+press Free for a close view. Drag to orbit and scroll or pinch to zoom.
+Right-drag or shift-drag to pan. W A S D move the free camera. Q and E
+change its height. Full court pulls back. Move the slider toward Video
+to rejoin the selected recorded camera without changing the play time.
+
+Select White #9, then POV. Select Navy #20 to see the same instant from
+the defender's estimated position. Drag to turn. Press POV again to reset
+the direction. Follow sits behind the chosen player. Space plays or pauses.
+The timeline and step controls work in every camera mode. The Highlights
+menu jumps to shots and passes. Scrub left to start at the beginning.
+
+WHAT WAS RECONSTRUCTED
+
+Long360 runs 28 seconds. Guangzhou is a separate 10-second play. Two
+synchronized camera videos per play are embedded at 1280 by 720, 25 fps.
+The 3D capture used 12 Long360 views and 18 Guangzhou views for player
+poses. Short gaps are interpolated. The arena, spectators and athlete
+models are illustrative. Player cameras use estimated head positions and
+aim toward the play. They do not measure eye direction. The count shown
+in player mode indicates nearby views supporting the body estimate.
+
+Adapted from AVS-VRU Basketball, Wu et al. Video was rectified, resized
+and re-encoded. Tracking, estimated views and the 3D scene are derived.
+https://huggingface.co/datasets/BestWJH/VRU_Basketball
+https://creativecommons.org/licenses/by/4.0/
+
+Private prototype. Check footage and publication permissions before
+sharing externally.

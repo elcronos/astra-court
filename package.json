@@ -1,0 +1,23 @@
+{
+  "name": "astra-replay",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "sync": "node scripts/build.cjs --sync",
+    "start": "node scripts/serve.cjs",
+    "test": "node scripts/verify.cjs",
+    "test:kit": "node src/Astra-Lab/kit/check.cjs",
+    "test:meshes": "node scripts/meshes.cjs",
+    "test:browser": "node scripts/smoke.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.0",
+    "sharp": "0.35.5",
+    "three": "0.170.0"
+  }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>Astra Replay · Free camera</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--accent:#74f6ca;--dim:#a9b9c9;--edge:#293743;--panel:#101820;--ink:#ecf3f9}
+body{margin:0;background:radial-gradient(ellipse at 50% 35%,#14232c 0,#080e14 73%);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100svh;display:grid;align-items:center}
+main{width:min(1440px,calc(100% - 48px),max(780px,(100svh - 250px)*16/9));margin:0 auto;padding:12px 0 14px}
+.flex,header,.transport,.settings,.group,.row,.mix,footer{display:flex;align-items:center;gap:9px}
+header{height:53px;justify-content:space-between}.brand{display:flex;align-items:center;letter-spacing:-.9px;font-size:22px;font-weight:900;font-style:italic}.brand svg{fill:var(--accent);width:32px;margin-right:9px}.brand span{color:var(--dim);font:500 11px ui-monospace,monospace;letter-spacing:2px;margin:4px 0 0 11px}
+button,select{font-family:inherit;font-weight:580;font-size:13px;cursor:pointer;border:1px solid var(--edge);border-radius:8px;background:#17222d;color:var(--ink);padding:0 13px;line-height:1;height:36px;white-space:nowrap;touch-action:manipulation}
+button:hover,select:hover{background:#233343;color:white}button,select,input{outline-offset:3px;outline-color:var(--accent);-webkit-tap-highlight-color:transparent}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 49%,#abc 51%),linear-gradient(135deg,#abc 49%,transparent 51%);background-position:calc(100% - 16px) 51%,calc(100% - 12px) 51%;background-size:4px 4px;background-repeat:no-repeat;padding-right:30px}
+select:hover{background-color:#223446;background-image:inherit}
+button.ico{display:grid;place-items:center;width:34px;padding:0;background:transparent;border-color:transparent}
+button.ico:hover{background:#27333e}svg{width:18px;height:18px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#stage{aspect-ratio:16/9;border-radius:13px 13px 0 0;overflow:hidden;position:relative;isolation:isolate;touch-action:none;background:#080e14;user-select:none;cursor:grab}
+#stage:active{cursor:grabbing}canvas,video{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;display:block}
+video{z-index:1}.hud{position:absolute;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;inset:0 0 auto;padding:16px;pointer-events:none}
+#status,#evidence,#loading{background:#070e17cf;backdrop-filter:blur(10px);padding:8px 11px;border-radius:6px;color:#f6faff;font:600 11px ui-monospace,monospace;letter-spacing:1px}
+#status:before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-right:8px}
+#evidence{letter-spacing:.1px;color:#d8e9ef}#evidence:empty{display:none}#loading{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:90%;text-align:center;line-height:1.6}
+#lower{background:var(--panel);border:1px solid #23303b;border-top:0;border-radius:0 0 13px 13px;padding:13px 16px 15px}
+.transport{gap:6px}#play{height:37px;width:38px;flex:none;background:var(--accent);color:#09211b;border-radius:50%;margin-right:4px}#play:hover{background:#b1ffe4}
+output,.duration{font:500 12px ui-monospace,'SF Mono',monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.duration{color:var(--dim)}.rail{position:relative;flex:1;margin:0 8px;display:flex}
+input{width:100%;margin:0;min-width:0;appearance:none;background:none;cursor:pointer;height:28px;--pct:0%}
+input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--pct),#3a4a57 var(--pct))}
+input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(to right,var(--accent) var(--pct),#3a4a57 var(--pct))}
+input::-webkit-slider-thumb{appearance:none;margin-top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px #10182055}
+input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--accent);border:0}
+#ticks{position:absolute;inset:0;pointer-events:none}#ticks i{position:absolute;top:20px;height:5px;border-left:2px solid #91aab9}
+.settings{border-top:1px solid var(--edge);padding-top:13px;margin-top:12px;justify-content:space-between;gap:15px}
+.group{background:#0b1219;border-radius:8px;gap:2px;padding:3px;border:1px solid #23333e}
+.group button,.mix button{border:0;background:none;color:#bccbd7;border-radius:5px;font-size:13px;padding:0 11px;height:30px}
+.group button:hover{color:white}.group button.on{background:#243942;color:var(--accent)}
+.mix{flex:1;max-width:350px;min-width:140px;gap:10px}.mix button{padding:0;font-size:12px}.mix button.on{color:var(--accent)}
+.row{gap:8px}.divider{height:24px;width:1px;background:var(--edge)}#speed{height:31px;background-color:transparent;margin-left:7px;font-size:12px}
+#clip{background-color:#101921}#person{min-width:115px}
+footer{justify-content:space-between;color:#9bafbf;font-size:12px;padding:13px 2px 0}#tip{line-height:1.6}#about{color:#a1b7c4;background:none;border:0;height:auto;padding:4px 0;font-size:12px}
+#about:hover,a{color:var(--accent)}
+dialog{max-width:min(520px,94vw);border:1px solid var(--edge);background:#101a24;border-radius:15px;color:#bfd0dc;padding:24px;line-height:1.6;font-size:14px}
+dialog::backdrop{background:#020810af;backdrop-filter:blur(6px)}dialog h2{color:white;margin:0}dialog strong{color:#fff}dialog button{float:right}
+@media(max-width:1000px){main{width:min(100% - 24px,calc((100svh - 240px)*16/9));min-width:min(100% - 24px,770px)}.settings{gap:9px}.divider{display:none}#lower{padding:11px}button,select{font-size:12px}button{padding:0 8px}.group button{padding:0 8px}}
+@media(max-width:770px){main{padding:5px 0 12px;width:calc(100% - 20px);min-width:0}.settings{display:grid;grid-template-columns:1fr auto;gap:9px}.mix{max-width:none}.row{justify-content:space-between}.group{justify-content:space-between}.group button{flex:1}.transport{gap:2px}#moment{max-width:128px}.brand{font-size:18px}.brand svg{width:23px;margin-right:6px}.brand span{font-size:9px;letter-spacing:1px;margin-left:6px}.hud{padding:8px}#status,#evidence{font-size:9px;padding:6px 7px}footer{align-items:flex-start}.rail{margin:0 7px}#lower{padding:10px}.duration,output{font-size:11px}#speed{margin-left:4px}}
+@media(max-width:535px){.settings{grid-template-columns:1fr 1fr}.mix{grid-row:1;grid-column:1/-1}.row{grid-column:1/-1}.row>*{flex:1}#moment{grid-column:2;grid-row:2;max-width:none;width:100%}#clip{max-width:152px}.brand span{display:none}header .flex{gap:0}#stage{border-radius:8px 8px 0 0}#lower{padding:8px}.transport .ico:not(#play){width:23px}#play{width:31px;height:31px;margin-right:0}#speed{padding-left:6px;padding-right:21px}.duration{display:none}#evidence{letter-spacing:-.2px}footer{font-size:11px}#about{font-size:11px}.group button{font-size:12px}#person{min-width:97px}.settings{margin-top:7px;padding-top:7px}}
+@media(max-height:560px) and (min-aspect-ratio:3/2){main{width:100%;padding:0;max-width:none}header,footer{display:none}#stage{height:calc(100svh - 117px);margin:auto}#lower{padding:6px 10px}.settings{margin-top:5px;padding-top:5px;display:flex}.row,.group{gap:2px}.group button{padding:0 5px}#moment{width:115px}.mix{min-width:115px}}
+@media(max-width:389px){.row{gap:3px}.group{gap:1px;padding:2px}.group button{padding:0 4px;font-size:11px}#person{padding-left:6px;padding-right:22px;min-width:86px;font-size:11px}#status,#evidence{font-size:8px;letter-spacing:0;padding:5px}#lower{padding:7px}.settings{gap:6px}}
+@media(max-height:560px) and (min-aspect-ratio:3/2){header{display:flex;position:absolute;z-index:4;right:3px;top:0;height:39px}header .brand,#expand{display:none}#clip{max-width:105px;height:29px;font-size:11px;padding-left:6px;padding-right:16px}.hud{top:auto;bottom:0}.settings{gap:5px}#person{min-width:86px}.row{gap:3px}}
+@media(max-width:710px) and (max-height:560px) and (min-aspect-ratio:3/2){#stage{height:auto;width:min(100%,calc((100svh - 153px)*16/9))}.settings{display:grid;grid-template-columns:1fr auto}.row{grid-column:1/-1}.mix{min-width:0}#moment{width:auto;grid-row:1;grid-column:2}#source{grid-row:2;grid-column:1} .row{grid-row:2;grid-column:2}#lower{padding:5px}.group button{font-size:11px;padding:0 4px}.settings{grid-template-columns:minmax(98px,1fr) auto}#person{font-size:11px;padding-left:5px;min-width:84px}}
+body.expanded main{width:100%;min-width:0}body.expanded #stage{border-radius:0}body.expanded footer{display:none}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 33 18" style="stroke:none"><path d="M0 18 8 0h6L6 18zm10 0 8-18h6l-8 18zm10 0 8-18h6l-8 18z"/></svg>ASTRA<span>REPLAY</span></div>
+<div class="flex">
+<select id="clip" aria-label="Recording"><option value="0">Long360 · 28 s</option><option value="1">Guangzhou · 10 s</option></select>
+<button class="ico" id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div></header>
+<div id="stage" aria-label="Drag to orbit the scene, scroll or pinch to zoom">
+<video id="video" playsinline muted preload="auto"></video>
+<div class="hud"><span id="status">VIDEO</span><span id="evidence"></span></div>
+<span id="loading">Loading replay…</span>
+</div>
+<div id="lower">
+<div class="transport">
+<button id="play" class="ico" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 24 24" fill="currentColor"><path fill="currentColor" d="M7 4 20 12 7 20Z"/></svg></button>
+<button id="prev" class="ico" title="Previous frame" aria-label="Previous frame"><svg viewBox="0 0 24 24"><path d="M6 5v14m12-14-9 7 9 7Z"/></svg></button>
+<button id="next" class="ico" title="Next frame" aria-label="Next frame"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></svg></button>
+<output id="ts">00.00</output>
+<div class="rail"><input type="range" id="time" min="0" max="699" step="1" value="0" aria-label="Replay time"><div id="ticks"></div></div>
+<span id="end" class="duration">28.00</span>
+<select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
+</div>
+<div class="settings">
+<div class="mix"><button id="original">Video</button><input type="range" id="blend" min="0" max="100" value="0" aria-label="Video to 3D"><button id="model">3D</button></div>
+<select id="source" aria-label="Source camera"></select>
+<div class="divider"></div>
+<div class="row">
+<div class="group"><button id="free">Free</button><button id="wide">Full court</button></div>
+<select id="person" aria-label="Player"></select>
+<div class="group"><button id="follow">Follow</button><button id="pov">POV</button></div>
+</div>
+<select id="moment" aria-label="Jump to a moment"></select>
+</div></div>
+<footer><span id="tip">Drag to orbit · Scroll to zoom · Right-drag to pan</span><button id="about">Controls &amp; sources ↗</button></footer>
+</main>
+<dialog id="help"><button id="close">Done</button><h2>Explore the play</h2>
+<p><strong>Scrub or pause anywhere.</strong> Drag on the court to enter 3D. Scroll or pinch to zoom. Right-drag, shift-drag or use two fingers to pan. In free mode use W A S D to fly and Q / E to move down or up. Space plays or pauses. Arrow keys step a frame.</p>
+<p><strong>Blend at the recorded angle.</strong> Moving the slider toward Video returns the camera to the selected lens. Choose the other camera to compare the same instant from the opposite side.</p>
+<p><strong>Choose a jersey.</strong> Follow moves with that player. POV places you at estimated eye height and aims toward the play. Drag to look around. Tap POV again to recenter. The camera count reflects views supporting that body track near this frame. It cannot measure gaze.</p>
+<p>3D poses and ball positions are estimated from synchronized footage. Joint motion is smoothed, with gaps filled between observations. The bodies, arena and audience are illustrative. The two recordings feature separate plays.</p>
+<p>Source footage and calibration from <a href="https://huggingface.co/datasets/BestWJH/VRU_Basketball" target="_blank" rel="noopener">AVS-VRU Basketball · Wu et al.</a>, listed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Rectified, resized and re-encoded for this private research prototype. Player tracking uses YOLO11 pose estimates. Rendering uses Three.js.</p></dialog>
+<script id="records" type="application/json">__DATA__</script>
+<script>__CODE__</script>
+</body></html>

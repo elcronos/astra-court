@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "track": {
+    "label": "White #9",
+    "index": 0,
+    "sequence": "AVS-VRU Basketball Long360",
+    "replay": "../depth/long-replay.json",
+    "frames": 700,
+    "fps": 25,
+    "credit": "Crops adapted from AVS-VRU Basketball, Jiahao Wu et al., via BestWJH. The dataset lists CC BY 4.0.",
+    "refs": ["dataset", "ccBy4"]
+  },
+  "player": {
+    "name": "Grant Riller",
+    "nameZh": "格兰特·里勒",
+    "team": "Beijing Royal Fighters",
+    "position": "Guard",
+    "number": 9,
+    "confidence": "high",
+    "basis": "The back reads 北控集团 above 9 and 里勒 below. The game sheet lists 里勒 as Beijing #9. A March 19 photo caption independently pairs the name with #9. No biometric matching was used.",
+    "numberNote": "Sina’s later player profile shows #24. The match sheet and recorded uniform establish the number for this replay.",
+    "refs": ["gameSheet", "beijingNews", "sinaProfile", "nbaProfile"]
+  },
+  "game": {
+    "confidence": "strong inference",
+    "competition": "2023–24 CBA regular season",
+    "round": 40,
+    "scheduledStart": "2024-03-07T19:35:00+08:00",
+    "home": {"team": "Guangdong Southern Tigers", "score": 134},
+    "away": {"team": "Beijing Royal Fighters", "score": 131},
+    "overtimePeriods": 1,
+    "clipQuarter": null,
+    "numbersInReplayOrder": [9, 2, 14, 6, 23, 19, 25, 20, 3, 51],
+    "basis": "The venue signage indicates Guangdong and the 2023–24 season. Beijing visited Guangdong once that regular season. The first five replay numbers match Beijing’s game sheet and the last five match Guangdong’s. The sheet does not establish the exact possession or quarter.",
+    "refs": ["gameSheet", "seasonSchedule", "roundReport", "xinhuaMar07"]
+  },
+  "dimensions": {
+    "rosterListings": [
+      {"ref": "sinaProfile", "heightCm": 185, "weightKg": 86},
+      {"ref": "nbaProfile", "heightCm": 188, "weightKg": 86}
+    ],
+    "combine2020": {
+      "barefootHeightCm": 183.52,
+      "shodHeightCm": 185.42,
+      "wingspanCm": 196.22,
+      "standingReachCm": 245.11,
+      "handLengthCm": 20.32,
+      "spreadHandWidthCm": 21.59,
+      "refs": ["combine", "combineCrossCheck", "handWidth"]
+    },
+    "rigNote": "Use the measured proportions as historical guides. The two roster heights differ by 3 cm. The combine predates this game by four years. Spread hand width spans the extended thumb and little finger. Individual finger lengths and joint angles remain estimates."
+  },
+  "frames": [
+    {"path": "source/v21-140.png", "view": 21, "frame": 140, "seconds": 5.60, "detail": "Front, chest number, left sleeve, bare knees and bright laces."},
+    {"path": "source/v3-475.png", "view": 3, "frame": 475, "seconds": 19.00, "detail": "Back lettering, number, waistband, socks and soles."},
+    {"path": "source/v3-416.png", "view": 3, "frame": 416, "seconds": 16.64, "detail": "Right side, uncovered arm, shorts hem and shoe profile."},
+    {"path": "source/v21-232.png", "view": 21, "frame": 232, "seconds": 9.28, "detail": "Front three-quarter view, collar, chest band and left sleeve. Foreground camera obscures part of the lower body."}
+  ],
+  "materialNotes": {
+    "jersey": "White sleeveless jersey with fine contrasting trim, a small dark 9 above a purple and gold band, and a larger dark 9 on the back.",
+    "shorts": "Loose white outer shorts with a slim contrasting hem over a longer fitted white layer.",
+    "accessories": "White sleeve on the player’s left arm, white crew socks with dark markings and orange-red shoes with dark panels and yellow-green laces.",
+    "limits": "Upper-arm markings are visible. Fine tattoo patterns, fabric weave and small logos are unresolved. Check silhouette and garment fit against multiple views before adding detail."
+  },
+  "pressPhotos": {
+    "usage": "Links for visual reference only. No press images are bundled or licensed here for texture extraction or redistribution.",
+    "items": [
+      {"ref": "xinhuaMar07", "gameDate": "2024-03-07", "detail": "Same fixture. White #9 appears at left in the first photo captioned 孟子凯. The caption names the central player."},
+      {"ref": "xinhuaMar19", "gameDate": "2024-03-19", "detail": "Caption identifies 里勒 shooting. Compare uniform layout and trim."},
+      {"ref": "xinhuaMar24", "gameDate": "2024-03-24", "detail": "Caption identifies Grant Riller reacting. Separate fixture with Beijing at home."}
+    ]
+  },
+  "sources": {
+    "dataset": "https://huggingface.co/datasets/BestWJH/VRU_Basketball",
+    "ccBy4": "https://creativecommons.org/licenses/by/4.0/",
+    "gameSheet": "https://cba.sports.sina.com.cn/look_scores.php?m_id=21289",
+    "seasonSchedule": "https://m.dongqiudi.com/lanqiu/qiudui/50085438/2023-24",
+    "roundReport": "https://www.sport.gov.cn/n20001280/n20067662/n20067613/c27544893/content.html",
+    "beijingNews": "https://www.bjnews.com.cn/detail/1710900483169819.html",
+    "sinaProfile": "https://cba.sports.sina.com.cn/player.php?id=7563",
+    "nbaProfile": "https://www.nba.com/stats/player/1630203/career",
+    "combine": "https://www.sportiveworld.com/en/player/0bd42967-14ee-4879-a484-cbad114b005a",
+    "combineCrossCheck": "https://basketballstatshub.com/players/grant-riller-1630203.html",
+    "handWidth": "https://nbadraft.app/stats/combine/hand_width_in?offset=975",
+    "xinhuaMar07": "https://www.news.cn/sports/20240308/977ae612da0341ad984f0992bd0c9267/c.html",
+    "xinhuaMar19": "https://www.news.cn/sports/20240320/41bf04d52eb34caaa7fb858884481492/c.html",
+    "xinhuaMar24": "https://english.news.cn/20240325/2882aee856c547e39320c9ddacb782b6/c.html"
+  }
+}
